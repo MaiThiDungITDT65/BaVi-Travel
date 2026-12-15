@@ -1,0 +1,766 @@
+/* ==========================================================================
+   HOMEPAGE — CINEMATIC TOURISM × PREMIUM EXPERIENCE
+   Editorial rhythm, bespoke motifs, generous TVC breathing space
+   ========================================================================== */
+
+/* 1. HERO — Framed lower-left so TVC video & landscape own the canvas */
+.bv-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(920px, 100svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--color-forest-deep);
+  color: var(--color-white);
+  overflow: hidden;
+  padding-top: var(--header-height-desktop);
+}
+
+.bv-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.bv-hero-media .bv-media-frame,
+.bv-hero-media .media {
+  width: 100%;
+  height: 100%;
+}
+
+.bv-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 18% 82%, rgba(11, 38, 30, 0.78) 0%, rgba(11, 38, 30, 0.34) 48%, rgba(11, 38, 30, 0.08) 85%),
+    linear-gradient(0deg, rgba(11, 38, 30, 0.78) 0%, rgba(11, 38, 30, 0.14) 46%, transparent 72%);
+}
+
+.bv-hero-inner {
+  padding-bottom: clamp(5.2rem, 11vh, 8.5rem);
+}
+
+.bv-hero-content {
+  max-width: 660px;
+  animation: bv-hero-rise 0.85s var(--ease-cinematic) both;
+}
+
+.bv-hero-eyebrow {
+  color: var(--color-sunflower-pale);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.bv-hero-rule {
+  width: 34px;
+  height: 1px;
+  background: var(--color-sunflower);
+}
+
+.bv-hero-title {
+  margin-bottom: var(--space-4);
+}
+
+.bv-hero-wordmark {
+  display: block;
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.bv-hero-subtitle-serif {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-hero-serif);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--color-ivory);
+}
+
+.bv-hero-tagline {
+  font-size: clamp(0.98rem, 1.65vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: rgba(248, 245, 237, 0.92);
+  margin-bottom: var(--space-6);
+}
+
+.bv-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.bv-hero-bottom {
+  position: absolute;
+  inset: auto 0 var(--space-5) 0;
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.bv-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.bv-scroll-line {
+  width: 24px;
+  height: 1px;
+  background: var(--color-sunflower);
+}
+
+.bv-scroll-cue:hover {
+  color: var(--color-sunflower);
+}
+
+.bv-hero-credit {
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 237, 0.8);
+}
+
+/* 2. VỀ BA VÌ — TWO-BEAT EDITORIAL MAGAZINE SPREAD */
+.bv-intro-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.bv-intro-topo {
+  opacity: 0.85;
+}
+
+.bv-intro-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(3.25rem, 6vw, 5.5rem);
+}
+
+.bv-intro-beat-one {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  align-items: center;
+  gap: clamp(2rem, 5.5vw, 5rem);
+}
+
+.bv-intro-heading {
+  margin-bottom: var(--space-5);
+  color: var(--color-forest-deep);
+}
+
+.bv-intro-lead {
+  font-size: var(--text-body-lg);
+  color: var(--color-ink);
+  margin-bottom: var(--space-6);
+}
+
+.bv-fact-plate {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.bv-fact-plate dt {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-green);
+}
+
+.bv-fact-plate dd {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-forest-deep);
+}
+
+.bv-intro-visual {
+  min-width: 0;
+}
+
+.bv-intro-frame {
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-md);
+}
+
+/* Beat 2: Pull-Quote Left + Narrative Right */
+.bv-intro-beat-two {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+  gap: clamp(2rem, 5.5vw, 5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-quote-column {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.bv-manifesto-quote {
+  margin: 0;
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  border-left: 2px solid var(--color-sunflower);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.05vw, 1.56rem);
+  line-height: 1.48;
+  color: var(--color-forest-deep);
+}
+
+.bv-pillar-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: var(--text-caption);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.bv-intro-close {
+  font-weight: 600;
+  color: var(--color-forest);
+  margin-bottom: var(--space-6);
+}
+
+/* 3. KHÁM PHÁ BA VÌ — ASYMMETRIC 1 + 2 MAGAZINE GRID */
+.bv-magazine-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--space-6);
+}
+
+.bv-mag-lead {
+  grid-row: 1 / span 2;
+}
+
+.bv-mag-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-cinematic),
+    box-shadow var(--duration-base) var(--ease-cinematic),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.bv-mag-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.bv-mag-card:hover .bv-media-zoom .media {
+  transform: scale(1.04);
+}
+
+.bv-mag-copy {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.bv-mag-copy .eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.bv-mag-copy h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 500;
+  color: var(--color-forest-deep);
+  margin-bottom: var(--space-2);
+}
+
+.bv-mag-copy p {
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-4);
+}
+
+.bv-mag-copy .text-link {
+  margin-top: auto;
+}
+
+/* 4. HÀNH TRÌNH BA VÌ — DEEP FOREST BAND & ARTISTIC TRAVEL MAP */
+.bv-journey-band {
+  background: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.bv-journey-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  align-items: center;
+  gap: clamp(2rem, 5.5vw, 5rem);
+}
+
+.bv-journey-eyebrow {
+  color: var(--color-sunflower);
+}
+
+.bv-journey-title {
+  color: var(--color-ivory);
+  margin-bottom: var(--space-5);
+}
+
+.bv-journey-title em {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-sunflower);
+}
+
+.bv-journey-desc {
+  color: rgba(248, 245, 237, 0.88);
+  max-width: 58ch;
+  margin-bottom: var(--space-8);
+}
+
+.bv-journey-steps {
+  display: grid;
+  gap: 0;
+  margin-bottom: var(--space-8);
+  border-top: 1px solid var(--border-light);
+}
+
+.bv-journey-step {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.bv-journey-step span {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-sunflower);
+  line-height: 1.1;
+}
+
+.bv-journey-step strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.bv-journey-step p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: rgba(248, 245, 237, 0.82);
+}
+
+.bv-journey-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.bv-section-status {
+  margin: var(--space-5) 0 0;
+}
+
+.bv-route-card {
+  margin: 0;
+  padding: var(--space-6);
+  background: rgba(11, 38, 30, 0.62);
+  border: 1px solid rgba(225, 181, 75, 0.36);
+  border-radius: var(--radius-xs);
+}
+
+.bv-route-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-sunflower);
+  margin-bottom: var(--space-3);
+}
+
+.bv-route-card-top .eyebrow {
+  margin: 0;
+  color: var(--color-sunflower);
+}
+
+.bv-travel-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bv-map-water-label {
+  fill: rgba(173, 214, 200, 0.86);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bv-map-label {
+  fill: rgba(248, 245, 237, 0.88);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.bv-map-label-strong {
+  fill: #f8f5ed;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bv-map-disclaimer {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-light);
+  font-size: 0.75rem;
+  color: rgba(248, 245, 237, 0.82);
+  font-style: italic;
+}
+
+/* 5. DẤU CHÂN BA VÌ — TACTILE E-PASSPORT */
+.bv-passport-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.bv-passport-book {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  margin-inline: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.bv-passport-spine {
+  width: 16px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #071b15 0%, #154032 100%);
+  border-right: 1px solid rgba(225, 181, 75, 0.4);
+}
+
+.bv-passport-cover {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  border: 1px solid rgba(225, 181, 75, 0.5);
+  display: grid;
+  gap: var(--space-8);
+}
+
+.bv-passport-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-sunflower);
+}
+
+.bv-passport-crest {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid rgba(225, 181, 75, 0.36);
+  color: var(--color-sunflower);
+}
+
+.bv-passport-cover-title {
+  margin: var(--space-4) 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  line-height: 1.18;
+  letter-spacing: 0.06em;
+  color: var(--color-ivory);
+}
+
+.bv-passport-crest small {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(248, 245, 237, 0.84);
+}
+
+.bv-passport-stamps-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.bv-stamp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  color: var(--color-ivory);
+}
+
+.bv-index-list {
+  list-style: none;
+  margin: var(--space-6) 0 var(--space-8);
+  padding: 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-index-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+  color: var(--color-forest-deep);
+  transition: padding-left var(--duration-fast) var(--ease-cinematic),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.bv-index-list li a:hover {
+  padding-left: var(--space-3);
+  color: var(--color-sunflower-deep);
+}
+
+/* 6. TINH HOA BA VÌ */
+.bv-shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+}
+
+.bv-specialty-list {
+  margin: var(--space-6) 0 var(--space-8);
+  border-top: 1px solid var(--border-strong);
+}
+
+.bv-specialty-row {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bv-specialty-row dt {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-forest-deep);
+}
+
+.bv-specialty-row dt span {
+  font-family: var(--font-display);
+  color: var(--color-green);
+  margin-right: 0.35rem;
+}
+
+.bv-specialty-row dd {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.bv-shop-visual {
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-md);
+}
+
+/* 7. BA VÌ NEWS — EDITORIAL JOURNAL STRIP */
+.bv-news-editorial {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.bv-news-lead-card {
+  display: block;
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-cinematic),
+    box-shadow var(--duration-base) var(--ease-cinematic);
+}
+
+.bv-news-lead-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.bv-news-lead-card:hover .bv-media-zoom .media {
+  transform: scale(1.035);
+}
+
+.bv-news-lead-body {
+  padding: var(--space-6);
+}
+
+.bv-news-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-news-meta .eyebrow {
+  margin: 0;
+}
+
+.bv-news-lead-body h3,
+.bv-news-row h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.28rem, 2vw, 1.65rem);
+  line-height: 1.25;
+  color: var(--color-forest-deep);
+  margin-bottom: var(--space-3);
+}
+
+.bv-news-lead-body p,
+.bv-news-row p {
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-3);
+}
+
+.bv-news-stack {
+  border-top: 1px solid var(--border-strong);
+}
+
+.bv-news-row {
+  display: block;
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: padding-left var(--duration-fast) var(--ease-cinematic);
+}
+
+.bv-news-row:hover {
+  padding-left: var(--space-3);
+}
+
+@keyframes bv-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HOMEPAGE RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .bv-intro-beat-one,
+  .bv-intro-beat-two,
+  .bv-magazine-grid,
+  .bv-journey-grid,
+  .bv-passport-grid,
+  .bv-shop-grid,
+  .bv-news-editorial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bv-intro-beat-one > *,
+  .bv-intro-beat-two > *,
+  .bv-magazine-grid > *,
+  .bv-journey-grid > *,
+  .bv-passport-grid > *,
+  .bv-shop-grid > *,
+  .bv-news-editorial > * {
+    min-width: 0;
+  }
+
+  .bv-mag-lead {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .bv-hero {
+    min-height: 580px;
+    padding-top: var(--header-height-mobile);
+  }
+
+  .bv-hero-inner {
+    padding-bottom: 4.5rem;
+  }
+
+  .bv-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bv-hero-credit {
+    display: none;
+  }
+
+  .bv-fact-plate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bv-passport-cover {
+    padding: var(--space-5) var(--space-4);
+    gap: var(--space-5);
+  }
+}

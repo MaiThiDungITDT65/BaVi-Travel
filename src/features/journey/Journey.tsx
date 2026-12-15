@@ -1,0 +1,3 @@
+import { Container, PageHero, EmptyState, ButtonLink } from '../../components/ui';
+// FOUNDATION ONLY — replace this placeholder inside the assigned feature folder.
+export function Journey(){return <><PageHero eyebrow="HÀNH TRÌNH BA VÌ" title="Ba Vì theo cách của riêng bạn" description="Trắc nghiệm cá nhân hóa và 30 lịch trình theo tài liệu khách hàng"/><Container><EmptyState title="Module đang phát triển">Chức năng này chưa được triển khai. Đây là trang khung để đội phát triển tiếp tục xây dựng theo đặc tả.</EmptyState><div className="placeholder-actions"><ButtonLink to="/hanh-trinh/thiet-ke">Thiết kế hành trình</ButtonLink></div></Container></>}

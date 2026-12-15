@@ -1,0 +1,3 @@
+import { Container, PageHero, EmptyState, ButtonLink } from '../../components/ui';
+// FOUNDATION ONLY — replace this placeholder inside the assigned feature folder.
+export function Rewards(){return <><PageHero eyebrow="XU XANH BA VÌ" title="Khám phá càng nhiều, nhận quà càng lớn" description="Đổi thưởng và ví voucher mô phỏng"/><Container><EmptyState title="Module đang phát triển">Chức năng này chưa được triển khai. Đây là trang khung để đội phát triển tiếp tục xây dựng theo đặc tả.</EmptyState><div className="placeholder-actions"><ButtonLink to="/dau-chan/voucher">Ví voucher</ButtonLink></div></Container></>}

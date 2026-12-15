@@ -1,0 +1,155 @@
+/* ==========================================================================
+   BA VÌ TRAVEL — DESIGN SYSTEM TOKENS
+   Direction: Cinematic Tourism × Premium Experience
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Brand & Semantic Palette
+     ------------------------------------------------------------------------ */
+  --color-forest: #123d30;
+  --color-forest-deep: #0b261e;
+  --color-forest-soft: #1b5241;
+  --color-green: #64845b;
+  --color-green-muted: #8aa382;
+  --color-green-pale: #dfe6d8;
+
+  --color-ivory: #f8f5ed;
+  --color-ivory-deep: #efeadf;
+  --color-ivory-warm: #e5dec9;
+
+  --color-sunflower: #e1b54b;
+  --color-sunflower-deep: #9a7218;
+  --color-sunflower-pale: #f5ebd0;
+
+  --color-ink: #202820;
+  --color-ink-muted: #4a554a;
+  --color-ink-subtle: #667166;
+  --color-white: #ffffff;
+
+  /* Surfaces & Borders */
+  --surface-page: var(--color-ivory);
+  --surface-elevated: var(--color-white);
+  --surface-tinted: var(--color-ivory-deep);
+  --surface-botanical: #e5ecdf;
+  --surface-dark: var(--color-forest);
+  --surface-darker: var(--color-forest-deep);
+
+  --border-hairline: rgba(18, 61, 48, 0.14);
+  --border-strong: rgba(18, 61, 48, 0.28);
+  --border-light: rgba(248, 245, 237, 0.22);
+  --border-gold: rgba(225, 181, 75, 0.55);
+
+  /* Focus & Status */
+  --focus-ring: #b87e12;
+  --focus-ring-light: #f2cf78;
+  --status-success: #2c6642;
+  --status-warning: #9a6d14;
+  --status-info: #1b5241;
+
+  /* Backward-Compatible Aliases (used in Foundation & Dev B modules) */
+  --forest: var(--color-forest);
+  --green: var(--color-green);
+  --ivory: var(--color-ivory);
+  --gold: var(--color-sunflower);
+  --ink: var(--color-ink);
+  --white: var(--color-white);
+
+  /* ------------------------------------------------------------------------
+     2. Typography Tokens (Vietnamese-ready Variable Fonts)
+     ------------------------------------------------------------------------ */
+  --font-sans: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --body: var(--font-sans);
+  --display: var(--font-display);
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.85rem, 6.6vw, 6.1rem);
+  --text-hero-serif: clamp(1.95rem, 4.1vw, 3.6rem);
+  --text-display-lg: clamp(2.15rem, 4.4vw, 3.85rem);
+  --text-display-md: clamp(1.65rem, 3vw, 2.75rem);
+  --text-display-sm: clamp(1.3rem, 2.1vw, 1.8rem);
+
+  --text-body-lg: clamp(1.02rem, 1.3vw, 1.18rem);
+  --text-body: 0.96875rem; /* 15.5px */
+  --text-body-sm: 0.875rem; /* 14px */
+  --text-caption: 0.78125rem; /* 12.5px */
+  --text-eyebrow: 0.6875rem; /* 11px */
+
+  /* Line Heights & Tracking */
+  --leading-tight: 0.96;
+  --leading-snug: 1.14;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.72;
+
+  --tracking-tight: -0.04em;
+  --tracking-editorial: -0.025em;
+  --tracking-wide: 0.14em;
+  --tracking-eyebrow: 0.22em;
+
+  /* ------------------------------------------------------------------------
+     3. Spacing Scale (4px baseline)
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+  --space-section: clamp(4.5rem, 8.5vw, 8.5rem);
+
+  /* ------------------------------------------------------------------------
+     4. Container Widths & Gutters
+     ------------------------------------------------------------------------ */
+  --container-narrow: 780px;
+  --container-max: 1280px;
+  --container-wide: 1440px;
+  --gutter: clamp(1.125rem, 3.5vw, 3rem);
+  --header-height-desktop: 82px;
+  --header-height-mobile: 68px;
+
+  /* ------------------------------------------------------------------------
+     5. Border Radius (Restrained Editorial Geometry)
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------------------
+     6. Shadows (Subtle Deep-Forest Tinted Elevation)
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(11, 38, 30, 0.06);
+  --shadow-sm: 0 6px 20px -6px rgba(11, 38, 30, 0.1);
+  --shadow-md: 0 16px 38px -12px rgba(11, 38, 30, 0.14);
+  --shadow-lg: 0 28px 60px -18px rgba(11, 38, 30, 0.22);
+
+  /* ------------------------------------------------------------------------
+     7. Transitions & Motion Timings
+     ------------------------------------------------------------------------ */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+  --duration-cinematic: 900ms;
+
+  /* ------------------------------------------------------------------------
+     8. Z-Index Layers
+     ------------------------------------------------------------------------ */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+  --z-skip: 100;
+}

@@ -1,0 +1,4 @@
+export const STORAGE_KEYS = { profile:'bavi:v1:profile', favorites:'bavi:v1:favorites', journeys:'bavi:v1:journeys', passport:'bavi:v1:passport', rewards:'bavi:v1:rewards', games:'bavi:v1:games', cart:'bavi:v1:cart', orders:'bavi:v1:orders', productFavorites:'bavi:v1:product-favorites' } as const;
+export type StorageKey = typeof STORAGE_KEYS[keyof typeof STORAGE_KEYS];
+export function readStorage<T>(key:StorageKey, fallback:T, validate:(value:unknown)=>value is T):T { try { const raw=localStorage.getItem(key); if(raw===null)return fallback; const value:unknown=JSON.parse(raw); return validate(value)?value:fallback; } catch {return fallback;} }
+export function writeStorage<T>(key:StorageKey,value:T):boolean {try {localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}

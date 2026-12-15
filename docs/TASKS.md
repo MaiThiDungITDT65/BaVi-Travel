@@ -1,0 +1,25 @@
+# Work breakdown
+
+Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01 (Foundation validation) and Phase 02 (Premium UI/UX, Design System, Header/Footer, Shared Component Library, Cinematic Homepage, Motion & Asset Registry) are complete; deep business modules remain pending.
+
+| ID | Owner | Task | Status |
+|---|---|---|---|
+| F01 | A | Install dependencies, lockfile, lint/typecheck/test/build | Done |
+| F02 | A | Visual desktop/mobile review; Cinematic Homepage + full client intro copy | Done |
+| F03 | A+B | Confirm schema, canonical IDs, route contracts, open questions | Pending |
+| F04 | A | Shared UI components, Motion, accessibility, Dev Showcase, integration hooks | Done |
+| A01 | A | Explore and detail pages, favorites | Pending |
+| A02 | A | Five News articles | Pending |
+| A03 | A | All 30 itinerary templates and verified destination dataset | Pending |
+| A04 | A | Six-question planner and conditional accommodation | Pending |
+| A05 | A | Filtering, scoring, cost, exceptions, result UI | Pending |
+| A06 | A | Map, save/share and consultation demo | Pending |
+| B01 | B | Local profile + canonical reward ledger | Pending |
+| B02 | B | Passport, check-in, 12 stamps, memories, milestones | Pending |
+| B03 | B | Three specified games + reward logic | Pending |
+| B04 | B | Hái lộc, missions, green tasks | Pending |
+| B05 | B | Voucher and wallet, expiry, terms | Pending |
+| B06 | B | Shop catalog, details, favorites | Pending |
+| B07 | B | Cart and demo order | Pending |
+| T01 | A+B | Cross-module tests and asset replacement | Pending |
+| T02 | A | Production deploy after approval | Pending |

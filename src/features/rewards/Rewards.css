@@ -1,0 +1,333 @@
+.bv-rewards-page {
+  padding-bottom: var(--space-16);
+}
+
+.bv-rewards-section {
+  padding-block: var(--space-10);
+}
+
+.bv-rewards-disclaimer {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-ivory-deep);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+/* Voucher Catalog Grid */
+.bv-voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.bv-voucher-ticket {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-left: 4px solid var(--color-forest);
+  border-radius: var(--radius-xs);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-xs);
+}
+
+.bv-voucher-ticket.is-coming-soon {
+  border-left-color: var(--color-ink-subtle);
+  background: var(--color-ivory-deep);
+}
+
+.bv-voucher-ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.bv-voucher-id {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.bv-voucher-ticket h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-forest-deep);
+  margin: 0;
+}
+
+.bv-voucher-discount {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-body);
+  color: var(--color-sunflower-deep);
+}
+
+.bv-voucher-cond {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  flex: 1;
+}
+
+.bv-voucher-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+}
+
+.bv-voucher-meta-grid span {
+  display: block;
+  color: var(--color-ink-subtle);
+}
+
+.bv-voucher-meta-grid strong {
+  color: var(--color-forest-deep);
+}
+
+.bv-voucher-coming-soon-note {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--color-white);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+/* Wallet Cards */
+.bv-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.bv-wallet-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-xs);
+}
+
+.bv-wallet-card.is-used,
+.bv-wallet-card.is-expired {
+  background: var(--color-ivory-deep);
+  opacity: 0.9;
+}
+
+.bv-wallet-code {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: var(--color-ivory);
+  border: 1px dashed var(--border-strong);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-forest-deep);
+}
+
+.bv-wallet-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+.bv-wallet-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* Modals & QR */
+.bv-demo-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.bv-demo-qr-svg {
+  border: 2px solid var(--color-forest);
+  border-radius: var(--radius-xs);
+  padding: 6px;
+  background: var(--color-white);
+}
+
+.bv-demo-qr-label {
+  margin: 0;
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-wide);
+  font-weight: 700;
+  color: var(--color-ink-subtle);
+  text-align: center;
+}
+
+.bv-confirm-voucher-box {
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-5);
+}
+
+.bv-confirm-voucher-box h4 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-forest-deep);
+  margin: var(--space-2) 0 4px;
+}
+
+.bv-confirm-discount {
+  margin: 0 0 var(--space-2);
+  font-weight: 700;
+  color: var(--color-sunflower-deep);
+}
+
+.bv-confirm-terms {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-confirm-balance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-confirm-balance-grid dt {
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-confirm-balance-grid dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-forest-deep);
+}
+
+.bv-insufficient-box {
+  text-align: center;
+  padding: var(--space-4);
+  background: var(--color-sunflower-pale);
+  border: 1px solid var(--color-sunflower);
+  border-radius: var(--radius-xs);
+  color: var(--color-forest-deep);
+  margin-bottom: var(--space-4);
+}
+
+.bv-insufficient-box p {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body-sm);
+}
+
+.bv-insufficient-sub {
+  color: var(--color-ink-muted);
+}
+
+.bv-insufficient-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bv-redeem-success-sheet {
+  text-align: center;
+}
+
+.bv-redeem-success-sheet h4 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-forest-deep);
+  margin: 0 0 var(--space-2);
+}
+
+.bv-voucher-code-pill {
+  display: inline-block;
+  margin: 0 0 var(--space-2);
+  padding: 0.45rem 0.9rem;
+  border: 1px dashed var(--color-forest);
+  background: var(--color-ivory);
+  border-radius: var(--radius-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-forest-deep);
+}
+
+.bv-code-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.bv-voucher-detail-dl {
+  text-align: left;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-4);
+  background: var(--color-ivory);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+}
+
+.bv-voucher-detail-dl dt {
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-voucher-detail-dl dd {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (320px–1920px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .bv-voucher-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bv-wallet-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .bv-voucher-grid,
+  .bv-confirm-balance-grid,
+  .bv-voucher-detail-dl {
+    grid-template-columns: 1fr;
+  }
+}

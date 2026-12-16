@@ -1,5 +1,11 @@
 import { create } from 'zustand';
-import { LUCKY_BLESSINGS, LUCKY_TREE_RULES, PASSPORT_MILESTONES } from '../constants';
+import {
+  LUCKY_BLESSINGS,
+  LUCKY_TREE_RULES,
+  PASSPORT_MILESTONES,
+  VOUCHER_DEFAULT_VALIDITY_DAYS,
+} from '../constants';
+import { buildDemoVoucherCode, VOUCHER_BY_ID } from '../data/vouchersData';
 import {
   readStorageSafe,
   STORAGE_KEYS,
@@ -18,9 +24,10 @@ import type {
   RewardSource,
   RewardTransaction,
   UserVoucher,
+  VoucherId,
   XuAmount,
 } from '../types';
-import { buildEventClaimKey, buildNv20ClaimKey, toLocalDateKey } from '../utils';
+import { buildEventClaimKey, buildNv20ClaimKey, isVoucherId, toLocalDateKey } from '../utils';
 
 const LOCAL_DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -127,6 +134,30 @@ export function hasClaimedNv20Today(
     snapshot.ledger.claimedEventKeys.includes(nv20Key) ||
     snapshot.luckyTree.nv20Claims.some((claim) => claim.claimKey === nv20Key)
   );
+}
+
+export function getEffectiveVoucherStock(
+  snapshot: CanonicalRewardSnapshot,
+  voucherId: VoucherId,
+): number {
+  if (typeof snapshot.voucherStockById[voucherId] === 'number') {
+    return snapshot.voucherStockById[voucherId];
+  }
+  return VOUCHER_BY_ID[voucherId]?.remainingStock ?? 0;
+}
+
+export function getEffectiveVoucherStatus(
+  voucher: UserVoucher,
+  nowIso: string = new Date().toISOString(),
+): UserVoucher['status'] {
+  if (voucher.status === 'used') return 'used';
+  if (voucher.status === 'expired') return 'expired';
+  const expiresMs = Date.parse(voucher.expiresAt);
+  const nowMs = Date.parse(nowIso);
+  if (!Number.isNaN(expiresMs) && !Number.isNaN(nowMs) && nowMs >= expiresMs) {
+    return 'expired';
+  }
+  return 'active';
 }
 
 function isValidTransaction(value: unknown): value is RewardTransaction {
@@ -251,6 +282,34 @@ export interface LuckyPickActionResult {
   error?: StorageErrorCode | 'invalid-input' | 'no-turns' | 'daily-limit-reached';
 }
 
+export interface RedeemVoucherInput {
+  profileId: string;
+  voucherId: VoucherId;
+  stampCount: number;
+  now?: Date;
+}
+
+export interface RedeemVoucherResult {
+  ok: boolean;
+  userVoucher?: UserVoucher;
+  missingXu?: XuAmount;
+  requiredStamps?: number;
+  error?:
+    | StorageErrorCode
+    | 'invalid-input'
+    | 'coming-soon'
+    | 'already-redeemed'
+    | 'insufficient-stamps'
+    | 'out-of-stock'
+    | 'insufficient-balance';
+}
+
+export interface MarkVoucherUsedResult {
+  ok: boolean;
+  userVoucher?: UserVoucher;
+  error?: StorageErrorCode | 'not-found' | 'already-used' | 'expired';
+}
+
 export interface RewardStoreState {
   snapshot: CanonicalRewardSnapshot;
   hydrated: boolean;
@@ -262,6 +321,9 @@ export interface RewardStoreState {
   creditGameDelta: (input: CreditGameDeltaInput) => RewardCommitResult;
   debitXu: (input: DebitXuInput) => RewardCommitResult;
   pickLuckyBlessing: (input: PickLuckyBlessingInput) => LuckyPickActionResult;
+  redeemVoucher: (input: RedeemVoucherInput) => RedeemVoucherResult;
+  markVoucherUsed: (input: { userVoucherId: string; now?: Date }) => MarkVoucherUsedResult;
+  syncExpiredVouchers: (now?: Date) => void;
   clearStorageError: () => void;
   resetRewardsForDemo: () => void;
 }
@@ -578,6 +640,161 @@ export const useRewardStore = create<RewardStoreState>((set, get) => ({
       dailyUsedTurns: nextUsedTurns,
       remainingTurns: nextSnapshot.luckyTree.availableTurns,
     };
+  },
+
+  redeemVoucher: ({ profileId, voucherId, stampCount, now }) => {
+    const trimmedProfileId = profileId.trim();
+    if (!trimmedProfileId || !isVoucherId(voucherId)) {
+      return { ok: false, error: 'invalid-input' };
+    }
+
+    const voucher = VOUCHER_BY_ID[voucherId];
+    if (!voucher) {
+      return { ok: false, error: 'invalid-input' };
+    }
+    if (voucher.availabilityStatus === 'coming-soon') {
+      return { ok: false, error: 'coming-soon' };
+    }
+
+    const current = get().snapshot;
+    const eventKey = buildEventClaimKey(
+      'bavi-v1',
+      'voucher-redeem',
+      `${trimmedProfileId}:${voucherId}`,
+    );
+    if (
+      current.ledger.claimedEventKeys.includes(eventKey) ||
+      current.userVouchers.some((v) => v.voucherId === voucherId)
+    ) {
+      return { ok: false, error: 'already-redeemed' };
+    }
+
+    const requiredStamps = voucher.requiredStamps ?? 0;
+    if (stampCount < requiredStamps) {
+      return { ok: false, error: 'insufficient-stamps', requiredStamps };
+    }
+
+    const currentStock = getEffectiveVoucherStock(current, voucherId);
+    if (currentStock <= 0) {
+      return { ok: false, error: 'out-of-stock' };
+    }
+
+    const currentBalance = deriveBalanceFromTransactions(current.ledger.transactions);
+    if (currentBalance < voucher.cost) {
+      return {
+        ok: false,
+        error: 'insufficient-balance',
+        missingXu: voucher.cost - currentBalance,
+      };
+    }
+
+    const nowDate = now ?? new Date();
+    const nowIso = nowDate.toISOString();
+    const validityDays = voucher.validityDays ?? VOUCHER_DEFAULT_VALIDITY_DAYS;
+    const expiresAt = new Date(nowDate.getTime() + validityDays * 86_400_000).toISOString();
+    const code = buildDemoVoucherCode(voucherId, current.userVouchers.length + 1);
+
+    const newUserVoucher: UserVoucher = {
+      id: createUniqueId('uv'),
+      voucherId,
+      title: voucher.title,
+      discountLabel: voucher.discountLabel,
+      code,
+      costXu: voucher.cost,
+      status: 'active',
+      redeemedAt: nowIso,
+      expiresAt,
+      conditionText: voucher.conditionText,
+      partnerNote: voucher.partnerNote,
+    };
+
+    const nextSnapshot: CanonicalRewardSnapshot = {
+      ...current,
+      ledger: {
+        transactions: [
+          ...current.ledger.transactions,
+          {
+            id: createUniqueId('tx'),
+            reason: `Đổi voucher: ${voucher.title} (${voucherId})`,
+            amount: -voucher.cost,
+            createdAt: nowIso,
+            eventKey,
+            source: 'voucher-redeem',
+          },
+        ],
+        claimedEventKeys: [...current.ledger.claimedEventKeys, eventKey],
+      },
+      userVouchers: [...current.userVouchers, newUserVoucher],
+      voucherStockById: {
+        ...current.voucherStockById,
+        [voucherId]: currentStock - 1,
+      },
+    };
+
+    const commitRes = get().commitSnapshot(nextSnapshot);
+    if (!commitRes.ok) {
+      return { ok: false, error: commitRes.error as StorageErrorCode };
+    }
+
+    return { ok: true, userVoucher: newUserVoucher };
+  },
+
+  markVoucherUsed: ({ userVoucherId, now }) => {
+    const current = get().snapshot;
+    const target = current.userVouchers.find((v) => v.id === userVoucherId);
+    if (!target) {
+      return { ok: false, error: 'not-found' };
+    }
+
+    const nowIso = (now ?? new Date()).toISOString();
+    const effectiveStatus = getEffectiveVoucherStatus(target, nowIso);
+    if (effectiveStatus === 'used') {
+      return { ok: false, error: 'already-used' };
+    }
+    if (effectiveStatus === 'expired') {
+      return { ok: false, error: 'expired' };
+    }
+
+    const updatedVoucher: UserVoucher = {
+      ...target,
+      status: 'used',
+      usedAt: nowIso,
+    };
+
+    const nextSnapshot: CanonicalRewardSnapshot = {
+      ...current,
+      userVouchers: current.userVouchers.map((v) =>
+        v.id === userVoucherId ? updatedVoucher : v,
+      ),
+    };
+
+    const commitRes = get().commitSnapshot(nextSnapshot);
+    if (!commitRes.ok) {
+      return { ok: false, error: commitRes.error as StorageErrorCode };
+    }
+
+    return { ok: true, userVoucher: updatedVoucher };
+  },
+
+  syncExpiredVouchers: (now) => {
+    const current = get().snapshot;
+    const nowIso = (now ?? new Date()).toISOString();
+    let changed = false;
+
+    const nextVouchers = current.userVouchers.map((v) => {
+      if (v.status === 'active' && getEffectiveVoucherStatus(v, nowIso) === 'expired') {
+        changed = true;
+        return { ...v, status: 'expired' as const };
+      }
+      return v;
+    });
+
+    if (!changed) return;
+
+    get().commitSnapshot({
+      ...current,
+      userVouchers: nextVouchers,
+    });
   },
 
   clearStorageError: () => set({ lastStorageError: null }),

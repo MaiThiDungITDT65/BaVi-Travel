@@ -93,7 +93,7 @@ Quy tắc phụ thuộc: `src/types/` chỉ chứa type (0 runtime import, loạ
 
 | Dữ liệu | Owner | Nguồn chính (LocalStorage) |
 |---|---|---|
-| `destinationFavoritesCount` | Developer A | `bavi:v1:favorites` |
+| `destinationFavoritesCount` | Developer A | `bavi:v1:favorites` (`useDestinationFavoritesStore` tại `src/stores/destinationFavorites.ts`) |
 | `profileId`, `displayName`, `passportCode`, `passportLevelTitle`, `stampCount`, `visitedDestinationIds` | Developer B | `bavi:v1:profile`, `bavi:v1:passport` |
 | `greenCoins`, `availableLuckyTurns`, `activeVoucherCount` | Developer B | `bavi:v1:rewards` |
 | `cartCount`, `productFavoritesCount` | Developer B | `bavi:v1:cart`, `bavi:v1:product-favorites` |

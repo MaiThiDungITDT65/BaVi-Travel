@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { LUCKY_TREE_RULES, PASSPORT_MILESTONES } from '../constants';
+import { LUCKY_BLESSINGS, LUCKY_TREE_RULES, PASSPORT_MILESTONES } from '../constants';
 import {
   readStorageSafe,
   STORAGE_KEYS,
@@ -10,12 +10,17 @@ import type {
   CanonicalRewardSnapshot,
   GameId,
   LocalDateKey,
+  LuckyBlessing,
+  LuckyBlessingId,
+  LuckyPickRecord,
+  LuckyTreeState,
+  Nv20DailyClaim,
   RewardSource,
   RewardTransaction,
   UserVoucher,
   XuAmount,
 } from '../types';
-import { buildEventClaimKey, toLocalDateKey } from '../utils';
+import { buildEventClaimKey, buildNv20ClaimKey, toLocalDateKey } from '../utils';
 
 const LOCAL_DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -103,6 +108,25 @@ export function countActiveVouchers(
     }
   }
   return count;
+}
+
+export function getEffectiveDailyUsedTurns(
+  luckyTree: LuckyTreeState,
+  today: LocalDateKey = toLocalDateKey(),
+): number {
+  return luckyTree.dailyState.date === today ? luckyTree.dailyState.usedTurns : 0;
+}
+
+export function hasClaimedNv20Today(
+  snapshot: CanonicalRewardSnapshot,
+  profileId: string,
+  today: LocalDateKey = toLocalDateKey(),
+): boolean {
+  const nv20Key = buildNv20ClaimKey(profileId, today);
+  return (
+    snapshot.ledger.claimedEventKeys.includes(nv20Key) ||
+    snapshot.luckyTree.nv20Claims.some((claim) => claim.claimKey === nv20Key)
+  );
 }
 
 function isValidTransaction(value: unknown): value is RewardTransaction {
@@ -211,6 +235,22 @@ export interface DebitXuInput {
   eventKey?: string;
 }
 
+export interface PickLuckyBlessingInput {
+  profileId: string;
+  blessingId?: LuckyBlessingId;
+  now?: Date;
+}
+
+export interface LuckyPickActionResult {
+  ok: boolean;
+  blessing?: LuckyBlessing;
+  xuAwarded?: XuAmount;
+  nv20BonusAwarded?: XuAmount;
+  dailyUsedTurns?: number;
+  remainingTurns?: number;
+  error?: StorageErrorCode | 'invalid-input' | 'no-turns' | 'daily-limit-reached';
+}
+
 export interface RewardStoreState {
   snapshot: CanonicalRewardSnapshot;
   hydrated: boolean;
@@ -221,6 +261,7 @@ export interface RewardStoreState {
   creditReward: (input: CreditRewardInput) => RewardCommitResult;
   creditGameDelta: (input: CreditGameDeltaInput) => RewardCommitResult;
   debitXu: (input: DebitXuInput) => RewardCommitResult;
+  pickLuckyBlessing: (input: PickLuckyBlessingInput) => LuckyPickActionResult;
   clearStorageError: () => void;
   resetRewardsForDemo: () => void;
 }
@@ -427,6 +468,116 @@ export const useRewardStore = create<RewardStoreState>((set, get) => ({
       return commitRes;
     }
     return { ok: true, deltaXu: -amount };
+  },
+
+  pickLuckyBlessing: ({ profileId, blessingId, now }) => {
+    const trimmedProfileId = profileId.trim();
+    if (!trimmedProfileId) {
+      return { ok: false, error: 'invalid-input' };
+    }
+
+    const nowDate = now ?? new Date();
+    const today = toLocalDateKey(nowDate);
+    const nowIso = nowDate.toISOString();
+    const current = get().snapshot;
+
+    if (current.luckyTree.availableTurns <= 0) {
+      return { ok: false, error: 'no-turns' };
+    }
+
+    const effectiveUsed = getEffectiveDailyUsedTurns(current.luckyTree, today);
+    if (effectiveUsed >= LUCKY_TREE_RULES.MAX_DAILY_PICKS) {
+      return { ok: false, error: 'daily-limit-reached' };
+    }
+
+    const blessing =
+      (blessingId ? LUCKY_BLESSINGS.find((b) => b.id === blessingId) : undefined) ??
+      LUCKY_BLESSINGS[Math.floor(Math.random() * LUCKY_BLESSINGS.length)];
+
+    const nextUsedTurns = effectiveUsed + 1;
+    const pickXu = LUCKY_TREE_RULES.XU_PER_PICK;
+    const nextTransactions: RewardTransaction[] = [
+      ...current.ledger.transactions,
+      {
+        id: createUniqueId('tx'),
+        reason: `Hái lộc Ba Vì: ${blessing.title}`,
+        amount: pickXu,
+        createdAt: nowIso,
+        source: 'lucky-tree',
+      },
+    ];
+    const nextClaimedKeys = [...current.ledger.claimedEventKeys];
+    const nextNv20Claims: Nv20DailyClaim[] = [...current.luckyTree.nv20Claims];
+    let nv20BonusAwarded: XuAmount = 0;
+
+    if (
+      nextUsedTurns >= LUCKY_TREE_RULES.NV20_TARGET_DAILY_PICKS &&
+      !hasClaimedNv20Today(current, trimmedProfileId, today)
+    ) {
+      const nv20Key = buildNv20ClaimKey(trimmedProfileId, today);
+      const nv20TxId = createUniqueId('tx');
+      nv20BonusAwarded = LUCKY_TREE_RULES.NV20_BONUS_XU;
+      nextClaimedKeys.push(nv20Key);
+      nextTransactions.push({
+        id: nv20TxId,
+        reason: `Thưởng mốc NV20: Hái đủ 20 lượt trong ngày (${today})`,
+        amount: nv20BonusAwarded,
+        createdAt: nowIso,
+        eventKey: nv20Key,
+        source: 'lucky-tree-nv20',
+      });
+      nextNv20Claims.push({
+        date: today,
+        profileId: trimmedProfileId,
+        claimKey: nv20Key,
+        transactionId: nv20TxId,
+        claimedAt: nowIso,
+      });
+    }
+
+    const pickRecord: LuckyPickRecord = {
+      id: createUniqueId('pick'),
+      date: today,
+      blessingId: blessing.id,
+      xuAwarded: pickXu,
+      nv20BonusAwarded: nv20BonusAwarded > 0 ? nv20BonusAwarded : undefined,
+      pickedAt: nowIso,
+    };
+
+    const nextSnapshot: CanonicalRewardSnapshot = {
+      ...current,
+      ledger: {
+        transactions: nextTransactions,
+        claimedEventKeys: nextClaimedKeys,
+      },
+      luckyTree: {
+        ...current.luckyTree,
+        availableTurns: current.luckyTree.availableTurns - 1,
+        dailyState: {
+          date: today,
+          usedTurns: nextUsedTurns,
+        },
+        nv20Claims: nextNv20Claims,
+        history: [...current.luckyTree.history, pickRecord],
+      },
+    };
+
+    const commitRes = get().commitSnapshot(nextSnapshot);
+    if (!commitRes.ok) {
+      return {
+        ok: false,
+        error: commitRes.error as StorageErrorCode,
+      };
+    }
+
+    return {
+      ok: true,
+      blessing,
+      xuAwarded: pickXu,
+      nv20BonusAwarded,
+      dailyUsedTurns: nextUsedTurns,
+      remainingTurns: nextSnapshot.luckyTree.availableTurns,
+    };
   },
 
   clearStorageError: () => set({ lastStorageError: null }),

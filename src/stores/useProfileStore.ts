@@ -8,6 +8,7 @@ import {
 import type { UserProfile } from '../types';
 import { useHeaderBridge } from './bridge';
 import { useGamesStore } from './useGamesStore';
+import { useMissionsStore } from './useMissionsStore';
 import { usePassportStore } from './usePassportStore';
 import { useRewardStore } from './useRewardStore';
 
@@ -261,6 +262,7 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
     }
     usePassportStore.getState().resetPassportForDemo();
     useGamesStore.getState().resetGamesForDemo();
+    useMissionsStore.getState().resetMissionsForDemo();
     useRewardStore.getState().resetRewardsForDemo();
     set({ profile: null, hydrated: true, lastStorageError: null });
     useHeaderBridge.getState().resetDeveloperBSummary();

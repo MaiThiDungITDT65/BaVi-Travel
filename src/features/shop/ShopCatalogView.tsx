@@ -195,6 +195,7 @@ export function ShopCatalogView() {
       category={PRODUCT_CATEGORY_LABELS[product.category]}
       inStock={product.stock > 0}
       to={buildProductDetailRoute(product.slug)}
+      imagePath={product.image_url}
       mood={product.mood}
       isFavorite={favoriteSet.has(product.id)}
       onToggleFavorite={() => handleToggleFavorite(product)}

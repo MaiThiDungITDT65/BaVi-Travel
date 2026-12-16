@@ -327,6 +327,7 @@ export function ProductDetailView() {
                     category={PRODUCT_CATEGORY_LABELS[item.category]}
                     inStock={item.stock > 0}
                     to={buildProductDetailRoute(item.slug)}
+                    imagePath={item.image_url}
                     mood={item.mood}
                     isFavorite={productFavorites.includes(item.id)}
                     onToggleFavorite={() => {

@@ -211,6 +211,7 @@ export function CartCheckoutView() {
                         <div className="bv-shop-cart-thumb">
                           <Media
                             aspectRatio="4/3"
+                            path={product.image_url}
                             variant={product.mood}
                             label={product.name}
                             showPlaceholderBadge={false}

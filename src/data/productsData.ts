@@ -132,9 +132,9 @@ function buildProductGallery(
     {
       id: `${slug}-main`,
       label: `Ảnh sản phẩm chính — ${name}`,
-      path: null,
+      path: `images/shop-demo/${slug}.svg`,
       mood: primaryMood,
-      caption: 'Khung ảnh sản phẩm chính (slot thay ảnh thật từ khách hàng).',
+      caption: 'Ảnh minh họa mô phỏng sản vật (slot thay ảnh thật từ khách hàng).',
     },
     {
       id: `${slug}-detail`,
@@ -153,7 +153,7 @@ function buildProductGallery(
   ];
 }
 
-export const PRODUCTS_CATALOG: readonly ShopProduct[] = [
+const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
   {
     id: 'sp-01',
     slug: 'banh-sua-non-ba-vi',
@@ -515,6 +515,11 @@ export const PRODUCTS_CATALOG: readonly ShopProduct[] = [
     ),
   },
 ];
+
+export const PRODUCTS_CATALOG: readonly ShopProduct[] = RAW_PRODUCTS_CATALOG.map((product) => ({
+  ...product,
+  image_url: `images/shop-demo/${product.slug}.svg`,
+}));
 
 export const PRODUCT_BY_ID: Readonly<Record<string, ShopProduct>> = PRODUCTS_CATALOG.reduce(
   (acc, product) => {

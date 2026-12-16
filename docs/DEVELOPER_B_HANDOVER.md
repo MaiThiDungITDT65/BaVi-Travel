@@ -18,9 +18,15 @@
   - `/dau-chan/doi-thuong/*` và `/dau-chan/voucher/*` (`Rewards`)
   - `/tinh-hoa/*` (`Shop`)
 - Ranh giới kỹ thuật bắt buộc:
-  - Tất cả lưu trữ dùng `LocalStorage` với key `bavi:v1:*` qua `readStorage` / `writeStorage` tại `src/services/storage.ts`; không gọi backend, không thanh toán thật, không đồng bộ đa thiết bị, không lưu mật khẩu hay dữ liệu cá nhân thật.
+  - Tất cả lưu trữ dùng `LocalStorage` với key `bavi:v1:*` qua `readStorageSafe` / `writeStorageSafe` / `writeAtomicSnapshot` tại `src/services/storage.ts`; không gọi backend, không thanh toán thật, không đồng bộ đa thiết bị, không lưu mật khẩu hay dữ liệu cá nhân thật.
+  - Nguồn import chuẩn:
+    - Kiểu dữ liệu (`CanonicalRewardSnapshot`, `UserProfile`, `Passport`, `StampId`, `GameId`, `LuckyTreeState`, `UserVoucher`, `Product`, `Cart`, `DemoOrder`, `XuAmount`...): import từ `src/types` (`../types`).
+    - Hằng số nghiệp vụ (`STAMP_REGISTRY`, `DESTINATION_BY_ID`, `CHECK_IN_REWARDS`, `PASSPORT_MILESTONES`, `CONFIRMED_GAME_IDS`, `GAME_DEFINITIONS`, `LUCKY_TREE_RULES`, `LUCKY_BLESSINGS`, `GREEN_TRAVEL_MISSION_REWARD`, `VOUCHER_IDS`, `VOUCHER_DEFAULT_VALIDITY_DAYS`): import từ `src/constants` (`../constants`).
+    - Tiện ích chuẩn (`formatVnd`, `formatDateVi`, `toLocalDateKey`, `isDestinationId`, `isStampId`, `isGameId`, `isVoucherId`, `buildEventClaimKey`, `buildNv20ClaimKey`): import từ `src/utils` (`../utils`).
+    - Storage API (`STORAGE_KEYS`, `readStorageSafe`, `writeStorageSafe`, `writeAtomicSnapshot`): import từ `src/services/storage`.
+    - Adapter Header (`useHeaderBridge`, `useHeaderCounts`, `usePassportSummary`, `selectCartCount`, `selectGreenCoins`): import từ `src/stores/bridge`.
   - Mọi chức năng tích thưởng, check-in, voucher và đặt hàng phải gắn nhãn mô phỏng rõ ràng.
-  - Không thay đổi các thư mục thuộc phân hệ khác (`home`, `explore`, `news`, `journey`, `components/layout`, `styles/tokens.css`, `styles/global.css`); CSS riêng của module đặt cục bộ trong từng thư mục `src/features/<module>/`.
+  - Những file shared dùng chung cần trao đổi trước khi chỉnh sửa (không tự ý sửa đơn phương trong feature branch nghiệp vụ): `src/types/*`, `src/constants/*`, `src/utils/*`, `src/services/storage.ts`, `src/stores/bridge.ts`, `src/app/App.tsx`, `src/components/layout/*`, `src/styles/tokens.css`, `src/styles/global.css`. CSS riêng của từng phân hệ đặt cục bộ trong thư mục `src/features/<module>/`.
 
 ## 2. Hướng dẫn clone, cài đặt và chạy dự án
 
@@ -64,16 +70,18 @@
   - Sinh mã hộ chiếu định dạng `BV-000001` và ngày tham gia (ISO).
   - Cho phép chỉnh sửa thông tin hồ sơ cục bộ và chia sẻ tóm tắt hộ chiếu (mô phỏng).
 - Ví Xu xanh & sổ cái giao dịch canonical (`bavi:v1:rewards`):
-  - Quản lý một nguồn sự thật duy nhất gồm: `ledger` (lịch sử cộng/trừ Xu có `id`, `reason`, `amount`, `createdAt`), `claimedEventKeys` (chống nhận trùng theo `campaign+event+subject`), và số dư dẫn xuất không bao giờ âm.
-  - Mọi cập nhật liên quan Xu, lượt hái lộc hoặc đổi voucher phải ghi nguyên tử trong cùng một snapshot `LocalStorage` và kiểm tra giá trị trả về `writeStorage`.
-  - Đồng bộ chỉ số dẫn xuất (`displayName`, `greenCoins`, `cartCount`, `favoritesCount`) sang `useHeaderBridge` bằng `.sync(...)`; không lưu bản sao số dư độc lập tại `bridge.ts`.
+  - Quản lý một nguồn sự thật duy nhất theo kiểu `CanonicalRewardSnapshot` (`STORAGE_KEYS.rewards`) gồm: `ledger` (mảng `transactions: RewardTransaction[]` và `claimedEventKeys: string[]` tạo qua `buildEventClaimKey` / `buildNv20ClaimKey`), `luckyTree`, `userVouchers` và `voucherStockById`.
+  - Mọi cập nhật liên quan Xu, lượt hái lộc hoặc đổi voucher phải ghi nguyên tử trong cùng một snapshot qua `writeAtomicSnapshot(STORAGE_KEYS.rewards, snapshot, validateSnapshot)` và kiểm tra `result.ok` trước khi cập nhật state trong RAM.
+  - Lưu ý nhiều tab trình duyệt: `writeAtomicSnapshot` tránh ghi dở từng key trong một tab nhưng `LocalStorage` vẫn ghi đè theo tab lưu sau; nên đăng ký `window.addEventListener('storage', ...)` trên key `bavi:v1:rewards` để store tự nạp lại khi tab khác vừa cập nhật.
+  - Đồng bộ chỉ số dẫn xuất (`profileId`, `displayName`, `passportCode`, `passportLevelTitle`, `stampCount`, `visitedDestinationIds`, `greenCoins`, `availableLuckyTurns`, `activeVoucherCount`, `cartCount`, `productFavoritesCount`) sang `useHeaderBridge.getState().syncDeveloperBSummary(...)`; khi đổi sang `profileId` khác hoặc đăng xuất (`profileId: null`), bridge tự xóa dữ liệu của hồ sơ cũ (hoặc gọi trực tiếp `resetDeveloperBSummary()`).
+  - Trong React component, đọc dữ liệu bridge qua `useHeaderCounts()`, `usePassportSummary()` hoặc primitive selector (`selectGreenCoins`, `selectCartCount`...) để tránh lặp render vô hạn với Zustand v5.
 
 ## 5. B02 — Hộ chiếu, check-in, dấu mộc và nhật ký
 
 - Giao diện Hộ chiếu điện tử (`bavi:v1:passport`):
   - Trang bìa hộ chiếu (phiên bản thường và phiên bản vàng khi đạt Cấp 5), thông tin chủ sở hữu, tiến độ `x/12` dấu mộc, danh hiệu hiện tại, số Xu tích lũy và thanh tiến độ.
   - Hỗ trợ điều hướng phụ của phân hệ: `Hộ chiếu Ba Vì`, `Trò chơi`, `Hái lộc Ba Vì`, `Đổi thưởng`, `Thể lệ` (bao gồm 9 điều thể lệ theo tài liệu khách hàng).
-- Bộ 12 dấu mộc chuẩn định danh bằng `destinationId` (không map theo tên hiển thị):
+- Bộ 12 dấu mộc chuẩn từ `STAMP_REGISTRY` (`src/constants/destinations.ts`) luôn định danh và liên kết qua `destinationId` (tuyệt đối không map theo tên hiển thị):
   - `P01`: Vườn quốc gia Ba Vì — *Đại ngàn xanh* (`+30 Xu`)
   - `P02`: Khoang Xanh - Suối Tiên — *Dòng suối xanh* (`+30 Xu`)
   - `P03`: Ao Vua — *Huyền tích Ao Vua* (`+30 Xu`)
@@ -127,7 +135,7 @@
   - Giới hạn cứng mỗi ngày (theo ngày local `YYYY-MM-DD`): tối đa **25 lượt hái mỗi ngày**; lượt thứ **26** trong ngày bị từ chối và không trừ `availableTurns`.
 - **NV20 (Thưởng mốc hái lộc trong ngày):**
   - Hoàn thành khi hái đủ `20 lượt` trong cùng một ngày; cộng thêm một giao dịch độc lập `+250 Xu` (tách biệt với `+10 Xu` mỗi lượt).
-  - Mỗi hồ sơ chỉ nhận thưởng `NV20` **1 lần trong ngày** đạt điều kiện (`nv20:<profileId>:<YYYY-MM-DD>`); ghi đồng thời vào `LocalStorage` cùng giao dịch hái lộc để chống cộng trùng khi reload trang hoặc bấm liên tiếp.
+  - Mỗi hồ sơ chỉ nhận thưởng `NV20` **1 lần trong ngày** đạt điều kiện; tạo khóa chống trùng bằng `buildNv20ClaimKey(profileId, today)` (trả về `bavi-v1:nv20:<YYYY-MM-DD>:<profileId>` với `today = toLocalDateKey()`), ghi đồng thời vào `claimedEventKeys` trong `CanonicalRewardSnapshot` qua `writeAtomicSnapshot` để chống cộng trùng khi reload trang hoặc bấm liên tiếp.
   - Sang ngày mới: reset `dailyUsedTurns` về `0` và cho phép tính tiến độ ngày mới, giữ nguyên số dư Xu, `availableTurns` và toàn bộ lịch sử `ledger`.
   - Bảng đối chiếu tổng Xu riêng từ Hái lộc và NV20 trong ngày:
     - `19 lượt = 190 Xu`

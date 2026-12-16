@@ -1,0 +1,217 @@
+import type { DestinationId, DestinationIdentity, Stamp, StampId } from '../types';
+
+/**
+ * Canonical 20 destination & service-group identities (D01–D20) from
+ * docs/client-private/Hanh-trinh-Ba-Vi.docx.
+ * Detailed copy, coordinates, prices, and hours belong in Phase 05 once verified.
+ */
+export const DESTINATION_REGISTRY: readonly DestinationIdentity[] = [
+  {
+    id: 'D01',
+    slug: 'vuon-quoc-gia-ba-vi',
+    name: 'Vườn quốc gia Ba Vì',
+    category: 'nature',
+    kind: 'place',
+    stampId: 'P01',
+    qrAvailable: true,
+  },
+  {
+    id: 'D02',
+    slug: 'rung-thong-cot-400m',
+    name: 'Rừng thông cốt 400 m',
+    category: 'nature',
+    kind: 'sub-place',
+    parentId: 'D01',
+    qrAvailable: false,
+  },
+  {
+    id: 'D03',
+    slug: 'rung-hoa-da-quy',
+    name: 'Rừng hoa dã quỳ',
+    category: 'nature',
+    kind: 'sub-place',
+    parentId: 'D01',
+    qrAvailable: false,
+  },
+  {
+    id: 'D04',
+    slug: 'nha-tho-co-ba-vi',
+    name: 'Nhà thờ cổ Ba Vì',
+    category: 'heritage',
+    kind: 'sub-place',
+    parentId: 'D01',
+    qrAvailable: false,
+  },
+  {
+    id: 'D05',
+    slug: 'thien-son-suoi-nga',
+    name: 'Thiên Sơn – Suối Ngà',
+    category: 'nature',
+    kind: 'place',
+    stampId: 'P04',
+    qrAvailable: true,
+  },
+  {
+    id: 'D06',
+    slug: 'khoang-xanh-suoi-tien',
+    name: 'Khoang Xanh – Suối Tiên',
+    category: 'nature',
+    kind: 'place',
+    stampId: 'P02',
+    qrAvailable: true,
+  },
+  {
+    id: 'D07',
+    slug: 'khu-du-lich-ao-vua',
+    name: 'Khu du lịch Ao Vua',
+    category: 'experience',
+    kind: 'place',
+    stampId: 'P03',
+    qrAvailable: true,
+  },
+  {
+    id: 'D08',
+    slug: 'ho-suoi-hai',
+    name: 'Hồ Suối Hai',
+    category: 'nature',
+    kind: 'place',
+    stampId: 'P09',
+    qrAvailable: true,
+  },
+  {
+    id: 'D09',
+    slug: 'khu-di-tich-k9-da-chong',
+    name: 'Khu di tích K9 – Đá Chông',
+    category: 'heritage',
+    kind: 'place',
+    stampId: 'P05',
+    qrAvailable: true,
+  },
+  {
+    id: 'D10',
+    slug: 'den-thuong',
+    name: 'Đền Thượng',
+    category: 'heritage',
+    kind: 'place',
+    stampId: 'P06',
+    qrAvailable: true,
+  },
+  {
+    id: 'D11',
+    slug: 'den-trung',
+    name: 'Đền Trung',
+    category: 'heritage',
+    kind: 'place',
+    stampId: 'P07',
+    qrAvailable: true,
+  },
+  {
+    id: 'D12',
+    slug: 'den-ha',
+    name: 'Đền Hạ',
+    category: 'heritage',
+    kind: 'place',
+    stampId: 'P08',
+    qrAvailable: true,
+  },
+  {
+    id: 'D13',
+    slug: 'doi-che-ba-trai',
+    name: 'Đồi chè Ba Trại',
+    category: 'nature',
+    kind: 'place',
+    stampId: 'P10',
+    qrAvailable: true,
+  },
+  {
+    id: 'D14',
+    slug: 'ban-mien',
+    name: 'Bản Miền',
+    category: 'heritage',
+    kind: 'place',
+    stampId: 'P12',
+    qrAvailable: true,
+  },
+  {
+    id: 'D15',
+    slug: 'trang-trai-bo-sua',
+    name: 'Trang trại bò sữa',
+    category: 'experience',
+    kind: 'service-group',
+    stampId: 'P11',
+    qrAvailable: true,
+    requiresPartnerConfirmation: true,
+  },
+  {
+    id: 'D16',
+    slug: 'nong-trai-trai-nghiem',
+    name: 'Nông trại trải nghiệm',
+    category: 'experience',
+    kind: 'service-group',
+    qrAvailable: false,
+    requiresPartnerConfirmation: true,
+  },
+  {
+    id: 'D17',
+    slug: 'khu-cam-trai',
+    name: 'Khu cắm trại',
+    category: 'experience',
+    kind: 'service-group',
+    qrAvailable: false,
+    requiresPartnerConfirmation: true,
+  },
+  {
+    id: 'D18',
+    slug: 'co-so-tam-la-thuoc',
+    name: 'Cơ sở tắm lá thuốc',
+    category: 'experience',
+    kind: 'service-group',
+    qrAvailable: false,
+    requiresPartnerConfirmation: true,
+  },
+  {
+    id: 'D19',
+    slug: 'co-so-gioi-thieu-dac-san',
+    name: 'Cơ sở giới thiệu đặc sản',
+    category: 'experience',
+    kind: 'service-group',
+    qrAvailable: false,
+    requiresPartnerConfirmation: true,
+  },
+  {
+    id: 'D20',
+    slug: 'khu-nghi-duong',
+    name: 'Khu nghỉ dưỡng',
+    category: 'experience',
+    kind: 'service-group',
+    qrAvailable: false,
+    requiresPartnerConfirmation: true,
+  },
+] as const;
+
+export const DESTINATION_BY_ID: Readonly<Record<DestinationId, DestinationIdentity>> =
+  DESTINATION_REGISTRY.reduce(
+    (acc, item) => {
+      acc[item.id] = item;
+      return acc;
+    },
+    {} as Record<DestinationId, DestinationIdentity>,
+  );
+
+/** Canonical 12 passport stamps (P01–P12) mapped to stable DestinationIds. */
+export const STAMP_REGISTRY: readonly Stamp[] = [
+  { id: 'P01', destinationId: 'D01', name: 'Đại ngàn xanh', illustrationLabel: 'Cây thông và núi', rewardXu: 30 },
+  { id: 'P02', destinationId: 'D06', name: 'Dòng suối xanh', illustrationLabel: 'Thác nước', rewardXu: 30 },
+  { id: 'P03', destinationId: 'D07', name: 'Huyền tích Ao Vua', illustrationLabel: 'Mặt hồ và sóng nước', rewardXu: 30 },
+  { id: 'P04', destinationId: 'D05', name: 'Sơn thủy hữu tình', illustrationLabel: 'Núi và dòng thác', rewardXu: 30 },
+  { id: 'P05', destinationId: 'D09', name: 'Dấu ấn lịch sử', illustrationLabel: 'Mái nhà và hàng cây', rewardXu: 30 },
+  { id: 'P06', destinationId: 'D10', name: 'Đỉnh thiêng Tản Viên', illustrationLabel: 'Mái đền trên núi', rewardXu: 30 },
+  { id: 'P07', destinationId: 'D11', name: 'Linh thiêng núi Tản', illustrationLabel: 'Mái đền giữa rừng', rewardXu: 30 },
+  { id: 'P08', destinationId: 'D12', name: 'Về miền huyền tích', illustrationLabel: 'Cổng đền', rewardXu: 30 },
+  { id: 'P09', destinationId: 'D08', name: 'Bình yên mặt hồ', illustrationLabel: 'Mặt trời và đảo nhỏ', rewardXu: 30 },
+  { id: 'P10', destinationId: 'D13', name: 'Hương chè xứ Đoài', illustrationLabel: 'Búp chè', rewardXu: 30 },
+  { id: 'P11', destinationId: 'D15', name: 'Vị ngọt Ba Vì', illustrationLabel: 'Bò sữa và bình sữa', rewardXu: 30 },
+  { id: 'P12', destinationId: 'D14', name: 'Tri thức đại ngàn', illustrationLabel: 'Lá dược liệu', rewardXu: 30 },
+] as const;
+
+export const STAMP_IDS: readonly StampId[] = STAMP_REGISTRY.map((s) => s.id as StampId);

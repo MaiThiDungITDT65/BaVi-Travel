@@ -1,15 +1,142 @@
-# Data contract v0.2 — synchronized with confirmed game & Hái lộc rules
+# Data Contract v1.0 — Shared Architecture (`BaVi-Travel`)
 
-Types: `src/types/index.ts`. Storage: `src/services/storage.ts`. Keys `bavi:v1:*`. All stores validate data, handle malformed JSON and quota errors. Use canonical stable customer location IDs, never invent conflicting IDs. A owns location dataset. B maps stamps by `destinationId`, not by display name. Preserve `parent_id`. Unconfirmed data fields remain absent, never fake coordinates or prices. Monetary units VND integer, duration minutes, dates ISO (`YYYY-MM-DD` local date for daily counters); show estimate/source and updated date. Itinerary dataset BV01–BV30 is not populated in this foundation. Review full customer source before extending types.
+Tài liệu hợp đồng dữ liệu dùng chung cho hai lập trình viên phát triển song song (Task `F03`). Tất cả kiểu dữ liệu, hằng số, helper, storage và bridge đều chạy 100% ở frontend với `LocalStorage` mô phỏng (không backend, không giao dịch thật, không lưu mật khẩu hay dữ liệu cá nhân thật).
 
-B owns canonical reward state. Store ledger, claimed event keys, balance derivation, check-in and reward issuance consistently; use a single persisted transaction snapshot for coupled award/voucher mutations. Do not allow negative balance. LocalStorage cannot guarantee tamper resistance or global uniqueness. Header bridge (`src/stores/bridge.ts`) must be derived from canonical B stores, not an independent persisted balance. Do not store actual passwords, payment details, or real contact data. Bound image size, handle storage failures. Demo-only orders and profiles.
+---
 
-## Confirmed Rules Contract for Developer B (`B03` & `B04`)
+## 1. Cấu trúc thư mục dùng chung
 
-- **Games (`bavi:v1:games`):** Strictly 3 games (`Bạn hiểu Ba Vì đến đâu`, `Nhìn hình đoán địa danh`, `Nông trại Ba Vì`). Only award delta on best reward improvement: `max(0, newBestReward - oldBestReward)`. Do not add a 4th game.
-- **Nhiệm vụ du lịch xanh:** Modeled as a mission/task state inside the mission system (not as a game). Follow only explicitly specified mission conditions without inventing extra criteria.
-- **Hái lộc & NV20 state separation (`bavi:v1:rewards`):** Clearly distinguish four distinct pieces of state:
-  1. `availableTurns` (`number >= 0`): Earned solely from completing tasks/milestones. Never auto-grant 25 turns/day. Do not invent expiration for unused turns.
-  2. `dailyLuckyState` (`{ date: string; usedTurns: number }`): `date` is local `YYYY-MM-DD`; `usedTurns` tracks turns used on that day up to a hard cap of `25`. On a new local day, reset `usedTurns` to `0` and update `date` while preserving `availableTurns`, Xu balance, and `ledger`. Reject any pick when `availableTurns <= 0` or `usedTurns >= 25` (the 26th turn of the day must be rejected).
-  3. `ledger` (`RewardTransaction[]`): Canonical immutable event log. Each successful Hái lộc turn records `+10 Xu`; reaching `usedTurns === 20` on a day records an independent `NV20` bonus transaction of `+250 Xu` (yielding daily Hái lộc+NV20 totals of `19 -> 190`, `20 -> 450`, `21 -> 460`, `25 -> 500`).
-  4. `claimedEventKeys` (`string[]` / Set): One-time claims keyed by `campaign+event+subject`. `NV20` claim key is scoped per profile and local day (e.g. `nv20:<profileId>:<YYYY-MM-DD>`) and persisted atomically inside the same storage snapshot as the turn decrement and ledger append so reloads or rapid repeated clicks cannot grant duplicate `NV20` rewards.
+```text
+src/
+├── types/
+│   ├── common.ts        # IsoDateString, LocalDateKey, VndAmount, XuAmount, Minutes, VerificationStatus
+│   ├── destination.ts   # DestinationId (D01–D20), DestinationIdentity, Destination
+│   ├── article.ts       # ArticleId, ArticleCategory, Article
+│   ├── journey.ts       # TravelPreferences, TripDurationSpec (hỗ trợ BV30 4N3Đ & N ngày), Itinerary*, Journey*
+│   ├── passport.ts      # StampId (P01–P12), UserProfile, Stamp, CheckIn, TravelMemory, Achievement, Passport
+│   ├── game.ts          # GameId (đúng 3 game), GameDefinition, GameResult, GameProgress, GameReward
+│   ├── mission.ts       # Mission, MissionProgress, MissionReward, GreenTravelMissionTask
+│   ├── reward.ts        # XuTransaction, RewardLedger, LuckyTreeState, Nv20DailyClaim, Voucher*, CanonicalRewardSnapshot
+│   ├── product.ts       # ProductCategory, Supplier, Product
+│   ├── cart.ts          # CartItem, Cart, DemoOrderItem, DemoOrder
+│   └── index.ts         # Public barrel re-export tất cả domain types
+├── constants/
+│   ├── destinations.ts  # DESTINATION_REGISTRY (D01–D20), DESTINATION_BY_ID, STAMP_REGISTRY (P01–P12)
+│   ├── rewards.ts       # CHECK_IN_REWARDS, PASSPORT_MILESTONES, CONFIRMED_GAME_IDS, LUCKY_TREE_RULES, VOUCHER_IDS, JOURNEY_SCORE_WEIGHTS
+│   ├── routes.ts        # ROUTES & URL builders
+│   └── index.ts
+├── utils/
+│   ├── format.ts        # formatVnd, formatDateVi, toLocalDateKey, formatDurationMinutes, isValidTripDurationSpec, normalizeTripDurationSpec, formatTripDuration
+│   ├── ids.ts           # isDestinationId, isVoucherId, resolveEffectiveFeeDestinationIds, buildEventClaimKey, buildNv20ClaimKey
+│   └── index.ts
+├── services/
+│   └── storage.ts       # STORAGE_KEYS, STORAGE_SCHEMA_VERSION, readStorageSafe, writeStorageSafe, writeAtomicSnapshot
+└── stores/
+    └── bridge.ts        # useHeaderBridge, useHeaderCounts, usePassportSummary, syncDeveloperBSummary, resetDeveloperBSummary, syncDeveloperASummary, resetDeveloperASummary, selectVisitedDestinationIdsForJourney
+```
+
+Quy tắc phụ thuộc: `src/types/` chỉ chứa type (0 runtime import, loại bỏ nguy cơ circular dependency). `src/constants/` và `src/utils/` chỉ import từ `src/types/` và nội bộ lẫn nhau.
+
+---
+
+## 2. Danh sách Domain Models chính
+
+- **Common (`common.ts`):** `IsoDateString`, `IsoDateTimeString`, `LocalDateKey` (`YYYY-MM-DD`), `VndAmount` (số nguyên VNĐ), `XuAmount` (số nguyên Xu xanh), `Minutes`, `AssetPath`, `VerificationStatus`, `DataProvenance`.
+- **Destinations (`destination.ts`):** `DestinationId` (`D01`–`D20`), `DestinationCategory`, `DestinationKind`, `TransportMode`, `TravelDifficulty`, `DestinationIdentity`, `DestinationAssetRef`, `Destination`.
+- **News (`article.ts`):** `ArticleId`, `ArticleCategory`, `ArticleMediaRef`, `Article`.
+- **Journey (`journey.ts`):** `TripDurationPreset` (`'half-day' | 'one-day' | 'two-days' | 'three-days' | 'four-days' | 'custom'`), `TripDurationSpec`, `CompanionType`, `BudgetTier`, `TravelInterest`, `TravelStyle`, `AccommodationPreference`, `SpecialRequirement`, `TravelPreferences`, `TravelCost`, `TravelSegment`, `ItineraryStop`, `ItineraryDay`, `ItineraryTemplate`, `Itinerary`, `JourneyScoreBreakdown`, `JourneyScore`, `JourneyRecommendation`.
+- **Passport (`passport.ts`):** `StampId` (`P01`–`P12`), `PassportLevel` (`1..5`), `UserProfile`, `Stamp`, `TravelMemory`, `CheckInFeedback`, `CheckIn`, `Achievement`, `Passport`.
+- **Games (`game.ts`):** `GameId` (`'bavi-quiz' | 'landmark-guess' | 'bavi-farm'`), `GameDefinition`, `GameResult`, `GameProgress`, `GameReward`.
+- **Missions (`mission.ts`):** `MissionCategory`, `MissionId`, `Mission`, `MissionProgress`, `MissionReward`, `GreenTravelMissionTask` (*Nhiệm vụ du lịch xanh* nằm trong domain nhiệm vụ, không phải trò chơi thứ tư).
+- **Rewards & Hái lộc (`reward.ts`):** `RewardTransaction` / `XuTransaction`, `RewardEvent`, `RewardLedger`, `LuckyBlessing`, `DailyLuckyState`, `Nv20DailyClaim`, `LuckyPickRecord`, `LuckyTreeState`, `VoucherId` (`V01`–`V20`), `VoucherCategory`, `VoucherStatus`, `Voucher`, `UserVoucher`, `VoucherRedemption`, `CanonicalRewardSnapshot`.
+- **Shop & Cart (`product.ts`, `cart.ts`):** `ProductCategory`, `Supplier`, `Product`, `CartItem`, `Cart`, `DemoOrderItem`, `DemoOrderCustomerInfo`, `DemoOrder`.
+
+---
+
+## 3. Quy ước ID & Quan hệ giữa các Domain
+
+- **Địa điểm (`D01`–`D20`):**
+  - `D01` (Vườn quốc gia Ba Vì) là điểm cha của `D02` (Rừng thông cốt 400 m), `D03` (Rừng hoa dã quỳ) và `D04` (Nhà thờ cổ Ba Vì) qua trường `parent_id` / `parentId: 'D01'`.
+  - Khi tính vé vào cổng cho các địa điểm có cùng `parent_id`, dùng `resolveEffectiveFeeDestinationIds()` để không tính trùng vé vào Vườn quốc gia (chỉ khử trùng vé cổng chung từ điểm cha `D01`; nếu điểm con có phí dịch vụ riêng được xác nhận trong dữ liệu, vẫn phải giữ danh sách điểm dừng gốc để cộng khoản phí riêng đó).
+  - `D15`–`D20` là nhóm dịch vụ (`kind: 'service-group'`, `requiresPartnerConfirmation: true`); chưa tự bịa tọa độ, giá vé hay giờ mở cửa trước khi xác nhận cơ sở cụ thể.
+- **Dấu mộc (`P01`–`P12`) & Voucher (`V01`–`V20`):** Dấu mộc liên kết tới địa điểm bằng `destinationId` ổn định (`D01`, `D06`, `D07`, `D05`, `D09`, `D10`, `D11`, `D12`, `D08`, `D13`, `D15`, `D14`), tuyệt đối không ghép theo tên hiển thị. Danh sách 20 mã voucher chuẩn nằm tại `VOUCHER_IDS` và kiểm tra bằng `isVoucherId()`.
+- **Hành trình (`BV01`–`BV30`):** `TravelPreferences.duration` mở rộng tới `'four-days'` và `'custom'` kèm `durationSpec: { preset, days, nights }` để hỗ trợ đầy đủ mẫu `BV30` (4 ngày 3 đêm) và chuyến đi từ 4 ngày trở lên. Luôn kiểm tra hoặc chuẩn hóa bằng `isValidTripDurationSpec()` / `normalizeTripDurationSpec()` để chặn số ngày âm hoặc mâu thuẫn giữa `duration` và `durationSpec`.
+- **Trò chơi & Nhiệm vụ:** Chỉ tồn tại đúng 3 `GameId` trong `CONFIRMED_GAME_IDS`. Thưởng game theo công thức chênh lệch `max(0, newBestReward - oldBestReward)`.
+- **Hái lộc & NV20 (nghiệp vụ Phase 03.1):**
+  - `availableTurns`: chỉ nhận từ nhiệm vụ/cột mốc (không tự động cấp 25 lượt/ngày, chưa tự quy định hạn sử dụng lượt chưa dùng).
+  - `dailyState`: `{ date: LocalDateKey; usedTurns: number }`, giới hạn tối đa `25` lượt/ngày (`MAX_DAILY_PICKS = 25`), mỗi lượt hợp lệ cộng `+10 Xu`. Lượt thứ `26` trong ngày bị từ chối.
+  - `NV20`: thưởng thêm `+250 Xu` độc lập khi `usedTurns` đạt `20` trong ngày; mỗi hồ sơ nhận tối đa `1 lần/ngày` với khóa `buildNv20ClaimKey(profileId, localDate)`. Qua ngày mới reset `usedTurns` về `0`, giữ nguyên số dư Xu, `availableTurns` và `ledger`.
+
+---
+
+## 4. Quy ước Tiền tệ, Thời gian & Ngày tháng
+
+- **Tiền tệ:** `VndAmount` là số nguyên VNĐ (`325000`); hiển thị qua `formatVnd()`.
+- **Thời lượng:** Dạng phút (`Minutes`) cho từng điểm dừng và `TripDurationSpec` cho toàn chuyến đi; hiển thị qua `formatDurationMinutes()` / `formatTripDuration()`.
+- **Ngày tháng:** Lưu chuẩn ISO (`IsoDateString` / `IsoDateTimeString`), hiển thị qua `formatDateVi()`, riêng bộ đếm ngày Hái lộc & NV20 dùng ngày local `LocalDateKey` (`YYYY-MM-DD`) qua `toLocalDateKey()`.
+
+---
+
+## 5. Storage Architecture (`src/services/storage.ts`)
+
+- **Namespace & Keys:** Giữ nguyên prefix `bavi:v1:*` tại `STORAGE_KEYS` (`profile`, `favorites`, `journeys`, `passport`, `rewards`, `games`, `missions`, `cart`, `orders`, `productFavorites`).
+- **Schema version:** `STORAGE_SCHEMA_VERSION = 1`. Dữ liệu mới lưu theo `StorageEnvelope<T>` (`{ version, updatedAt, data }`), vẫn đọc tương thích dữ liệu thô chưa có envelope (`version = 0`) và yêu cầu `migrations` đủ từng bước liên tiếp khi nâng cấp từ `version >= 1` lên `targetVersion`. Nếu dữ liệu lưu có `version > targetVersion`, trả về `error: 'unsupported-version'` cùng fallback và không ghi đè dữ liệu gốc.
+- **An toàn lỗi:** `readStorageSafe()` phân biệt `unavailable`, `malformed-json`, `validation-failed`, `migration-failed`, `unsupported-version` và không bao giờ ghi đè hoặc xóa dữ liệu hiện có khi đọc lỗi. `writeStorageSafe()` bắt `QuotaExceededError` (`quota-exceeded`) mà không xóa key khác.
+- **Lưu nguyên tử (`writeAtomicSnapshot`):** Các thay đổi liên quan nhau (`ledger` + `claimedEventKeys` + `luckyTree` + `userVouchers`) phải gộp vào `CanonicalRewardSnapshot` và ghi một lần qua `writeAtomicSnapshot()` để tránh lệch trạng thái khi reload hoặc đầy bộ nhớ trong một tab.
+- *Lưu ý giới hạn nhiều tab & mô phỏng:* `writeAtomicSnapshot()` chỉ bảo đảm ghi một key trong một tab đơn lẻ, **không** khóa chống tranh chấp read-modify-write đồng thời giữa nhiều tab trình duyệt (`LocalStorage` ghi sau thắng). Store nghiệp vụ của Developer B nên lắng nghe sự kiện `window.addEventListener('storage', ...)` để đồng bộ lại trạng thái khi tab khác cập nhật `STORAGE_KEYS.rewards`. Website không bảo đảm chống gian lận hay xác thực như backend thật.
+
+---
+
+## 6. Bridge API & Quyền sở hữu (`src/stores/bridge.ts`)
+
+`useHeaderBridge` chỉ là adapter hiển thị dẫn xuất cho Header/Navigation, không thay thế store lưu trữ chính.
+
+| Dữ liệu | Owner | Nguồn chính (LocalStorage) |
+|---|---|---|
+| `destinationFavoritesCount` | Developer A | `bavi:v1:favorites` |
+| `profileId`, `displayName`, `passportCode`, `passportLevelTitle`, `stampCount`, `visitedDestinationIds` | Developer B | `bavi:v1:profile`, `bavi:v1:passport` |
+| `greenCoins`, `availableLuckyTurns`, `activeVoucherCount` | Developer B | `bavi:v1:rewards` |
+| `cartCount`, `productFavoritesCount` | Developer B | `bavi:v1:cart`, `bavi:v1:product-favorites` |
+| `favoritesCount` | Dẫn xuất tự động | `destinationFavoritesCount + productFavoritesCount` |
+
+- **Hooks & Selectors an toàn với React 19 / Zustand v5:** Trong React component, dùng **`useHeaderCounts()`**, **`usePassportSummary()`** (đã bọc `useShallow`) hoặc các primitive selector (`selectCartCount`, `selectFavoritesCount`, `selectGreenCoins`, `selectStampCount`, `selectDisplayName`); không truyền trực tiếp selector tạo object mới (`selectHeaderCounts`, `selectPassportSummary`) vào `useHeaderBridge(...)` nếu chưa bọc `useShallow` để tránh infinite render loop.
+- **Consent Gate & Đổi hồ sơ:** **`selectVisitedDestinationIdsForJourney(state, userConsented)`** chỉ trả về `visitedDestinationIds` khi người dùng đồng ý và trả về tham chiếu mảng rỗng bất biến `EMPTY_DESTINATION_IDS` khi từ chối/thu hồi đồng ý. Khi gọi `syncDeveloperBSummary({ profileId })` với `profileId` mới (hoặc `null`), bridge tự động xóa dữ liệu hộ chiếu/Xu/voucher của hồ sơ cũ mà vẫn giữ nguyên `destinationFavoritesCount`. Có thể dùng `resetDeveloperBSummary()` / `resetDeveloperASummary()` để reset riêng phần dữ liệu từng owner.
+
+---
+
+## 7. Ví dụ Import và Sử dụng
+
+```ts
+import type { CanonicalRewardSnapshot, TravelPreferences } from '../types';
+import { DESTINATION_BY_ID, LUCKY_TREE_RULES } from '../constants';
+import { buildNv20ClaimKey, formatVnd, resolveEffectiveFeeDestinationIds, toLocalDateKey } from '../utils';
+import { readStorageSafe, STORAGE_KEYS, writeAtomicSnapshot } from '../services/storage';
+import { selectVisitedDestinationIdsForJourney, useHeaderBridge } from '../stores/bridge';
+
+// 1. Tránh tính trùng vé điểm cha/con
+const feeRoots = resolveEffectiveFeeDestinationIds(['D01', 'D02', 'D04']); // ['D01']
+const parkName = DESTINATION_BY_ID.D01.name;
+
+// 2. Tạo khóa chống nhận trùng NV20 trong ngày
+const today = toLocalDateKey();
+const nv20Key = buildNv20ClaimKey('user-01', today);
+const bonus = LUCKY_TREE_RULES.NV20_BONUS_XU; // 250
+
+// 3. Đồng bộ Header Bridge từ store nghiệp vụ của Developer B
+useHeaderBridge.getState().syncDeveloperBSummary({
+  displayName: 'Đoàn Thuỳ Dương',
+  greenCoins: 450,
+  stampCount: 4,
+  cartCount: 2,
+});
+
+// 4. Đọc lịch sử điểm đã ghé cho Hành trình (chỉ khi có sự đồng ý)
+const visited = selectVisitedDestinationIdsForJourney(useHeaderBridge.getState(), true);
+```
+
+---
+
+## 8. Quy trình đề xuất thay đổi Shared Contract
+
+- Không tự ý sửa `src/types/*`, `src/constants/*`, `src/utils/*`, `src/services/storage.ts`, `src/stores/bridge.ts` trong feature branch nghiệp vụ mà chưa trao đổi.
+- Khi cần thêm trường hoặc thay đổi contract: mở mô tả thay đổi kèm lý do trên nhánh riêng, giữ tương thích ngược (trường mới đặt optional hoặc cung cấp migration trong `storage.ts`), cập nhật unit test + `docs/DATA_CONTRACT.md`, và review chéo giữa Developer A và Developer B trước khi merge vào `develop`.

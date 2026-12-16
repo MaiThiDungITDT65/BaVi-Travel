@@ -1,7 +1,8 @@
 # Acceptance checklist
 
-## Foundation (Executed in Chrome / CLI)
-Install, lockfile, lint, typecheck, unit test (5/5 in `tests/storage.test.ts` and `tests/assets.test.ts`), build, preview under `/BaVi-Travel/`, five routes, 404, mobile nav, no horizontal overflow across `320/375/390/768/1024/1440/1920px`, keyboard focus & skip-link, reduced motion, video fallback, reload/hash routes, no console errors. Still unverified: WebKit and real macOS/iOS Safari; Playwright E2E suite not yet installed.
+## Foundation & Shared Data Contract (Executed in Chrome / CLI)
+- Install (`npm ci`), lockfile, `lint`, `typecheck`, `build`, preview under `/BaVi-Travel/`, five routes, 404, mobile nav, no horizontal overflow across `320/375/390/768/1024/1440/1920px`, keyboard focus & skip-link, reduced motion, video fallback, reload/hash routes, no console errors. Still unverified: WebKit and real macOS/iOS Safari; Playwright E2E suite not yet installed.
+- **Shared Contract Unit Tests (`tests/`):** Storage read/write, malformed JSON, quota failure (`QuotaExceededError`), unavailable storage, schema migration (`v0 -> v1`), future schema (`unsupported-version`) without overwrite, strict multi-step migration gap (`migration-failed`), `writeAtomicSnapshot`, stable ID uniqueness (`D01`–`D20`, `P01`–`P12`, `V01`–`V20`), parent-child fee deduplication (`D02/D03/D04 -> D01`), `BV30` 4-day/3-night & custom trip duration validation/normalization (rejecting negative/contradictory specs), `23:59 -> 00:00` local midnight rollover (`toLocalDateKey` + `buildNv20ClaimKey`), business constants consistency (3 games, Hái lộc 10 Xu/25 max, NV20 +250 Xu at 20 turns, Journey score weights = 100), and Header Bridge sync (partial updates, negative clamping, profile switch/logout reset without wiping Dev A favorites, consent denial/revocation with stable frozen array reference).
 
 ## Module QA (Pending — do not mark PASS until implemented and executed)
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.

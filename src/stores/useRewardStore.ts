@@ -1,0 +1,448 @@
+import { create } from 'zustand';
+import { LUCKY_TREE_RULES, PASSPORT_MILESTONES } from '../constants';
+import {
+  readStorageSafe,
+  STORAGE_KEYS,
+  type StorageErrorCode,
+  writeAtomicSnapshot,
+} from '../services/storage';
+import type {
+  CanonicalRewardSnapshot,
+  GameId,
+  LocalDateKey,
+  RewardSource,
+  RewardTransaction,
+  UserVoucher,
+  XuAmount,
+} from '../types';
+import { buildEventClaimKey, toLocalDateKey } from '../utils';
+
+const LOCAL_DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isNonNegativeInt(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0;
+}
+
+export function createUniqueId(prefix: string): string {
+  if (typeof globalThis.crypto !== 'undefined' && typeof globalThis.crypto.randomUUID === 'function') {
+    return `${prefix}-${globalThis.crypto.randomUUID()}`;
+  }
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+export function createDefaultRewardSnapshot(
+  today: LocalDateKey = toLocalDateKey(),
+): CanonicalRewardSnapshot {
+  return {
+    ledger: {
+      transactions: [],
+      claimedEventKeys: [],
+    },
+    luckyTree: {
+      availableTurns: 0,
+      dailyState: {
+        date: today,
+        usedTurns: 0,
+      },
+      nv20Claims: [],
+      history: [],
+      grantedMissionTurnIds: [],
+    },
+    userVouchers: [],
+    voucherStockById: {},
+  };
+}
+
+export function deriveBalanceFromTransactions(
+  transactions: readonly RewardTransaction[],
+): XuAmount {
+  let total = 0;
+  for (const tx of transactions) {
+    if (typeof tx.amount === 'number' && Number.isFinite(tx.amount)) {
+      total += Math.trunc(tx.amount);
+    }
+  }
+  return Math.trunc(total);
+}
+
+export function deriveTotalEarned(transactions: readonly RewardTransaction[]): XuAmount {
+  let total = 0;
+  for (const tx of transactions) {
+    if (typeof tx.amount === 'number' && Number.isFinite(tx.amount) && tx.amount > 0) {
+      total += Math.trunc(tx.amount);
+    }
+  }
+  return total;
+}
+
+export function deriveTotalSpent(transactions: readonly RewardTransaction[]): XuAmount {
+  let total = 0;
+  for (const tx of transactions) {
+    if (typeof tx.amount === 'number' && Number.isFinite(tx.amount) && tx.amount < 0) {
+      total += Math.abs(Math.trunc(tx.amount));
+    }
+  }
+  return total;
+}
+
+export function countActiveVouchers(
+  vouchers: readonly UserVoucher[],
+  nowIso: string = new Date().toISOString(),
+): number {
+  const nowMs = Date.parse(nowIso);
+  let count = 0;
+  for (const voucher of vouchers) {
+    if (voucher.status !== 'active') continue;
+    const expiresMs = Date.parse(voucher.expiresAt);
+    if (!Number.isNaN(expiresMs) && !Number.isNaN(nowMs) && expiresMs > nowMs) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+function isValidTransaction(value: unknown): value is RewardTransaction {
+  if (!isPlainObject(value)) return false;
+  return (
+    typeof value.id === 'string' &&
+    value.id.length > 0 &&
+    typeof value.reason === 'string' &&
+    typeof value.amount === 'number' &&
+    Number.isInteger(value.amount) &&
+    Number.isFinite(value.amount) &&
+    typeof value.createdAt === 'string'
+  );
+}
+
+function isValidUserVoucher(value: unknown): value is UserVoucher {
+  if (!isPlainObject(value)) return false;
+  return (
+    typeof value.id === 'string' &&
+    typeof value.voucherId === 'string' &&
+    typeof value.title === 'string' &&
+    typeof value.code === 'string' &&
+    isNonNegativeInt(value.costXu) &&
+    (value.status === 'active' || value.status === 'used' || value.status === 'expired') &&
+    typeof value.redeemedAt === 'string' &&
+    typeof value.expiresAt === 'string'
+  );
+}
+
+export function isCanonicalRewardSnapshot(value: unknown): value is CanonicalRewardSnapshot {
+  if (!isPlainObject(value)) return false;
+
+  const { ledger, luckyTree, userVouchers, voucherStockById } = value;
+  if (!isPlainObject(ledger) || !isPlainObject(luckyTree)) return false;
+
+  if (
+    !Array.isArray(ledger.transactions) ||
+    !ledger.transactions.every(isValidTransaction) ||
+    !Array.isArray(ledger.claimedEventKeys) ||
+    !ledger.claimedEventKeys.every((k) => typeof k === 'string')
+  ) {
+    return false;
+  }
+
+  // Enforce non-negative Xu invariant across the canonical ledger
+  if (deriveBalanceFromTransactions(ledger.transactions) < 0) {
+    return false;
+  }
+
+  if (
+    !isNonNegativeInt(luckyTree.availableTurns) ||
+    !isPlainObject(luckyTree.dailyState) ||
+    typeof luckyTree.dailyState.date !== 'string' ||
+    !LOCAL_DATE_KEY_RE.test(luckyTree.dailyState.date) ||
+    !isNonNegativeInt(luckyTree.dailyState.usedTurns) ||
+    luckyTree.dailyState.usedTurns > LUCKY_TREE_RULES.MAX_DAILY_PICKS ||
+    !Array.isArray(luckyTree.nv20Claims) ||
+    !Array.isArray(luckyTree.history) ||
+    !Array.isArray(luckyTree.grantedMissionTurnIds) ||
+    !luckyTree.grantedMissionTurnIds.every((id) => typeof id === 'string')
+  ) {
+    return false;
+  }
+
+  if (!Array.isArray(userVouchers) || !userVouchers.every(isValidUserVoucher)) {
+    return false;
+  }
+
+  if (!isPlainObject(voucherStockById)) return false;
+  for (const stock of Object.values(voucherStockById)) {
+    if (!isNonNegativeInt(stock)) return false;
+  }
+
+  return true;
+}
+
+export interface RewardCommitResult {
+  ok: boolean;
+  duplicate?: boolean;
+  deltaXu?: XuAmount;
+  luckyTurnsGranted?: number;
+  error?: StorageErrorCode | 'invalid-input' | 'insufficient-balance';
+}
+
+export interface CreditRewardInput {
+  eventKey?: string;
+  reason: string;
+  amount: XuAmount;
+  source: RewardSource;
+  luckyTurnsGranted?: number;
+  grantedMissionTurnId?: string;
+}
+
+export interface CreditGameDeltaInput {
+  gameId: GameId;
+  newBestReward: XuAmount;
+  oldBestReward: XuAmount;
+  reason: string;
+  grantFirstCompletionTurn?: boolean;
+}
+
+export interface DebitXuInput {
+  reason: string;
+  amount: XuAmount;
+  source: RewardSource;
+  eventKey?: string;
+}
+
+export interface RewardStoreState {
+  snapshot: CanonicalRewardSnapshot;
+  hydrated: boolean;
+  lastStorageError: StorageErrorCode | null;
+  hydrate: () => void;
+  commitSnapshot: (next: CanonicalRewardSnapshot) => RewardCommitResult;
+  claimProfileInitBonus: (profileId: string) => RewardCommitResult;
+  creditReward: (input: CreditRewardInput) => RewardCommitResult;
+  creditGameDelta: (input: CreditGameDeltaInput) => RewardCommitResult;
+  debitXu: (input: DebitXuInput) => RewardCommitResult;
+  clearStorageError: () => void;
+  resetRewardsForDemo: () => void;
+}
+
+export const useRewardStore = create<RewardStoreState>((set, get) => ({
+  snapshot: createDefaultRewardSnapshot(),
+  hydrated: false,
+  lastStorageError: null,
+
+  hydrate: () => {
+    const res = readStorageSafe(STORAGE_KEYS.rewards, {
+      fallback: createDefaultRewardSnapshot(),
+      validate: isCanonicalRewardSnapshot,
+    });
+    set({
+      snapshot: res.value,
+      hydrated: true,
+      lastStorageError: res.ok ? null : (res.error ?? 'unavailable'),
+    });
+  },
+
+  commitSnapshot: (next) => {
+    const result = writeAtomicSnapshot(
+      STORAGE_KEYS.rewards,
+      next,
+      isCanonicalRewardSnapshot,
+    );
+    if (!result.ok) {
+      set({ lastStorageError: result.error ?? 'write-failed' });
+      return { ok: false, error: result.error ?? 'write-failed' };
+    }
+    set({ snapshot: next, hydrated: true, lastStorageError: null });
+    return { ok: true };
+  },
+
+  claimProfileInitBonus: (profileId) => {
+    const trimmedId = profileId.trim();
+    if (!trimmedId) {
+      return { ok: false, error: 'invalid-input' };
+    }
+    const levelOne = PASSPORT_MILESTONES[0];
+    const eventKey = buildEventClaimKey('bavi-v1', 'profile-init', trimmedId);
+    return get().creditReward({
+      eventKey,
+      reason: `Khởi tạo Hộ chiếu Ba Vì — Danh hiệu ${levelOne.title}`,
+      amount: levelOne.bonusXu,
+      source: 'profile-init',
+      luckyTurnsGranted: levelOne.luckyTurnsGranted,
+    });
+  },
+
+  creditReward: (input) => {
+    const amount = Math.floor(input.amount);
+    const turns = Math.floor(input.luckyTurnsGranted ?? 0);
+    if (!Number.isFinite(input.amount) || amount < 0 || !Number.isFinite(turns) || turns < 0) {
+      return { ok: false, error: 'invalid-input' };
+    }
+    if (amount === 0 && turns === 0 && !input.grantedMissionTurnId) {
+      return { ok: true, deltaXu: 0, luckyTurnsGranted: 0 };
+    }
+
+    const current = get().snapshot;
+    if (input.eventKey && current.ledger.claimedEventKeys.includes(input.eventKey)) {
+      return { ok: false, duplicate: true };
+    }
+
+    const nowIso = new Date().toISOString();
+    const nextTransactions =
+      amount > 0
+        ? [
+            ...current.ledger.transactions,
+            {
+              id: createUniqueId('tx'),
+              reason: input.reason,
+              amount,
+              createdAt: nowIso,
+              eventKey: input.eventKey,
+              source: input.source,
+            } satisfies RewardTransaction,
+          ]
+        : current.ledger.transactions;
+
+    const nextClaimedKeys = input.eventKey
+      ? [...current.ledger.claimedEventKeys, input.eventKey]
+      : current.ledger.claimedEventKeys;
+
+    const nextGrantedMissionTurnIds =
+      input.grantedMissionTurnId &&
+      !current.luckyTree.grantedMissionTurnIds.includes(input.grantedMissionTurnId)
+        ? [...current.luckyTree.grantedMissionTurnIds, input.grantedMissionTurnId]
+        : current.luckyTree.grantedMissionTurnIds;
+
+    const nextSnapshot: CanonicalRewardSnapshot = {
+      ...current,
+      ledger: {
+        transactions: nextTransactions,
+        claimedEventKeys: nextClaimedKeys,
+      },
+      luckyTree: {
+        ...current.luckyTree,
+        availableTurns: current.luckyTree.availableTurns + turns,
+        grantedMissionTurnIds: nextGrantedMissionTurnIds,
+      },
+    };
+
+    const commitRes = get().commitSnapshot(nextSnapshot);
+    if (!commitRes.ok) {
+      return commitRes;
+    }
+    return { ok: true, deltaXu: amount, luckyTurnsGranted: turns };
+  },
+
+  creditGameDelta: ({ gameId, newBestReward, oldBestReward, reason, grantFirstCompletionTurn }) => {
+    if (!Number.isFinite(newBestReward) || !Number.isFinite(oldBestReward)) {
+      return { ok: false, error: 'invalid-input' };
+    }
+    const delta = Math.max(0, Math.floor(newBestReward) - Math.floor(oldBestReward));
+    const current = get().snapshot;
+    const firstTurnKey = buildEventClaimKey('bavi-v1', 'game-first-turn', gameId);
+    const shouldGrantTurn =
+      Boolean(grantFirstCompletionTurn) && !current.ledger.claimedEventKeys.includes(firstTurnKey);
+    const turnsToGrant = shouldGrantTurn ? 1 : 0;
+
+    if (delta === 0 && turnsToGrant === 0) {
+      return { ok: true, deltaXu: 0, luckyTurnsGranted: 0 };
+    }
+
+    const nowIso = new Date().toISOString();
+    const nextTransactions =
+      delta > 0
+        ? [
+            ...current.ledger.transactions,
+            {
+              id: createUniqueId('tx'),
+              reason,
+              amount: delta,
+              createdAt: nowIso,
+              source: 'game' as const,
+            } satisfies RewardTransaction,
+          ]
+        : current.ledger.transactions;
+
+    const nextClaimedKeys = shouldGrantTurn
+      ? [...current.ledger.claimedEventKeys, firstTurnKey]
+      : current.ledger.claimedEventKeys;
+
+    const nextSnapshot: CanonicalRewardSnapshot = {
+      ...current,
+      ledger: {
+        transactions: nextTransactions,
+        claimedEventKeys: nextClaimedKeys,
+      },
+      luckyTree: {
+        ...current.luckyTree,
+        availableTurns: current.luckyTree.availableTurns + turnsToGrant,
+      },
+    };
+
+    const commitRes = get().commitSnapshot(nextSnapshot);
+    if (!commitRes.ok) {
+      return commitRes;
+    }
+    return { ok: true, deltaXu: delta, luckyTurnsGranted: turnsToGrant };
+  },
+
+  debitXu: (input) => {
+    const amount = Math.floor(input.amount);
+    if (!Number.isFinite(input.amount) || amount <= 0) {
+      return { ok: false, error: 'invalid-input' };
+    }
+
+    const current = get().snapshot;
+    if (input.eventKey && current.ledger.claimedEventKeys.includes(input.eventKey)) {
+      return { ok: false, duplicate: true };
+    }
+
+    const currentBalance = deriveBalanceFromTransactions(current.ledger.transactions);
+    if (currentBalance - amount < 0) {
+      return { ok: false, error: 'insufficient-balance' };
+    }
+
+    const nextSnapshot: CanonicalRewardSnapshot = {
+      ...current,
+      ledger: {
+        transactions: [
+          ...current.ledger.transactions,
+          {
+            id: createUniqueId('tx'),
+            reason: input.reason,
+            amount: -amount,
+            createdAt: new Date().toISOString(),
+            eventKey: input.eventKey,
+            source: input.source,
+          } satisfies RewardTransaction,
+        ],
+        claimedEventKeys: input.eventKey
+          ? [...current.ledger.claimedEventKeys, input.eventKey]
+          : current.ledger.claimedEventKeys,
+      },
+    };
+
+    const commitRes = get().commitSnapshot(nextSnapshot);
+    if (!commitRes.ok) {
+      return commitRes;
+    }
+    return { ok: true, deltaXu: -amount };
+  },
+
+  clearStorageError: () => set({ lastStorageError: null }),
+
+  resetRewardsForDemo: () => {
+    try {
+      if (typeof globalThis !== 'undefined' && globalThis.localStorage) {
+        globalThis.localStorage.removeItem(STORAGE_KEYS.rewards);
+      }
+    } catch {
+      // Ignore unavailable storage during demo reset
+    }
+    set({
+      snapshot: createDefaultRewardSnapshot(),
+      hydrated: true,
+      lastStorageError: null,
+    });
+  },
+}));

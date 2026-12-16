@@ -1,0 +1,1596 @@
+.bv-passport-page {
+  padding-bottom: var(--space-16);
+}
+
+.bv-passport-section {
+  padding-block: var(--space-10);
+}
+
+.bv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Inline Alerts & Shared Textarea
+   -------------------------------------------------------------------------- */
+.bv-storage-banner-wrap {
+  padding-top: var(--space-6);
+}
+
+.bv-inline-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  font-size: var(--text-body-sm);
+  line-height: 1.55;
+  margin-bottom: var(--space-5);
+}
+
+.bv-inline-alert-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.bv-inline-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.bv-alert-warning {
+  background: var(--color-sunflower-pale);
+  border-color: var(--color-sunflower-deep);
+  color: var(--color-ink);
+}
+
+.bv-alert-dismiss {
+  flex-shrink: 0;
+}
+
+.bv-textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  resize: vertical;
+}
+
+.bv-textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Registration Layout (B01 Onboarding)
+   -------------------------------------------------------------------------- */
+.bv-reg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.bv-passport-cover-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--color-forest) 0%, var(--color-forest-deep) 100%);
+  color: var(--color-ivory);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-lg);
+}
+
+.bv-cover-topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--color-ivory);
+  pointer-events: none;
+}
+
+.bv-cover-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  border: 1px solid rgba(225, 181, 75, 0.35);
+  padding: var(--space-6);
+  border-radius: var(--radius-xs);
+}
+
+.bv-cover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-sunflower);
+}
+
+.bv-cover-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(225, 181, 75, 0.55);
+  background: rgba(248, 245, 237, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-sunflower);
+  overflow: hidden;
+}
+
+.bv-cover-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bv-cover-titles .eyebrow {
+  color: var(--color-sunflower);
+  margin-bottom: var(--space-2);
+}
+
+.bv-cover-titles h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  color: var(--color-white);
+  margin-bottom: var(--space-1);
+}
+
+.bv-cover-subtitle {
+  font-size: var(--text-body-sm);
+  color: rgba(248, 245, 237, 0.78);
+  margin: 0;
+}
+
+.bv-cover-divider {
+  color: var(--color-sunflower);
+  opacity: 0.75;
+}
+
+.bv-cover-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.bv-cover-meta dt {
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: rgba(248, 245, 237, 0.68);
+  margin-bottom: 2px;
+}
+
+.bv-cover-meta dd {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-white);
+  word-break: break-word;
+}
+
+.bv-cover-sim-note {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(248, 245, 237, 0.14);
+  font-size: var(--text-caption);
+  color: rgba(248, 245, 237, 0.72);
+}
+
+/* Registration Form Card */
+.bv-reg-form-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.bv-reg-form-header {
+  margin-bottom: var(--space-6);
+}
+
+.bv-reg-form-header h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  color: var(--color-forest-deep);
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.bv-reg-form-header p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-reg-form,
+.bv-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.bv-form-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Avatar Field */
+.bv-avatar-field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.bv-avatar-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: var(--color-ivory-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-forest);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bv-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bv-avatar-actions {
+  flex: 1;
+  min-width: 200px;
+}
+
+.bv-avatar-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.bv-file-trigger {
+  cursor: pointer;
+}
+
+/* Interests Field */
+.bv-interest-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.bv-interest-fieldset legend {
+  margin-bottom: var(--space-2);
+}
+
+.bv-interest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bv-interest-chip {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.bv-interest-chip:hover {
+  border-color: var(--color-forest);
+}
+
+.bv-interest-chip.is-selected {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+/* Terms Checkbox */
+.bv-terms-block {
+  padding: var(--space-4);
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.bv-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+.bv-checkbox-row input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-forest);
+  cursor: pointer;
+}
+
+.bv-reg-submit-row {
+  padding-top: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Passport Identity Hero Band (Standard & Level 5 Gold Edition)
+   -------------------------------------------------------------------------- */
+.bv-passport-hero-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--color-forest) 0%, var(--color-forest-deep) 100%);
+  color: var(--color-ivory);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-6);
+}
+
+.bv-passport-hero-card.is-gold-edition {
+  background: linear-gradient(145deg, #2b230d 0%, #5a4212 50%, #1b382a 100%);
+  border: 2px solid var(--color-sunflower);
+  box-shadow: 0 24px 54px -16px rgba(154, 114, 24, 0.35);
+}
+
+.bv-passport-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.bv-passport-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  flex: 1;
+  min-width: 260px;
+}
+
+.bv-passport-identity-copy {
+  flex: 1;
+  min-width: 220px;
+}
+
+.bv-passport-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-sunflower);
+  background: rgba(248, 245, 237, 0.12);
+  color: var(--color-sunflower);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bv-passport-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bv-passport-badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+
+.bv-passport-name {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  color: var(--color-white);
+  margin: 0 0 var(--space-1);
+}
+
+.bv-passport-meta-line {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-body-sm);
+  color: rgba(248, 245, 237, 0.84);
+}
+
+.bv-passport-progress-wrap {
+  max-width: 420px;
+}
+
+.bv-passport-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-caption);
+  color: rgba(248, 245, 237, 0.82);
+  margin-bottom: var(--space-1);
+}
+
+.bv-passport-progress-track {
+  height: 8px;
+  width: 100%;
+  background: rgba(248, 245, 237, 0.18);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.bv-passport-progress-fill {
+  height: 100%;
+  background: var(--color-sunflower);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-base) var(--ease-cinematic);
+}
+
+.bv-passport-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* KPI Strip */
+.bv-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.bv-kpi-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-xs);
+}
+
+.bv-kpi-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-subtle);
+  margin: 0 0 var(--space-2);
+}
+
+.bv-kpi-value {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  font-weight: 600;
+  color: var(--color-forest-deep);
+  margin: 0;
+}
+
+.bv-kpi-sub {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   12 Stamps Grid (B02)
+   -------------------------------------------------------------------------- */
+.bv-stamps-proposal-note {
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  margin: 0 0 var(--space-5);
+}
+
+.bv-stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.bv-stamp-card {
+  text-align: left;
+  background: var(--color-white);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition:
+    transform var(--duration-fast) var(--ease-cinematic),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.bv-stamp-card.is-locked {
+  background: var(--color-ivory-deep);
+  opacity: 0.92;
+}
+
+.bv-stamp-card.is-unlocked {
+  border-style: solid;
+  border-color: var(--color-sunflower);
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-sunflower-pale) 160%);
+  box-shadow: var(--shadow-xs);
+}
+
+.bv-stamp-trigger:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-forest);
+  box-shadow: var(--shadow-sm);
+}
+
+.bv-stamp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.bv-stamp-code {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.bv-stamp-unlocked-icon {
+  color: var(--status-success);
+}
+
+.bv-stamp-seal-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bv-mini-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: 1px dashed var(--border-strong);
+  background: var(--color-ivory);
+  color: var(--color-ink-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bv-mini-seal.is-unlocked {
+  border: 2px solid var(--color-sunflower);
+  background: var(--color-forest);
+  color: var(--color-sunflower);
+}
+
+.bv-stamp-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-forest-deep);
+  margin: 0 0 2px;
+}
+
+.bv-stamp-place {
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+.bv-stamp-note {
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Memories Grid (B02)
+   -------------------------------------------------------------------------- */
+.bv-memories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.bv-memory-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-xs);
+}
+
+.bv-memory-card-media {
+  aspect-ratio: 16 / 10;
+  background: var(--color-ivory-deep);
+  overflow: hidden;
+}
+
+.bv-memory-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bv-memory-card-body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.bv-memory-date {
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-memory-caption {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+  flex: 1;
+}
+
+.bv-memory-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  border-top: 1px solid var(--border-hairline);
+  padding-top: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Check-in Wizard & Stamp Detail Modals (B02)
+   -------------------------------------------------------------------------- */
+.bv-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.bv-wizard-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-wizard-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.bv-wizard-step {
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--color-ivory);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink-subtle);
+  text-align: center;
+}
+
+.bv-wizard-step.is-current {
+  border-color: var(--color-forest);
+  background: var(--color-forest);
+  color: var(--color-white);
+}
+
+.bv-wizard-step.is-done {
+  border-color: var(--color-sunflower);
+  background: var(--color-sunflower-pale);
+  color: var(--color-forest-deep);
+}
+
+.bv-method-switch {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.bv-code-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-code-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bv-code-chip {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-white);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.bv-code-chip.is-selected {
+  border-color: var(--color-forest);
+  background: var(--color-forest);
+  color: var(--color-white);
+}
+
+.bv-code-chip.is-checked {
+  border-color: var(--color-green);
+  background: var(--color-green-pale);
+  color: var(--color-forest-deep);
+}
+
+.bv-qr-sim-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bv-qr-frame {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 2px dashed var(--color-forest);
+  background: var(--color-ivory);
+  border-radius: var(--radius-xs);
+  color: var(--color-forest);
+}
+
+.bv-qr-frame p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+.bv-qr-select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.bv-qr-place-btn {
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  text-align: left;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.bv-qr-place-btn.is-selected {
+  border-color: var(--color-forest);
+  background: var(--color-sunflower-pale);
+  color: var(--color-forest-deep);
+}
+
+.bv-checkin-preview-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.bv-checkin-preview-box > .bv-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.bv-checkin-preview-box h4 {
+  font-family: var(--font-display);
+  margin: 2px 0 var(--space-1);
+  color: var(--color-forest-deep);
+}
+
+.bv-checkin-preview-box p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-wizard-celebrate {
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+}
+
+.bv-stamp-seal-hero {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto var(--space-4);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-sunflower);
+  background: var(--color-forest);
+  color: var(--color-sunflower);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bv-wizard-celebrate h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  color: var(--color-forest-deep);
+  margin: 0 0 var(--space-2);
+}
+
+.bv-celebrate-sub {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-celebrate-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.bv-step-intro h4 {
+  font-family: var(--font-display);
+  margin: 0 0 var(--space-1);
+  color: var(--color-forest-deep);
+}
+
+.bv-step-intro p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-memory-photo-preview {
+  margin-top: var(--space-3);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  max-height: 220px;
+}
+
+.bv-memory-photo-preview img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.bv-star-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bv-star-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--color-white);
+  color: var(--color-ink-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bv-star-btn.is-active {
+  border-color: var(--color-sunflower-deep);
+  background: var(--color-sunflower-pale);
+  color: var(--color-sunflower-deep);
+}
+
+/* Stamp Detail Modal */
+.bv-stamp-detail-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-xs);
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: var(--space-4);
+}
+
+.bv-stamp-detail-hero h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-forest-deep);
+  margin: var(--space-1) 0 2px;
+}
+
+.bv-stamp-motif-note {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+.bv-stamp-seal-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bv-stamp-seal-circle.is-locked {
+  border: 1px dashed var(--border-strong);
+  background: var(--color-ivory-deep);
+  color: var(--color-ink-subtle);
+}
+
+.bv-stamp-seal-circle.is-unlocked {
+  border: 2px solid var(--color-sunflower);
+  background: var(--color-forest);
+  color: var(--color-sunflower);
+}
+
+.bv-detail-desc {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+.bv-detail-proposal {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+.bv-reward-breakdown-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.bv-detail-subblock {
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-detail-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.bv-detail-subhead h5 {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-forest-deep);
+}
+
+.bv-inline-form-card {
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.bv-detail-memory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-detail-memory-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.bv-detail-memory-item img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+
+.bv-detail-memory-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.bv-detail-memory-copy p {
+  margin: 0 0 2px;
+  font-size: var(--text-body-sm);
+}
+
+.bv-detail-memory-copy small {
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-detail-memory-actions {
+  display: flex;
+  align-items: center;
+}
+
+.bv-feedback-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bv-feedback-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-sunflower-deep);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+}
+
+.bv-feedback-note {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+/* Ambassador Certificate Modal */
+.bv-certificate-sheet {
+  background: linear-gradient(155deg, #fffdf6 0%, var(--color-sunflower-pale) 100%);
+  border: 2px solid var(--color-sunflower);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.bv-certificate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.bv-certificate-icon {
+  color: var(--color-sunflower-deep);
+}
+
+.bv-certificate-name {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  color: var(--color-forest-deep);
+  margin: 0 0 var(--space-1);
+}
+
+.bv-certificate-code {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+.bv-certificate-body {
+  margin: var(--space-4) 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+.bv-certificate-perks {
+  text-align: left;
+  max-width: 480px;
+  margin: 0 auto var(--space-4);
+  padding-left: var(--space-5);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bv-certificate-disclaimer {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Tabs Panels: Overview, Wallet Ledger, Rules
+   -------------------------------------------------------------------------- */
+.bv-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.bv-panel-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+}
+
+.bv-panel-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-forest-deep);
+  margin: 0 0 var(--space-4);
+}
+
+.bv-profile-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.bv-profile-dl dt {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink-subtle);
+  margin-bottom: 2px;
+}
+
+.bv-profile-dl dd {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.bv-interest-summary {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* Milestone Ladder */
+.bv-milestone-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-milestone-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  background: var(--color-ivory);
+}
+
+.bv-milestone-item.is-unlocked {
+  background: var(--color-sunflower-pale);
+  border-color: var(--color-sunflower);
+}
+
+.bv-milestone-info strong {
+  display: block;
+  font-size: var(--text-body-sm);
+  color: var(--color-forest-deep);
+}
+
+.bv-milestone-info span {
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+.bv-quick-modules {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.bv-module-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.bv-module-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-forest-deep);
+  margin: 0 0 var(--space-2);
+}
+
+.bv-module-card p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+/* Wallet Ledger */
+.bv-ledger-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.bv-ledger-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.bv-filter-btn {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.bv-filter-btn.is-active {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-white);
+}
+
+.bv-ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-ledger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.bv-ledger-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bv-ledger-reason {
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.bv-ledger-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-ledger-amount {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bv-ledger-amount.is-credit {
+  color: var(--status-success);
+}
+
+.bv-ledger-amount.is-debit {
+  color: var(--status-warning);
+}
+
+/* Modals */
+.bv-modal-actions-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.bv-share-card {
+  background: var(--color-ivory);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: var(--space-5);
+}
+
+.bv-share-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.bv-share-code {
+  font-weight: 700;
+  font-size: var(--text-caption);
+  letter-spacing: 0.08em;
+  color: var(--color-forest);
+}
+
+.bv-share-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--color-forest-deep);
+  margin: 0 0 2px;
+}
+
+.bv-share-level {
+  font-size: var(--text-body-sm);
+  color: var(--color-green);
+  font-weight: 600;
+  margin: 0 0 var(--space-4);
+}
+
+.bv-share-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-share-stats dt {
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-share-stats dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-body-sm);
+  color: var(--color-forest-deep);
+}
+
+.bv-reset-copy {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+/* Rules View (9 Articles) */
+.bv-rules-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-8);
+}
+
+.bv-rules-articles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.bv-rule-article {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bv-rule-article h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-forest-deep);
+  margin: 0 0 var(--space-2);
+}
+
+.bv-rule-article ul {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+.bv-rules-support-bar {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.bv-rules-support-bar h4 {
+  font-family: var(--font-display);
+  margin: 0 0 4px;
+  color: var(--color-forest-deep);
+}
+
+.bv-rules-support-bar p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (320px–1920px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .bv-reg-grid,
+  .bv-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bv-kpi-strip,
+  .bv-stamps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bv-memories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bv-quick-modules {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .bv-reg-form-card,
+  .bv-passport-cover-card,
+  .bv-passport-hero-card,
+  .bv-panel-card,
+  .bv-rules-card {
+    padding: var(--space-5);
+  }
+
+  .bv-cover-inner {
+    padding: var(--space-4);
+  }
+
+  .bv-form-two-col,
+  .bv-profile-dl,
+  .bv-kpi-strip,
+  .bv-stamps-grid,
+  .bv-memories-grid,
+  .bv-share-stats,
+  .bv-qr-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bv-wizard-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bv-ledger-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-interest-chip,
+  .bv-stamp-card,
+  .bv-passport-progress-fill {
+    transition: none;
+  }
+}

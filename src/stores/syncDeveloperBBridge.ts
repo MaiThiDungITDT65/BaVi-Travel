@@ -14,6 +14,7 @@ import {
   deriveBalanceFromTransactions,
   useRewardStore,
 } from './useRewardStore';
+import { calculateCartSummary, useShopStore } from './useShopStore';
 
 let subscriptionsRegistered = false;
 
@@ -21,10 +22,17 @@ export function syncDeveloperBBridge(): void {
   const profile = useProfileStore.getState().profile;
   const passport = usePassportStore.getState().passport;
   const snapshot = useRewardStore.getState().snapshot;
+  const shop = useShopStore.getState();
+  const cartSummary = calculateCartSummary(shop.cart);
+  const productFavoritesCount = shop.productFavorites.length;
   const bridge = useHeaderBridge.getState();
 
   if (!profile) {
-    bridge.syncDeveloperBSummary({ profileId: null });
+    bridge.syncDeveloperBSummary({
+      profileId: null,
+      cartCount: cartSummary.itemCount,
+      productFavoritesCount,
+    });
     return;
   }
 
@@ -42,6 +50,8 @@ export function syncDeveloperBBridge(): void {
     greenCoins: deriveBalanceFromTransactions(snapshot.ledger.transactions),
     availableLuckyTurns: snapshot.luckyTree.availableTurns,
     activeVoucherCount: countActiveVouchers(snapshot.userVouchers),
+    cartCount: cartSummary.itemCount,
+    productFavoritesCount,
   });
 }
 
@@ -57,6 +67,9 @@ export function ensureDeveloperBSubscriptions(): void {
   useRewardStore.subscribe(() => {
     syncDeveloperBBridge();
   });
+  useShopStore.subscribe(() => {
+    syncDeveloperBBridge();
+  });
 }
 
 export function hydrateDeveloperBStores(): void {
@@ -66,6 +79,7 @@ export function hydrateDeveloperBStores(): void {
   useGamesStore.getState().hydrate();
   useMissionsStore.getState().hydrate();
   useRewardStore.getState().hydrate();
+  useShopStore.getState().hydrate();
   syncDeveloperBBridge();
 }
 
@@ -84,6 +98,14 @@ export function handleStorageSyncEvent(key: string | null): void {
   }
   if (key === null || key === STORAGE_KEYS.rewards) {
     useRewardStore.getState().hydrate();
+  }
+  if (
+    key === null ||
+    key === STORAGE_KEYS.cart ||
+    key === STORAGE_KEYS.productFavorites ||
+    key === STORAGE_KEYS.orders
+  ) {
+    useShopStore.getState().hydrate();
   }
   syncDeveloperBBridge();
 }

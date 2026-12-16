@@ -1,6 +1,6 @@
 # Work breakdown
 
-Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01 (Foundation validation), Phase 02 (Premium UI/UX, Design System, Header/Footer, Shared Component Library, Cinematic Homepage, Motion & Asset Registry), Phase 03 (GitHub Integration & Team Handover), Phase 03.1 (Requirements Sync & Developer B Handover), and Phase 04–04.1 (`F03` shared data contract) are complete and merged on `develop`. Phase 05 (`A01` — Khám phá Ba Vì & Destination Detail + Destination Favorites) is implemented on `feature/explore-destinations` awaiting PR review. Other business modules remain pending.
+Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01 (Foundation validation), Phase 02 (Premium UI/UX, Design System, Header/Footer, Shared Component Library, Cinematic Homepage, Motion & Asset Registry), Phase 03 (GitHub Integration & Team Handover), Phase 03.1 (Requirements Sync & Developer B Handover), Phase 04–04.1 (`F03` shared data contract), and Phase 05 (`A01` Khám phá Ba Vì) are complete and merged on `develop`. Phase 06 (`A02` — Ba Vì News & 5 bài báo chi tiết) is implemented on `feature/bavi-news` awaiting PR review. Other business modules remain pending.
 
 | ID | Owner | Task | Status |
 |---|---|---|---|
@@ -8,8 +8,8 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | F02 | A | Visual desktop/mobile review; Cinematic Homepage + full client intro copy | Done |
 | F03 | A+B | Confirm schema, canonical IDs, route contracts, open questions | Done |
 | F04 | A | Shared UI components, Motion, accessibility, Dev Showcase, integration hooks | Done |
-| A01 | A | Explore and detail pages, favorites | Done (On `feature/explore-destinations` — Pending PR Review) |
-| A02 | A | Five News articles | Pending |
+| A01 | A | Explore and detail pages, favorites | Done |
+| A02 | A | Five News articles | Done (On `feature/bavi-news` — Pending PR Review) |
 | A03 | A | All 30 itinerary templates and verified destination dataset | Pending |
 | A04 | A | Six-question planner and conditional accommodation | Pending |
 | A05 | A | Filtering, scoring, cost, exceptions, result UI | Pending |

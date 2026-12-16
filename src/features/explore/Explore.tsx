@@ -1,3 +1,13 @@
-import { Container, PageHero, EmptyState, ButtonLink } from '../../components/ui';
-// FOUNDATION ONLY — replace this placeholder inside the assigned feature folder.
-export function Explore(){return <><PageHero eyebrow="KHÁM PHÁ BA VÌ" title="Một miền xanh - Muôn điều khám phá" description="Thiên nhiên & Cảnh quan · Văn hóa & Di sản · Trải nghiệm & Nghỉ dưỡng"/><Container><EmptyState title="Module đang phát triển">Chức năng này chưa được triển khai. Đây là trang khung để đội phát triển tiếp tục xây dựng theo đặc tả.</EmptyState><div className="placeholder-actions"><ButtonLink to="/tin-tuc">Ba Vì News</ButtonLink></div></Container></>}
+import { Route, Routes } from 'react-router-dom';
+import { DestinationDetailPage } from './DestinationDetailPage';
+import { ExplorePage } from './ExplorePage';
+import './Explore.css';
+
+export function Explore() {
+  return (
+    <Routes>
+      <Route index element={<ExplorePage />} />
+      <Route path=":slugOrId" element={<DestinationDetailPage />} />
+    </Routes>
+  );
+}

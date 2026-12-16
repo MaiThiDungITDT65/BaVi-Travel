@@ -1,3 +1,5 @@
+import type { DestinationId } from '../types';
+
 export type MediaMood = 'forest' | 'heritage' | 'tea' | 'lake' | 'craft' | 'news';
 
 export interface AssetSlot {
@@ -94,7 +96,180 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     mood: 'news',
     status: 'pending',
   },
+  'explore.hero': {
+    id: 'explore.hero',
+    src: null,
+    alt: 'Khám phá Ba Vì — Rừng đại ngàn, suối núi Tản, mái đền cổ kính và bản làng bình dị',
+    recommendedSize: '2560x1440 WebP (16:9)',
+    mood: 'forest',
+    status: 'pending',
+  },
+  'destination.D01': {
+    id: 'destination.D01',
+    src: null,
+    alt: 'Vườn quốc gia Ba Vì — Cung đường xuyên rừng, rừng thông hoặc biển mây trên đỉnh núi',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'forest',
+    status: 'pending',
+  },
+  'destination.D02': {
+    id: 'destination.D02',
+    src: null,
+    alt: 'Rừng thông cốt 400 m — Không gian rừng thông xanh mát và khu vực dã ngoại',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'forest',
+    status: 'pending',
+  },
+  'destination.D03': {
+    id: 'destination.D03',
+    src: null,
+    alt: 'Rừng hoa dã quỳ Ba Vì — Sắc vàng mùa thu rực rỡ dưới tán rừng đại ngàn',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'forest',
+    status: 'pending',
+  },
+  'destination.D04': {
+    id: 'destination.D04',
+    src: null,
+    alt: 'Nhà thờ cổ Ba Vì — Những bức tường đá phủ rêu phong giữa rừng cây',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'heritage',
+    status: 'pending',
+  },
+  'destination.D05': {
+    id: 'destination.D05',
+    src: null,
+    alt: 'Thiên Sơn – Suối Ngà — Thác nước đổ xuống hồ giữa không gian núi rừng Ba Vì',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'forest',
+    status: 'pending',
+  },
+  'destination.D06': {
+    id: 'destination.D06',
+    src: null,
+    alt: 'Khoang Xanh – Suối Tiên — Thác nước tự nhiên và những dòng suối chảy qua ghềnh đá',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'lake',
+    status: 'pending',
+  },
+  'destination.D07': {
+    id: 'destination.D07',
+    src: null,
+    alt: 'Khu du lịch Ao Vua — Hồ nước, thác nước và không gian vui chơi dưới chân núi Tản Viên',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'lake',
+    status: 'pending',
+  },
+  'destination.D08': {
+    id: 'destination.D08',
+    src: null,
+    alt: 'Hồ Suối Hai — Toàn cảnh mặt hồ rộng lớn với những hòn đảo xanh dưới chân núi Ba Vì',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'lake',
+    status: 'pending',
+  },
+  'destination.D09': {
+    id: 'destination.D09',
+    src: null,
+    alt: 'Khu di tích K9 – Đá Chông — Khu nhà sàn và không gian di tích lịch sử giữa rừng cây',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'heritage',
+    status: 'pending',
+  },
+  'destination.D10': {
+    id: 'destination.D10',
+    src: null,
+    alt: 'Đền Thượng — Ngôi đền tựa vào núi đá giữa mây trời trên đỉnh Tản Viên',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'heritage',
+    status: 'pending',
+  },
+  'destination.D11': {
+    id: 'destination.D11',
+    src: null,
+    alt: 'Đền Trung — Kiến trúc đền cổ kính ẩn mình giữa sườn núi và rừng cây Ba Vì',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'heritage',
+    status: 'pending',
+  },
+  'destination.D12': {
+    id: 'destination.D12',
+    src: null,
+    alt: 'Đền Hạ — Cổng đền và không gian văn hóa tâm linh dưới chân núi Tản',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'heritage',
+    status: 'pending',
+  },
+  'destination.D13': {
+    id: 'destination.D13',
+    src: null,
+    alt: 'Đồi chè Ba Trại — Những luống chè xanh uốn lượn trên triền đồi vào buổi sáng',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'tea',
+    status: 'pending',
+  },
+  'destination.D14': {
+    id: 'destination.D14',
+    src: null,
+    alt: 'Bản Miền – Văn hóa người Dao — Trang phục truyền thống, vườn dược liệu và thuốc Nam',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'craft',
+    status: 'pending',
+  },
+  'destination.D15': {
+    id: 'destination.D15',
+    src: null,
+    alt: 'Trang trại bò sữa Ba Vì — Hoạt động tham quan trang trại và trải nghiệm nông nghiệp',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'tea',
+    status: 'pending',
+  },
+  'destination.D16': {
+    id: 'destination.D16',
+    src: null,
+    alt: 'Nông trại trải nghiệm Ba Vì — Hoạt động giáo dục ngoài trời và nông nghiệp sinh thái',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'tea',
+    status: 'pending',
+  },
+  'destination.D17': {
+    id: 'destination.D17',
+    src: null,
+    alt: 'Khu cắm trại Ba Vì — Dựng lều dưới tán rừng và sinh hoạt dã ngoại ngoài trời',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'forest',
+    status: 'pending',
+  },
+  'destination.D18': {
+    id: 'destination.D18',
+    src: null,
+    alt: 'Cơ sở tắm lá thuốc người Dao — Bồn tắm gỗ với thảo dược truyền thống bản địa',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'craft',
+    status: 'pending',
+  },
+  'destination.D19': {
+    id: 'destination.D19',
+    src: null,
+    alt: 'Cơ sở giới thiệu đặc sản Ba Vì — Không gian trải nghiệm và giới thiệu sản vật địa phương',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'craft',
+    status: 'pending',
+  },
+  'destination.D20': {
+    id: 'destination.D20',
+    src: null,
+    alt: 'Khu nghỉ dưỡng, homestay và villa sinh thái giữa vùng đồi núi Ba Vì',
+    recommendedSize: '1600x1200 WebP (4:3)',
+    mood: 'lake',
+    status: 'pending',
+  },
 };
+
+/** Returns the centralized asset slot for a canonical destination ID D01–D20. */
+export function getDestinationAssetSlot(id: DestinationId): AssetSlot {
+  return ASSET_REGISTRY[`destination.${id}`] ?? ASSET_REGISTRY['explore.hero'];
+}
 
 /**
  * Resolves a path relative to `public/` using Vite's `BASE_URL` (`/BaVi-Travel/`).

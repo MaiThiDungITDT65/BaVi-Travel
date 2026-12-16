@@ -1,6 +1,6 @@
 # Work breakdown
 
-Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01 (Foundation validation) and Phase 02 (Premium UI/UX, Design System, Header/Footer, Shared Component Library, Cinematic Homepage, Motion & Asset Registry) are complete; deep business modules remain pending.
+Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01 (Foundation validation), Phase 02 (Premium UI/UX, Design System, Header/Footer, Shared Component Library, Cinematic Homepage, Motion & Asset Registry), and Phase 03 (GitHub Integration & Team Handover) are complete; deep business modules remain pending.
 
 | ID | Owner | Task | Status |
 |---|---|---|---|
@@ -16,8 +16,8 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | A06 | A | Map, save/share and consultation demo | Pending |
 | B01 | B | Local profile + canonical reward ledger | Pending |
 | B02 | B | Passport, check-in, 12 stamps, memories, milestones | Pending |
-| B03 | B | Three specified games + reward logic | Pending |
-| B04 | B | Hái lộc, missions, green tasks | Pending |
+| B03 | B | Three confirmed games (Bạn hiểu Ba Vì đến đâu, Nhìn hình đoán địa danh, Nông trại Ba Vì) + delta reward logic | Pending |
+| B04 | B | Hái lộc (10 Xu/turn, max 25/day), NV20 (+250 Xu at 20 turns/day), missions & Nhiệm vụ du lịch xanh | Pending |
 | B05 | B | Voucher and wallet, expiry, terms | Pending |
 | B06 | B | Shop catalog, details, favorites | Pending |
 | B07 | B | Cart and demo order | Pending |

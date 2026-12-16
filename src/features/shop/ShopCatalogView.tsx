@@ -351,7 +351,7 @@ export function ShopCatalogView() {
                     title={group.title}
                     description={group.description}
                   />
-                  <div className="bv-shop-grid">{items.map(renderProductCard)}</div>
+                  <div className="bv-catalog-grid">{items.map(renderProductCard)}</div>
                 </section>
               );
             })
@@ -366,7 +366,7 @@ export function ShopCatalogView() {
                   Quay lại 3 nhóm trưng bày
                 </Button>
               </div>
-              <div className="bv-shop-grid">{filteredProducts.map(renderProductCard)}</div>
+              <div className="bv-catalog-grid">{filteredProducts.map(renderProductCard)}</div>
             </section>
           )}
         </div>

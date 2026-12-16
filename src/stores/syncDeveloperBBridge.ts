@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { STORAGE_KEYS } from '../services/storage';
 import { useHeaderBridge } from './bridge';
+import { useGamesStore } from './useGamesStore';
 import {
   getPassportMilestoneForStampCount,
   getVisitedDestinationIds,
@@ -61,6 +62,7 @@ export function hydrateDeveloperBStores(): void {
   ensureDeveloperBSubscriptions();
   useProfileStore.getState().hydrate();
   usePassportStore.getState().hydrate();
+  useGamesStore.getState().hydrate();
   useRewardStore.getState().hydrate();
   syncDeveloperBBridge();
 }
@@ -71,6 +73,9 @@ export function handleStorageSyncEvent(key: string | null): void {
   }
   if (key === null || key === STORAGE_KEYS.passport) {
     usePassportStore.getState().hydrate();
+  }
+  if (key === null || key === STORAGE_KEYS.games) {
+    useGamesStore.getState().hydrate();
   }
   if (key === null || key === STORAGE_KEYS.rewards) {
     useRewardStore.getState().hydrate();

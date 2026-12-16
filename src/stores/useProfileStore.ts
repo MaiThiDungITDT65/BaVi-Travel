@@ -7,6 +7,7 @@ import {
 } from '../services/storage';
 import type { UserProfile } from '../types';
 import { useHeaderBridge } from './bridge';
+import { useGamesStore } from './useGamesStore';
 import { usePassportStore } from './usePassportStore';
 import { useRewardStore } from './useRewardStore';
 
@@ -259,6 +260,7 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
       // Ignore unavailable storage during demo reset
     }
     usePassportStore.getState().resetPassportForDemo();
+    useGamesStore.getState().resetGamesForDemo();
     useRewardStore.getState().resetRewardsForDemo();
     set({ profile: null, hydrated: true, lastStorageError: null });
     useHeaderBridge.getState().resetDeveloperBSummary();

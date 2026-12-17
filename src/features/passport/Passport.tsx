@@ -36,6 +36,7 @@ import {
   STAMP_REGISTRY,
 } from '../../constants';
 import { STAMP_DETAILS_BY_ID } from '../../data/passportData';
+import { useAuthHydration } from '../../stores/useAuthStore';
 import { useDeveloperBHydration } from '../../stores/syncDeveloperBBridge';
 import {
   getPassportMilestoneForStampCount,
@@ -54,6 +55,7 @@ import type { RewardSource, StampId } from '../../types';
 import { formatDateVi } from '../../utils';
 import { AmbassadorCertificateModal } from './AmbassadorCertificateModal';
 import { CheckInWizardModal } from './CheckInWizardModal';
+import { CloudSyncPanel } from './CloudSyncPanel';
 import { DauChanSubNav } from './DauChanSubNav';
 import { PassportRegistration } from './PassportRegistration';
 import { EditProfileModal, ResetProfileModal, SharePassportModal } from './ProfileModals';
@@ -207,6 +209,9 @@ function PassportOverviewView() {
             </div>
           </Container>
         )}
+        <Container className="bv-cloud-sync-wrap">
+          <CloudSyncPanel />
+        </Container>
         <PassportRegistration />
       </>
     );
@@ -612,6 +617,8 @@ function PassportOverviewView() {
           </div>
         )}
 
+        <CloudSyncPanel />
+
         {/* Passport Identity Hero Band */}
         <div className={`bv-passport-hero-card ${isGoldEdition ? 'is-gold-edition' : ''}`}>
           <TopographicBackdrop className="bv-cover-topo" />
@@ -786,6 +793,7 @@ function PassportOverviewView() {
 
 export function Passport() {
   useDeveloperBHydration();
+  useAuthHydration();
   const { pathname } = useLocation();
 
   useEffect(() => {

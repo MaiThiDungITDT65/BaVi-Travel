@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+import { useAuthHydration } from '../../stores/useAuthStore';
 import { useDeveloperBHydration } from '../../stores/syncDeveloperBBridge';
 import { CartCheckoutView } from './CartCheckoutView';
 import { ProductDetailView } from './ProductDetailView';
@@ -7,6 +8,7 @@ import './Shop.css';
 
 export function Shop() {
   useDeveloperBHydration();
+  useAuthHydration();
 
   return (
     <Routes>

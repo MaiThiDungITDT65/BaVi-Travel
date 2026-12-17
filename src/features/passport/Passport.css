@@ -1594,3 +1594,112 @@
     transition: none;
   }
 }
+
+/* Supabase Cloud Sync Panel */
+.bv-cloud-sync-wrap {
+  padding-top: var(--space-5);
+}
+
+.bv-cloud-sync-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--color-sunflower);
+  border-radius: var(--radius-xs);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-cloud-sync-card.is-connected {
+  border-left-color: var(--color-forest);
+  background: #f3f7f4;
+}
+
+.bv-cloud-sync-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bv-cloud-sync-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-forest);
+  max-width: 68ch;
+}
+
+.bv-cloud-sync-title-wrap strong {
+  display: block;
+  font-size: var(--text-body-sm);
+  color: var(--color-forest-deep);
+}
+
+.bv-cloud-sync-title-wrap p {
+  margin: 0.2rem 0 0;
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
+.bv-cloud-sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bv-cloud-sync-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-cloud-sync-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bv-cloud-sync-mode-tabs .bv-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bv-cloud-sync-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr)) auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.bv-cloud-sync-msg {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+}
+
+.bv-cloud-sync-msg.is-notice {
+  background: #eef5f0;
+  color: var(--color-forest-deep);
+}
+
+.bv-cloud-sync-msg.is-error {
+  background: #fdf3f2;
+  color: #7d2424;
+}
+
+@media (max-width: 720px) {
+  .bv-cloud-sync-fields {
+    grid-template-columns: 1fr;
+  }
+}

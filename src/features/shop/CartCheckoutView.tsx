@@ -16,6 +16,7 @@ import {
 } from '../../components/ui';
 import { buildProductDetailRoute, ROUTES } from '../../constants';
 import { DEMO_PAYMENT_METHODS, PRODUCT_CATEGORY_LABELS } from '../../data/productsData';
+import { useAuthStore } from '../../stores/useAuthStore';
 import { calculateCartSummary, useShopStore } from '../../stores/useShopStore';
 import type { DemoOrder } from '../../types';
 import { formatDateVi, formatVnd } from '../../utils';
@@ -28,6 +29,8 @@ const PAYMENT_OPTIONS = DEMO_PAYMENT_METHODS.map((item) => ({
 
 export function CartCheckoutView() {
   const { showToast } = useToast();
+  const cloudUser = useAuthStore((s) => s.user);
+  const isSupabaseConfigured = useAuthStore((s) => s.isConfigured);
 
   const cart = useShopStore((state) => state.cart);
   const orders = useShopStore((state) => state.orders);
@@ -359,6 +362,24 @@ export function CartCheckoutView() {
                   Vui lòng nhập thông tin mẫu để thử nghiệm. Không thu tiền thật, không gửi dữ liệu
                   ra ngoài và chưa áp dụng phí vận chuyển hay thuế phát sinh.
                 </p>
+                {isSupabaseConfigured ? (
+                  <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-caption)', color: 'var(--color-forest)', lineHeight: 1.5 }}>
+                    {cloudUser ? (
+                      <>
+                        Đang đồng bộ giỏ &amp; lịch sử đơn demo tới{' '}
+                        <strong>{cloudUser.email}</strong>.
+                      </>
+                    ) : (
+                      <>
+                        Muốn lưu giỏ &amp; đơn sang máy khác?{' '}
+                        <Link to={ROUTES.PASSPORT} style={{ fontWeight: 700, textDecoration: 'underline' }}>
+                          Đăng nhập Supabase tại Dấu chân Ba Vì
+                        </Link>
+                        .
+                      </>
+                    )}
+                  </p>
+                ) : null}
               </div>
 
               <div className="bv-shop-summary-rows">

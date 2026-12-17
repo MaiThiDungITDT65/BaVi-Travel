@@ -1,3 +1,49 @@
-import { Container, PageHero, EmptyState, ButtonLink } from '../../components/ui';
-// FOUNDATION ONLY — replace this placeholder inside the assigned feature folder.
-export function Shop(){return <><PageHero eyebrow="TINH HOA BA VÌ" title="Mang tinh hoa Ba Vì đến gần hơn với mọi nhà" description="Đặc sản · Nông sản · Thủ công"/><Container><EmptyState title="Module đang phát triển">Chức năng này chưa được triển khai. Đây là trang khung để đội phát triển tiếp tục xây dựng theo đặc tả.</EmptyState><div className="placeholder-actions"><ButtonLink to="/tinh-hoa/gio-hang">Giỏ hàng</ButtonLink></div></Container></>}
+import { Route, Routes } from 'react-router-dom';
+import { ButtonLink, Container, EmptyState, PageHero } from '../../components/ui';
+import { ROUTES } from '../../constants';
+import { useShopHydration } from '../../stores/useShopStore';
+import { ProductDetailView } from './ProductDetailView';
+import { ShopCatalogView } from './ShopCatalogView';
+import { ShopSubNav } from './ShopSubNav';
+import './Shop.css';
+
+function CartCheckoutPendingView() {
+  return (
+    <>
+      <PageHero
+        eyebrow="GIỎ HÀNG & ĐẶT ĐƠN MÔ PHỎNG"
+        title="Giỏ hàng Tinh hoa Ba Vì"
+        description="Màn hình giỏ hàng chi tiết và đặt đơn demo được tách ở nhánh B07 (feature/shop-cart-checkout)."
+        mood="craft"
+      />
+      <ShopSubNav />
+      <Container className="bv-shop-section">
+        <EmptyState
+          title="Module Giỏ hàng & Đặt đơn (B07) đang tách riêng"
+          action={
+            <ButtonLink to={ROUTES.SHOP} variant="primary">
+              Quay lại Gian hàng Tinh hoa
+            </ButtonLink>
+          }
+        >
+          Số lượng sản phẩm trong giỏ và danh sách yêu thích hiện tại đã được lưu cục bộ trên
+          trình duyệt và đồng bộ lên Header; màn hình chỉnh giỏ và đặt đơn mô phỏng sẽ được mở
+          từ nhánh feature/shop-cart-checkout.
+        </EmptyState>
+      </Container>
+    </>
+  );
+}
+
+export function Shop() {
+  useShopHydration();
+
+  return (
+    <Routes>
+      <Route index element={<ShopCatalogView />} />
+      <Route path="gio-hang" element={<CartCheckoutPendingView />} />
+      <Route path=":slug" element={<ProductDetailView />} />
+      <Route path="*" element={<ShopCatalogView />} />
+    </Routes>
+  );
+}

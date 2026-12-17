@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Cloud, CloudOff, LogIn, LogOut, RefreshCw, UserPlus } from 'lucide-react';
+import { Cloud, CloudOff, LogIn, LogOut, MailPlus, RefreshCw, Sparkles, UserPlus } from 'lucide-react';
 import { Badge, Button, Input, useToast } from '../../components/ui';
 import { useAuthStore } from '../../stores/useAuthStore';
 
@@ -10,11 +10,14 @@ export function CloudSyncPanel() {
   const loading = useAuthStore((s) => s.loading);
   const syncing = useAuthStore((s) => s.syncing);
   const user = useAuthStore((s) => s.user);
+  const isAnonymous = useAuthStore((s) => s.isAnonymous);
   const lastSyncedAt = useAuthStore((s) => s.lastSyncedAt);
   const error = useAuthStore((s) => s.error);
   const notice = useAuthStore((s) => s.notice);
+  const signInAnonymously = useAuthStore((s) => s.signInAnonymously);
   const signInWithEmail = useAuthStore((s) => s.signInWithEmail);
   const signUpWithEmail = useAuthStore((s) => s.signUpWithEmail);
+  const linkEmailToAnonymous = useAuthStore((s) => s.linkEmailToAnonymous);
   const signOut = useAuthStore((s) => s.signOut);
   const syncNow = useAuthStore((s) => s.syncNow);
   const clearMessages = useAuthStore((s) => s.clearMessages);
@@ -24,6 +27,9 @@ export function CloudSyncPanel() {
   const [password, setPassword] = useState('');
   const [expanded, setExpanded] = useState(false);
 
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [upgradeEmail, setUpgradeEmail] = useState('');
+
   if (!isConfigured) {
     return (
       <div className="bv-cloud-sync-card is-offline">
@@ -32,9 +38,7 @@ export function CloudSyncPanel() {
             <CloudOff size={18} aria-hidden="true" />
             <div>
               <strong>Chế độ LocalStorage cục bộ</strong>
-              <p>
-                Chưa cấu hình khóa Supabase nên dữ liệu chỉ lưu trên trình duyệt hiện tại.
-              </p>
+              <p>Chưa cấu hình khóa Supabase nên dữ liệu chỉ lưu trên trình duyệt hiện tại.</p>
             </div>
           </div>
           <Badge variant="outline">Offline / LocalStorage</Badge>
@@ -42,6 +46,19 @@ export function CloudSyncPanel() {
       </div>
     );
   }
+
+  const handleAnonymousSync = async () => {
+    clearMessages();
+    const res = await signInAnonymously();
+    if (res.ok) {
+      setExpanded(false);
+      showToast({
+        variant: 'success',
+        title: 'Đã kích hoạt đồng bộ ẩn danh Supabase',
+        description: 'Bạn có thể gắn Email bất kỳ lúc nào để đăng nhập trên thiết bị khác.',
+      });
+    }
+  };
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -63,6 +80,20 @@ export function CloudSyncPanel() {
               : 'Đã tạo tài khoản & kết nối Supabase',
         });
       }
+    }
+  };
+
+  const handleUpgradeSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    clearMessages();
+    const res = await linkEmailToAnonymous(upgradeEmail);
+    if (res.ok) {
+      setUpgradeOpen(false);
+      setUpgradeEmail('');
+      showToast({
+        variant: 'success',
+        title: 'Đã gửi liên kết nâng cấp tài khoản',
+      });
     }
   };
 
@@ -97,19 +128,42 @@ export function CloudSyncPanel() {
           <div className="bv-cloud-sync-title-wrap">
             <Cloud size={18} aria-hidden="true" />
             <div>
-              <strong>Đồng bộ Supabase đang bật · {user.email}</strong>
+              <strong>
+                {isAnonymous
+                  ? 'Phiên đồng bộ ẩn danh Supabase đang bật'
+                  : `Đồng bộ Supabase đang bật · ${user.email}`}
+              </strong>
               <p>
                 {syncing
                   ? 'Đang đồng bộ hộ chiếu, Xu xanh, ví voucher và giỏ hàng...'
-                  : formattedSyncTime
-                    ? `Lần đồng bộ gần nhất lúc ${formattedSyncTime}. Tự động lưu khi bạn thao tác.`
-                    : 'Mọi thay đổi hộ chiếu, Xu xanh, giỏ hàng được lưu lên PostgreSQL Supabase.'}
+                  : isAnonymous
+                    ? formattedSyncTime
+                      ? `Đã lưu trên cloud lúc ${formattedSyncTime}. Gắn Email nếu bạn muốn chuyển dữ liệu sang thiết bị khác.`
+                      : 'Dữ liệu đang được lưu tự động trên PostgreSQL Supabase dưới phiên ẩn danh.'
+                    : formattedSyncTime
+                      ? `Lần đồng bộ gần nhất lúc ${formattedSyncTime}. Tự động lưu khi bạn thao tác.`
+                      : 'Mọi thay đổi hộ chiếu, Xu xanh, giỏ hàng được lưu lên PostgreSQL Supabase.'}
               </p>
             </div>
           </div>
 
           <div className="bv-cloud-sync-actions">
-            <Badge variant="green">Đã kết nối Cloud</Badge>
+            <Badge variant={isAnonymous ? 'sunflower' : 'green'}>
+              {isAnonymous ? 'Phiên ẩn danh · Supabase' : 'Đã kết nối Cloud'}
+            </Badge>
+            {isAnonymous && (
+              <Button
+                variant="primary"
+                size="sm"
+                leftIcon={<MailPlus size={14} aria-hidden="true" />}
+                onClick={() => {
+                  clearMessages();
+                  setUpgradeOpen((prev) => !prev);
+                }}
+              >
+                {upgradeOpen ? 'Đóng gắn Email' : 'Gắn Email giữ tài khoản'}
+              </Button>
+            )}
             <Button
               variant="secondary"
               size="sm"
@@ -133,6 +187,24 @@ export function CloudSyncPanel() {
           </div>
         </div>
 
+        {isAnonymous && upgradeOpen && (
+          <form className="bv-cloud-sync-form" onSubmit={(e) => void handleUpgradeSubmit(e)}>
+            <div className="bv-cloud-sync-fields">
+              <Input
+                label="Email muốn gắn vào phiên ẩn danh"
+                type="email"
+                placeholder="ban@example.com"
+                value={upgradeEmail}
+                onChange={(e) => setUpgradeEmail(e.target.value)}
+                required
+              />
+              <Button type="submit" variant="primary" size="md" disabled={loading}>
+                {loading ? 'Đang gửi...' : 'Gửi xác thực gắn Email'}
+              </Button>
+            </div>
+          </form>
+        )}
+
         {notice && (
           <p className="bv-cloud-sync-msg is-notice" role="status">
             {notice}
@@ -153,10 +225,10 @@ export function CloudSyncPanel() {
         <div className="bv-cloud-sync-title-wrap">
           <Cloud size={18} aria-hidden="true" />
           <div>
-            <strong>Đồng bộ nhiều thiết bị qua Supabase (Tùy chọn)</strong>
+            <strong>Đồng bộ đám mây Supabase (1 chạm ẩn danh hoặc Email)</strong>
             <p>
-              Đăng nhập bằng Email để lưu hộ chiếu, Xu xanh, voucher và giỏ hàng lên cloud — hoặc
-              tiếp tục dùng ngay trên trình duyệt bằng LocalStorage.
+              Bấm đồng bộ ẩn danh ngay mà không cần tạo mật khẩu, hoặc đăng nhập bằng Email để
+              đồng bộ sang máy khác.
             </p>
           </div>
         </div>
@@ -164,14 +236,23 @@ export function CloudSyncPanel() {
         <div className="bv-cloud-sync-actions">
           <Badge variant="sunflower">Hybrid · Sẵn sàng Supabase</Badge>
           <Button
-            variant={expanded ? 'ghost' : 'primary'}
+            variant="primary"
+            size="sm"
+            disabled={loading}
+            leftIcon={<Sparkles size={14} aria-hidden="true" />}
+            onClick={() => void handleAnonymousSync()}
+          >
+            {loading ? 'Đang kết nối...' : 'Đồng bộ ngay (Ẩn danh)'}
+          </Button>
+          <Button
+            variant={expanded ? 'ghost' : 'secondary'}
             size="sm"
             onClick={() => {
               clearMessages();
               setExpanded((prev) => !prev);
             }}
           >
-            {expanded ? 'Thu gọn' : 'Đăng nhập / Đăng ký'}
+            {expanded ? 'Thu gọn' : 'Đăng nhập / Đăng ký Email'}
           </Button>
         </div>
       </div>

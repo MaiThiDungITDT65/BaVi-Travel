@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import * as supabaseClientModule from '../src/services/supabaseClient';
 import {
   createHybridSupabaseClient,
   getSupabaseClient,
@@ -299,5 +300,59 @@ describe('Supabase Hybrid Client & Sync', () => {
 
     const pushRes = await pushAllLocalStateToCloud('uid-999', client);
     expect(pushRes.ok).toBe(true);
+  });
+
+  it('hỗ trợ Anonymous Auth 1 chạm, thông báo rõ nếu Dashboard chưa bật và cho gắn Email nâng cấp', async () => {
+    const { client, db } = createFakeSupabaseClient();
+    const anonUser = { id: 'anon-123', is_anonymous: true };
+
+    const authMock = {
+      signInAnonymously: vi
+        .fn()
+        .mockResolvedValueOnce({
+          data: { user: null, session: null },
+          error: { message: 'Anonymous sign-ins are disabled' },
+        })
+        .mockResolvedValueOnce({
+          data: {
+            user: anonUser,
+            session: { access_token: 'tok', user: anonUser },
+          },
+          error: null,
+        }),
+      updateUser: vi.fn().mockResolvedValue({
+        data: { user: { ...anonUser, email: 'nangcap@example.com' } },
+        error: null,
+      }),
+    };
+
+    (client as unknown as { auth: typeof authMock }).auth = authMock;
+    vi.spyOn(supabaseClientModule, 'getSupabaseClient').mockReturnValue(client);
+
+    useAuthStore.setState({
+      user: null,
+      session: null,
+      isAnonymous: false,
+      error: null,
+      notice: null,
+    });
+
+    // Trường hợp Dashboard chưa bật Allow Anonymous Sign-Ins
+    const disabledRes = await useAuthStore.getState().signInAnonymously();
+    expect(disabledRes.ok).toBe(false);
+    expect(disabledRes.error).toContain('Allow Anonymous Sign-Ins');
+
+    // Trường hợp thành công: tạo sẵn dữ liệu local trước khi bấm 1 chạm -> tự đẩy lên cloud
+    useShopStore.getState().addToCart('sp-01', 1);
+    const okRes = await useAuthStore.getState().signInAnonymously();
+    expect(okRes.ok).toBe(true);
+    expect(useAuthStore.getState().isAnonymous).toBe(true);
+    expect(db.cart_items).toHaveLength(1);
+
+    // Gắn Email nâng cấp tài khoản ẩn danh
+    const upgradeRes = await useAuthStore.getState().linkEmailToAnonymous('nangcap@example.com');
+    expect(upgradeRes.ok).toBe(true);
+    expect(upgradeRes.requiresEmailConfirmation).toBe(true);
+    expect(authMock.updateUser).toHaveBeenCalledWith({ email: 'nangcap@example.com' });
   });
 });

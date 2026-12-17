@@ -24,12 +24,16 @@ export interface AuthStoreState {
   syncing: boolean;
   user: User | null;
   session: Session | null;
+  isAnonymous: boolean;
   lastSyncedAt: string | null;
   error: string | null;
   notice: string | null;
   initAuth: () => void;
+  signInAnonymously: () => Promise<AuthActionResult>;
   signInWithEmail: (email: string, password: string) => Promise<AuthActionResult>;
   signUpWithEmail: (email: string, password: string) => Promise<AuthActionResult>;
+  linkEmailToAnonymous: (email: string) => Promise<AuthActionResult>;
+  setPasswordForAccount: (password: string) => Promise<AuthActionResult>;
   signOut: () => Promise<void>;
   syncNow: () => Promise<AuthActionResult>;
   clearMessages: () => void;
@@ -42,6 +46,9 @@ let pushDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 
 function mapSupabaseAuthError(message: string): string {
   const lower = message.toLowerCase();
+  if (lower.includes('anonymous_provider_disabled') || lower.includes('anonymous sign-ins are disabled')) {
+    return 'Chưa bật Anonymous Sign-Ins trên Supabase Dashboard. Hãy bật mục Allow Anonymous Sign-Ins trong Authentication → Providers rồi thử lại.';
+  }
   if (lower.includes('invalid login credentials')) {
     return 'Email hoặc mật khẩu chưa đúng.';
   }
@@ -122,6 +129,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
   syncing: false,
   user: null,
   session: null,
+  isAnonymous: false,
   lastSyncedAt: null,
   error: null,
   notice: null,
@@ -145,7 +153,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
       }
       const session = data.session ?? null;
       const user = session?.user ?? null;
-      set({ initialized: true, session, user });
+      set({ initialized: true, session, user, isAnonymous: Boolean(user?.is_anonymous) });
       if (user) {
         void applyCloudPullForSession(user.id);
       }
@@ -154,15 +162,50 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
     client.auth.onAuthStateChange((event, session) => {
       const prevUserId = get().user?.id;
       const nextUser = session?.user ?? null;
-      set({ session, user: nextUser, initialized: true });
+      set({
+        session,
+        user: nextUser,
+        isAnonymous: Boolean(nextUser?.is_anonymous),
+        initialized: true,
+      });
 
       if (event === 'SIGNED_IN' && nextUser && nextUser.id !== prevUserId) {
         void applyCloudPullForSession(nextUser.id);
       }
       if (event === 'SIGNED_OUT') {
-        set({ lastSyncedAt: null });
+        set({ lastSyncedAt: null, isAnonymous: false });
       }
     });
+  },
+
+  signInAnonymously: async () => {
+    const client = getSupabaseClient();
+    if (!client) {
+      const msg = 'Chưa cấu hình biến môi trường Supabase.';
+      set({ error: msg });
+      return { ok: false, error: msg };
+    }
+
+    set({ loading: true, error: null, notice: null });
+    const { data, error } = await client.auth.signInAnonymously();
+    if (error) {
+      const friendly = mapSupabaseAuthError(error.message);
+      set({ loading: false, error: friendly });
+      return { ok: false, error: friendly };
+    }
+
+    const user = data.user ?? data.session?.user ?? null;
+    set({
+      loading: false,
+      session: data.session ?? null,
+      user,
+      isAnonymous: Boolean(user?.is_anonymous ?? true),
+    });
+
+    if (user) {
+      await applyCloudPullForSession(user.id);
+    }
+    return { ok: true };
   },
 
   signInWithEmail: async (email, password) => {
@@ -190,13 +233,15 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
       return { ok: false, error: friendly };
     }
 
+    const nextUser = data.user ?? null;
     set({
       loading: false,
       session: data.session ?? null,
-      user: data.user ?? null,
+      user: nextUser,
+      isAnonymous: Boolean(nextUser?.is_anonymous),
     });
-    if (data.user) {
-      await applyCloudPullForSession(data.user.id);
+    if (nextUser) {
+      await applyCloudPullForSession(nextUser.id);
     }
     return { ok: true };
   },
@@ -226,21 +271,92 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
       return { ok: false, error: friendly };
     }
 
+    const nextUser = data.user ?? null;
     const needsConfirmation = !data.session;
     set({
       loading: false,
       session: data.session ?? null,
-      user: data.user ?? null,
+      user: nextUser,
+      isAnonymous: Boolean(nextUser?.is_anonymous),
       notice: needsConfirmation
         ? 'Đăng ký thành công! Vui lòng kiểm tra hộp thư email để bấm liên kết xác thực trước khi đăng nhập.'
         : 'Đăng ký và đăng nhập thành công.',
     });
 
-    if (data.session && data.user) {
-      await applyCloudPullForSession(data.user.id);
+    if (data.session && nextUser) {
+      await applyCloudPullForSession(nextUser.id);
     }
 
     return { ok: true, requiresEmailConfirmation: needsConfirmation };
+  },
+
+  linkEmailToAnonymous: async (email) => {
+    const client = getSupabaseClient();
+    const currentUser = get().user;
+    if (!client || !currentUser) {
+      const msg = 'Bạn cần ở trong phiên đồng bộ trước khi gắn Email.';
+      set({ error: msg });
+      return { ok: false, error: msg };
+    }
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
+      const msg = 'Vui lòng nhập địa chỉ Email hợp lệ.';
+      set({ error: msg });
+      return { ok: false, error: msg };
+    }
+
+    set({ loading: true, error: null, notice: null });
+    const { data, error } = await client.auth.updateUser({
+      email: trimmedEmail,
+    });
+
+    if (error) {
+      const friendly = mapSupabaseAuthError(error.message);
+      set({ loading: false, error: friendly });
+      return { ok: false, error: friendly };
+    }
+
+    const updatedUser = data.user ?? currentUser;
+    set({
+      loading: false,
+      user: updatedUser,
+      isAnonymous: Boolean(updatedUser.is_anonymous),
+      notice: `Đã gửi liên kết xác thực tới ${trimmedEmail}. Sau khi bấm xác nhận trong hộp thư, bạn có thể đặt mật khẩu để dùng trên thiết bị khác.`,
+    });
+    return { ok: true, requiresEmailConfirmation: true };
+  },
+
+  setPasswordForAccount: async (password) => {
+    const client = getSupabaseClient();
+    const currentUser = get().user;
+    if (!client || !currentUser) {
+      const msg = 'Bạn cần đăng nhập trước khi đặt mật khẩu.';
+      set({ error: msg });
+      return { ok: false, error: msg };
+    }
+
+    if (password.length < 6) {
+      const msg = 'Mật khẩu cần tối thiểu 6 ký tự.';
+      set({ error: msg });
+      return { ok: false, error: msg };
+    }
+
+    set({ loading: true, error: null, notice: null });
+    const { data, error } = await client.auth.updateUser({ password });
+    if (error) {
+      const friendly = mapSupabaseAuthError(error.message);
+      set({ loading: false, error: friendly });
+      return { ok: false, error: friendly };
+    }
+
+    set({
+      loading: false,
+      user: data.user ?? currentUser,
+      isAnonymous: Boolean((data.user ?? currentUser).is_anonymous),
+      notice: 'Đã cập nhật mật khẩu cho tài khoản Supabase.',
+    });
+    return { ok: true };
   },
 
   signOut: async () => {
@@ -256,6 +372,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
       loading: false,
       session: null,
       user: null,
+      isAnonymous: false,
       lastSyncedAt: null,
       notice: 'Đã đăng xuất khỏi đồng bộ Supabase; dữ liệu hiện tại vẫn được giữ cục bộ trên thiết bị.',
     });

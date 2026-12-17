@@ -8,10 +8,17 @@ import {
   Mountain,
   Search,
   ShoppingBag,
+  Trash2,
   UserRound,
 } from 'lucide-react';
 import { asset, media } from '../../config/assets';
+import { buildDestinationDetailRoute } from '../../constants';
+import { CATEGORY_LABELS, EXPLORE_DESTINATION_BY_ID } from '../../data/destinations';
 import { useHeaderBridge } from '../../stores/bridge';
+import {
+  subscribeDestinationFavoritesStorage,
+  useDestinationFavoritesStore,
+} from '../../stores/destinationFavorites';
 import { Badge, Button, Drawer, IconButton, Input, Modal } from '../ui';
 
 export const nav = [
@@ -60,7 +67,15 @@ export function Header() {
   const { pathname } = useLocation();
   const cartCount = useHeaderBridge((s) => s.cartCount);
   const favoritesCount = useHeaderBridge((s) => s.favoritesCount);
+  const productFavoritesCount = useHeaderBridge((s) => s.productFavoritesCount);
   const displayName = useHeaderBridge((s) => s.displayName);
+  const favoriteDestinationIds = useDestinationFavoritesStore((s) => s.favoriteIds);
+  const removeFavoriteDestination = useDestinationFavoritesStore((s) => s.removeFavorite);
+
+  useEffect(() => {
+    useDestinationFavoritesStore.getState().hydrate();
+    return subscribeDestinationFavoritesStorage();
+  }, []);
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -260,26 +275,75 @@ export function Header() {
         side="right"
       >
         <div className="bv-fav-panel">
-          <Badge variant="simulation">Điểm tích hợp LocalStorage</Badge>
-          <p className="bv-fav-intro">
-            Khi các module <strong>Khám phá Ba Vì</strong> (Dev A) và{' '}
-            <strong>Tinh hoa Ba Vì</strong> (Dev B) được triển khai, danh sách địa điểm và sản
-            vật bạn đánh dấu trái tim sẽ hiển thị đồng bộ tại đây.
-          </p>
           <div className="bv-fav-count-box">
             <Compass size={20} aria-hidden />
             <div>
               <strong>{favoritesCount} mục đã lưu</strong>
-              <span>Đồng bộ qua useHeaderBridge từ LocalStorage</span>
+              <span>Lưu cục bộ trên trình duyệt (LocalStorage)</span>
             </div>
           </div>
+
+          <section className="bv-fav-section" aria-label="Điểm đến đã lưu">
+            <div className="bv-fav-section-head">
+              <span className="eyebrow">Điểm đến Ba Vì</span>
+              <span className="bv-fav-section-count">{favoriteDestinationIds.length} điểm</span>
+            </div>
+
+            {favoriteDestinationIds.length > 0 ? (
+              <ul className="bv-fav-list">
+                {favoriteDestinationIds.map((id) => {
+                  const dest = EXPLORE_DESTINATION_BY_ID[id];
+                  if (!dest) return null;
+                  return (
+                    <li key={dest.id} className="bv-fav-item">
+                      <Link
+                        to={buildDestinationDetailRoute(dest.slug)}
+                        className="bv-fav-item-link"
+                        onClick={() => setFavoritesOpen(false)}
+                      >
+                        <small>{CATEGORY_LABELS[dest.category]}</small>
+                        <strong>{dest.name}</strong>
+                      </Link>
+                      <IconButton
+                        aria-label={`Bỏ lưu ${dest.name}`}
+                        icon={<Trash2 size={16} />}
+                        variant="ghost"
+                        onClick={() => removeFavoriteDestination(dest.id)}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="bv-fav-intro">
+                Chưa có địa điểm nào được lưu. Nhấn biểu tượng trái tim trên trang Khám phá để ghi
+                nhớ những điểm dừng yêu thích.
+              </p>
+            )}
+          </section>
+
+          <section className="bv-fav-section" aria-label="Sản vật đã lưu">
+            <div className="bv-fav-section-head">
+              <span className="eyebrow">Tinh hoa Ba Vì</span>
+              <Badge variant="simulation">{productFavoritesCount} sản vật</Badge>
+            </div>
+            <p className="bv-fav-intro">
+              Khi phân hệ <strong>Tinh hoa Ba Vì</strong> kích hoạt, danh sách đặc sản và sản vật
+              đánh dấu trái tim sẽ hiển thị đồng bộ tại đây.
+            </p>
+          </section>
+
           <div className="bv-fav-actions">
             <Link
-              to="/kham-pha"
+              to={favoriteDestinationIds.length > 0 ? '/kham-pha?saved=1' : '/kham-pha'}
               className="button button-primary button-full"
               onClick={() => setFavoritesOpen(false)}
             >
-              <span>Đi tới Khám phá Ba Vì</span>
+              <span>
+                {favoriteDestinationIds.length > 0
+                  ? 'Xem điểm đến đã lưu'
+                  : 'Đi tới Khám phá Ba Vì'}
+              </span>
               <ArrowUpRight size={16} aria-hidden />
             </Link>
             <Link

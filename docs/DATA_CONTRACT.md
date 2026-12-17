@@ -43,7 +43,7 @@ Quy tắc phụ thuộc: `src/types/` chỉ chứa type (0 runtime import, loạ
 
 - **Common (`common.ts`):** `IsoDateString`, `IsoDateTimeString`, `LocalDateKey` (`YYYY-MM-DD`), `VndAmount` (số nguyên VNĐ), `XuAmount` (số nguyên Xu xanh), `Minutes`, `AssetPath`, `VerificationStatus`, `DataProvenance`.
 - **Destinations (`destination.ts`):** `DestinationId` (`D01`–`D20`), `DestinationCategory`, `DestinationKind`, `TransportMode`, `TravelDifficulty`, `DestinationIdentity`, `DestinationAssetRef`, `Destination`.
-- **News (`article.ts`):** `ArticleId`, `ArticleCategory`, `ArticleMediaRef`, `Article`.
+- **News (`article.ts`):** `ArticleId` (`'bai-1'`–`'bai-5'`), `ArticleCategory`, `ArticleMediaRef`, `ArticleListItem`, `ArticleBlock` (`heading` | `paragraph` | `list` | `figure` | `video` | `quote`), `Article` (dữ liệu chuẩn đặt tại `src/data/articles.ts`).
 - **Journey (`journey.ts`):** `TripDurationPreset` (`'half-day' | 'one-day' | 'two-days' | 'three-days' | 'four-days' | 'custom'`), `TripDurationSpec`, `CompanionType`, `BudgetTier`, `TravelInterest`, `TravelStyle`, `AccommodationPreference`, `SpecialRequirement`, `TravelPreferences`, `TravelCost`, `TravelSegment`, `ItineraryStop`, `ItineraryDay`, `ItineraryTemplate`, `Itinerary`, `JourneyScoreBreakdown`, `JourneyScore`, `JourneyRecommendation`.
 - **Passport (`passport.ts`):** `StampId` (`P01`–`P12`), `PassportLevel` (`1..5`), `UserProfile`, `Stamp`, `TravelMemory`, `CheckInFeedback`, `CheckIn`, `Achievement`, `Passport`.
 - **Games (`game.ts`):** `GameId` (`'bavi-quiz' | 'landmark-guess' | 'bavi-farm'`), `GameDefinition`, `GameResult`, `GameProgress`, `GameReward`.
@@ -93,7 +93,7 @@ Quy tắc phụ thuộc: `src/types/` chỉ chứa type (0 runtime import, loạ
 
 | Dữ liệu | Owner | Nguồn chính (LocalStorage) |
 |---|---|---|
-| `destinationFavoritesCount` | Developer A | `bavi:v1:favorites` |
+| `destinationFavoritesCount` | Developer A | `bavi:v1:favorites` (`useDestinationFavoritesStore` tại `src/stores/destinationFavorites.ts`) |
 | `profileId`, `displayName`, `passportCode`, `passportLevelTitle`, `stampCount`, `visitedDestinationIds` | Developer B | `bavi:v1:profile`, `bavi:v1:passport` |
 | `greenCoins`, `availableLuckyTurns`, `activeVoucherCount` | Developer B | `bavi:v1:rewards` |
 | `cartCount`, `productFavoritesCount` | Developer B | `bavi:v1:cart`, `bavi:v1:product-favorites` |

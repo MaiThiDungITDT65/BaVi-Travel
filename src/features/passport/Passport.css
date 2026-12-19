@@ -393,12 +393,13 @@
   align-items: flex-start;
   gap: var(--space-5);
   flex: 1;
-  min-width: 260px;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .bv-passport-identity-copy {
   flex: 1;
-  min-width: 220px;
+  min-width: 0;
 }
 
 .bv-passport-avatar {

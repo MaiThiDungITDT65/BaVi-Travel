@@ -1,6 +1,6 @@
 # Work breakdown
 
-Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01–06 (`F01`–`F04`, `A01`, `A02`) are complete and merged on `develop`. Phase 07.1–07.4 (Journey data contracts, 30-itinerary dataset `BV01`–`BV30`, mapping refinements, questionnaire/recommendation/cost engines, planner UI, schematic route map, itinerary details, save/share/simulated consultation `A06`) are implemented on `feature/bavi-journey` (local commits; not yet pushed/merged). Other business modules remain pending.
+Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01–08 (`F01`–`F04`, `A01`, `A02`, `A04`–`A06`, `B01`–`B07`, `T01`) are complete on `integration/bavi-ab` (awaiting PR/merge approval to `develop`). `A03` stays In Progress pending live GPS/partner data; `T02` (deploy) remains Pending approval.
 
 | ID | Owner | Task | Status |
 |---|---|---|---|
@@ -14,12 +14,12 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | A04 | A | Six-question planner and conditional accommodation | Done (Phase 07.3: UI, validation, conditional overnight stay & Passport consent) |
 | A05 | A | Filtering, scoring, cost, exceptions, result UI | Done (Phase 07.3: pure engine + results UI, itemized cost & exceptions; provisional sub-scoring pending approval) |
 | A06 | A | Map, save/share and consultation demo | Done (Phase 07.4: schematic GPS-pending map, LocalStorage save/reload/delete, privacy-safe share URL, simulated consultation modal) |
-| B01 | B | Local profile + canonical reward ledger | Pending |
-| B02 | B | Passport, check-in, 12 stamps, memories, milestones | Pending |
-| B03 | B | Three confirmed games (Bạn hiểu Ba Vì đến đâu, Nhìn hình đoán địa danh, Nông trại Ba Vì) + delta reward logic | Pending |
-| B04 | B | Hái lộc (10 Xu/turn, max 25/day), NV20 (+250 Xu at 20 turns/day), missions & Nhiệm vụ du lịch xanh | Pending |
-| B05 | B | Voucher and wallet, expiry, terms | Pending |
-| B06 | B | Shop catalog, details, favorites | Pending |
-| B07 | B | Cart and demo order | Pending |
-| T01 | A+B | Cross-module tests and asset replacement | Pending |
+| B01 | B | Local profile + canonical reward ledger | Done (T01 verified on `integration/bavi-ab`) |
+| B02 | B | Passport, check-in, 12 stamps, memories, milestones | Done (T01 verified on `integration/bavi-ab`) |
+| B03 | B | Three confirmed games (Bạn hiểu Ba Vì đến đâu, Nhìn hình đoán địa danh, Nông trại Ba Vì) + delta reward logic | Done (T01 verified on `integration/bavi-ab`) |
+| B04 | B | Hái lộc (10 Xu/turn, max 25/day), NV20 (+250 Xu at 20 turns/day), missions & Nhiệm vụ du lịch xanh | Done (T01 verified on `integration/bavi-ab`) |
+| B05 | B | Voucher and wallet, expiry, terms | Done (T01 verified on `integration/bavi-ab`) |
+| B06 | B | Shop catalog, details, favorites | Done (T01 verified; 12/12 SVG loaded) |
+| B07 | B | Cart and demo order | Done (T01 verified on `integration/bavi-ab`) |
+| T01 | A+B | Cross-module tests and asset replacement | Done (Chrome preview QA + 111/111 unit tests; official client assets pending) |
 | T02 | A | Production deploy after approval | Pending |

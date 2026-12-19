@@ -192,4 +192,32 @@ describe('Phase 08.2 — A/B Integration Staging (Header Bridge, Hydration & Jou
     releaseApp();
     expect(removeSpy).toHaveBeenCalledTimes(1);
   });
+
+  it('preserves shop cart/favorites and Developer A favorites when resetting demo profile', () => {
+    const prof = useProfileStore.getState().createProfile({
+      displayName: 'Khách Demo Reset',
+      acceptedTerms: true,
+    });
+    const profileId = prof.profile!.id;
+    usePassportStore.getState().checkInStamp({ profileId, stampId: 'P01' });
+
+    const firstInStock = PRODUCTS_CATALOG.find((p) => p.stock > 0)!;
+    useShopStore.getState().addToCart(firstInStock.id, 1);
+    useShopStore.getState().toggleProductFavorite(firstInStock.id);
+    useDestinationFavoritesStore.getState().addFavorite('D01');
+
+    expect(useHeaderBridge.getState().favoritesCount).toBe(2);
+    expect(useHeaderBridge.getState().cartCount).toBe(1);
+
+    useProfileStore.getState().resetDemoProfile();
+
+    const bridge = useHeaderBridge.getState();
+    expect(bridge.profileId).toBeNull();
+    expect(bridge.stampCount).toBe(0);
+    expect(bridge.greenCoins).toBe(0);
+    expect(bridge.destinationFavoritesCount).toBe(1);
+    expect(bridge.productFavoritesCount).toBe(1);
+    expect(bridge.cartCount).toBe(1);
+    expect(bridge.favoritesCount).toBe(2);
+  });
 });

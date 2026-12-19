@@ -265,7 +265,8 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
     useMissionsStore.getState().resetMissionsForDemo();
     useRewardStore.getState().resetRewardsForDemo();
     set({ profile: null, hydrated: true, lastStorageError: null });
-    useHeaderBridge.getState().resetDeveloperBSummary();
+    // Clear profile-scoped fields while preserving persisted shop cart & favorites
+    useHeaderBridge.getState().syncDeveloperBSummary({ profileId: null });
   },
 
   clearStorageError: () => set({ lastStorageError: null }),

@@ -635,3 +635,37 @@
     border-top: 1px solid rgba(248, 245, 237, 0.14);
   }
 }
+
+@media (max-width: 380px) {
+  .bv-header-inner {
+    gap: 0.4rem;
+  }
+
+  .bv-brand {
+    gap: 0.45rem;
+  }
+
+  .bv-brand-emblem {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bv-brand-text strong {
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bv-brand-text small {
+    font-size: 0.4rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bv-header-actions {
+    gap: 0;
+  }
+
+  .bv-header-actions .bv-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}

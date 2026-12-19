@@ -1,4 +1,4 @@
-import type { IsoDateString, Minutes, VndAmount } from './common';
+import type { IsoDateString, Minutes, VerificationStatus, VndAmount } from './common';
 import type { DestinationId, TransportMode } from './destination';
 
 export type CompanionType =
@@ -140,27 +140,188 @@ export interface ItineraryDay {
   stops: ItineraryStop[];
 }
 
-export type ItineraryTemplateId = `BV${string}`;
+export type CanonicalItineraryTemplateId =
+  | 'BV01'
+  | 'BV02'
+  | 'BV03'
+  | 'BV04'
+  | 'BV05'
+  | 'BV06'
+  | 'BV07'
+  | 'BV08'
+  | 'BV09'
+  | 'BV10'
+  | 'BV11'
+  | 'BV12'
+  | 'BV13'
+  | 'BV14'
+  | 'BV15'
+  | 'BV16'
+  | 'BV17'
+  | 'BV18'
+  | 'BV19'
+  | 'BV20'
+  | 'BV21'
+  | 'BV22'
+  | 'BV23'
+  | 'BV24'
+  | 'BV25'
+  | 'BV26'
+  | 'BV27'
+  | 'BV28'
+  | 'BV29'
+  | 'BV30';
+
+export type ItineraryTemplateId = CanonicalItineraryTemplateId | `BV${string}`;
+
+export type JourneyQuestionStep = 1 | 2 | 3;
+
+export type JourneyQuestionId =
+  | 'duration'
+  | 'departure-origin'
+  | 'companion'
+  | 'budget'
+  | 'interests'
+  | 'style'
+  | 'revisit'
+  | 'transport'
+  | 'accommodation'
+  | 'special-requirements';
+
+export interface JourneyOption<T extends string = string> {
+  value: T;
+  label: string;
+  description?: string;
+}
+
+export interface JourneyQuestionDefinition {
+  id: JourneyQuestionId;
+  step: JourneyQuestionStep;
+  stepTitle: string;
+  prompt: string;
+  helperText?: string;
+  required: boolean;
+  multiSelect?: boolean;
+  maxSelections?: number;
+  conditionalOn?: 'overnight';
+  options: JourneyOption[];
+}
+
+export interface JourneyBudgetRange {
+  tier: BudgetTier;
+  label: string;
+  minPerPerson?: VndAmount;
+  maxPerPerson?: VndAmount;
+}
+
+export interface JourneyScoringCriterion {
+  key: keyof JourneyScoreBreakdown;
+  label: string;
+  maxPoints: number;
+  description: string;
+}
+
+export type JourneyExceptionType =
+  | 'missing-group-size'
+  | 'missing-transport-cost'
+  | 'budget-mismatch'
+  | 'no-match'
+  | 'over-four-days';
+
+export interface JourneyExceptionMessage {
+  type: JourneyExceptionType;
+  title: string;
+  message: string;
+  actions: string[];
+}
+
+export interface JourneySuggestDefaultRule {
+  companion: CompanionType;
+  defaultFocus: string;
+  referenceTemplateIds: CanonicalItineraryTemplateId[];
+}
+
+export interface JourneyWeatherRule {
+  activity: string;
+  fallbackGuidance: string;
+}
+
+export interface JourneyMapWaypoint {
+  order: number;
+  destinationId?: DestinationId;
+  label: string;
+  dayNumber: number;
+  isParentCoveredTicket?: boolean;
+  coordinatesStatus: 'pending' | 'verified';
+  latitude?: number;
+  longitude?: number;
+}
+
+export interface SavedJourney {
+  id: string;
+  templateId?: ItineraryTemplateId;
+  name: string;
+  preferences: TravelPreferences;
+  itinerary: Itinerary;
+  savedAt: string;
+  note?: string;
+}
+
+export interface JourneySharePayload {
+  templateId: ItineraryTemplateId;
+  title: string;
+  durationLabel: string;
+  sampleGroupSize: number;
+  samplePerPersonCost: VndAmount;
+  routePath: string;
+}
+
+export interface JourneyConsultationDraft {
+  id: string;
+  templateId?: ItineraryTemplateId;
+  contactName: string;
+  phoneOrEmailDemo: string;
+  preferredDate?: IsoDateString;
+  groupSize: number;
+  note?: string;
+  createdAt: string;
+  isSimulation: true;
+}
 
 export interface ItineraryTemplate {
   id: ItineraryTemplateId;
+  slug?: string;
+  coverSlotId?: string;
   title: string;
   tagline: string;
   summary: string;
   duration: TripDurationSpec;
+  halfDaySession?: 'morning' | 'afternoon';
+  budgetTier?: BudgetTier;
   sampleGroupSize: number;
   samplePerPersonCost: VndAmount;
+  sampleGroupTotalCost?: VndAmount;
+  costItems?: TravelCostItem[];
+  costDisclaimer?: string;
   suitableCompanions: CompanionType[];
   interests: TravelInterest[];
   styles: TravelStyle[];
   defaultTransport: TransportMode;
+  allowedTransports?: TransportMode[];
   defaultOrigin: OriginLocation;
   defaultAccommodation?: AccommodationPreference;
   destinationIds: Array<DestinationId | string>;
   days: ItineraryDay[];
+  mapWaypoints?: JourneyMapWaypoint[];
+  segments?: TravelSegment[];
   notes: string[];
   weatherFallback: string;
   requiresConfirmation?: string[];
+  involvesStairs?: boolean;
+  isSeasonal?: boolean;
+  accessibilityNote?: string;
+  verificationStatus?: VerificationStatus;
+  sourceNote?: string;
 }
 
 export interface Itinerary {

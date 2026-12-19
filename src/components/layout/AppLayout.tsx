@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { useDeveloperBHydration } from '../../stores/syncDeveloperBBridge';
 import { Header, nav } from './Header';
 import { Footer } from './Footer';
 import './layout.css';
@@ -8,6 +9,7 @@ export { nav };
 
 export function AppLayout() {
   const { pathname } = useLocation();
+  useDeveloperBHydration();
 
   useEffect(() => {
     window.scrollTo(0, 0);

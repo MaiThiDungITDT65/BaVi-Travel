@@ -17,6 +17,8 @@ import {
 import { calculateCartSummary, useShopStore } from './useShopStore';
 
 let subscriptionsRegistered = false;
+let storageListenerRefCount = 0;
+let activeStorageListener: ((event: StorageEvent) => void) | null = null;
 
 export function syncDeveloperBBridge(): void {
   const profile = useProfileStore.getState().profile;
@@ -72,14 +74,20 @@ export function ensureDeveloperBSubscriptions(): void {
   });
 }
 
-export function hydrateDeveloperBStores(): void {
+export interface HydrateDeveloperBOptions {
+  /** Force re-reading all Developer B stores from LocalStorage (e.g., cross-tab sync or tests). */
+  force?: boolean;
+}
+
+export function hydrateDeveloperBStores(options: HydrateDeveloperBOptions = {}): void {
   ensureDeveloperBSubscriptions();
-  useProfileStore.getState().hydrate();
-  usePassportStore.getState().hydrate();
-  useGamesStore.getState().hydrate();
-  useMissionsStore.getState().hydrate();
-  useRewardStore.getState().hydrate();
-  useShopStore.getState().hydrate();
+  const force = options.force === true;
+  if (force || !useProfileStore.getState().hydrated) useProfileStore.getState().hydrate();
+  if (force || !usePassportStore.getState().hydrated) usePassportStore.getState().hydrate();
+  if (force || !useGamesStore.getState().hydrated) useGamesStore.getState().hydrate();
+  if (force || !useMissionsStore.getState().hydrated) useMissionsStore.getState().hydrate();
+  if (force || !useRewardStore.getState().hydrated) useRewardStore.getState().hydrate();
+  if (force || !useShopStore.getState().hydrated) useShopStore.getState().hydrate();
   syncDeveloperBBridge();
 }
 
@@ -114,12 +122,22 @@ export function registerDeveloperBStorageListener(): () => void {
   if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') {
     return () => {};
   }
-  const onStorage = (event: StorageEvent) => {
-    handleStorageSyncEvent(event.key);
-  };
-  window.addEventListener('storage', onStorage);
+  storageListenerRefCount += 1;
+  if (!activeStorageListener) {
+    activeStorageListener = (event: StorageEvent) => {
+      handleStorageSyncEvent(event.key);
+    };
+    window.addEventListener('storage', activeStorageListener);
+  }
+  let released = false;
   return () => {
-    window.removeEventListener('storage', onStorage);
+    if (released) return;
+    released = true;
+    storageListenerRefCount = Math.max(0, storageListenerRefCount - 1);
+    if (storageListenerRefCount === 0 && activeStorageListener) {
+      window.removeEventListener('storage', activeStorageListener);
+      activeStorageListener = null;
+    }
   };
 }
 

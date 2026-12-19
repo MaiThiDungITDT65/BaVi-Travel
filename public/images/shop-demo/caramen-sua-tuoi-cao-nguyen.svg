@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#fcf8ef"/>
+      <stop offset="68%" stop-color="#eee4cf"/>
+      <stop offset="100%" stop-color="#ded0b2"/>
+    </radialGradient>
+    <linearGradient id="custard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8e3a8"/>
+      <stop offset="100%" stop-color="#e9c46a"/>
+    </linearGradient>
+    <linearGradient id="caramel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e4d12"/>
+      <stop offset="100%" stop-color="#612806"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="588" rx="238" ry="44" fill="#123d30" fill-opacity="0.14"/>
+
+  <!-- Porcelain Plate -->
+  <ellipse cx="400" cy="526" rx="236" ry="72" fill="#ffffff" stroke="#d4ccb8" stroke-width="3"/>
+  <ellipse cx="400" cy="520" rx="188" ry="52" fill="#f7f2e7" stroke="#e2d9c5" stroke-width="2"/>
+
+  <!-- Caramel Sauce Pool -->
+  <ellipse cx="400" cy="516" rx="156" ry="38" fill="#8b3e0d" fill-opacity="0.88"/>
+
+  <!-- Flan / Caramen Pudding Body -->
+  <path d="M276 498 L308 352 Q400 330 492 352 L524 498 Q400 546 276 498 Z" fill="url(#custard)" stroke="#d9b25a" stroke-width="2.5"/>
+
+  <!-- Glazed Caramel Crown + Drips -->
+  <path d="M308 354 Q400 324 492 354 Q498 386 468 386 Q452 434 438 386 Q408 424 394 388 Q364 440 348 386 Q314 402 308 354 Z" fill="url(#caramel)"/>
+  <ellipse cx="400" cy="354" rx="92" ry="22" fill="#7a350a"/>
+  <ellipse cx="378" cy="350" rx="44" ry="8" fill="#c97a36" opacity="0.55"/>
+
+  <!-- Glass Cup / Secondary Jar Behind -->
+  <g transform="translate(500 278)" opacity="0.9">
+    <rect x="0" y="18" width="112" height="128" rx="18" fill="#fffdf7" stroke="#c8bfa8" stroke-width="2.5"/>
+    <path d="M6 48 H106 V132 Q106 140 98 140 H14 Q6 140 6 132 Z" fill="#f2d68d"/>
+    <path d="M6 106 Q56 96 106 106 V132 Q106 140 98 140 H14 Q6 140 6 132 Z" fill="#7a350a"/>
+    <rect x="0" y="0" width="112" height="22" rx="6" fill="#123d30"/>
+  </g>
+
+  <!-- Brass Dessert Spoon -->
+  <g transform="translate(476 546) rotate(-14)">
+    <rect x="46" y="12" width="138" height="11" rx="5.5" fill="#c89a3c" stroke="#9b721f" stroke-width="2"/>
+    <ellipse cx="28" cy="17.5" rx="30" ry="16" fill="#dfb353" stroke="#9b721f" stroke-width="2"/>
+  </g>
+</svg>

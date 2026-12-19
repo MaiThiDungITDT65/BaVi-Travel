@@ -786,6 +786,86 @@
 }
 
 /* --------------------------------------------------------------------------
+   Phase 07.4 — Save, Share & Simulated Consultation
+   -------------------------------------------------------------------------- */
+.journey-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+
+.journey-action-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.journey-action-bar-group .button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.journey-share-box {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.95rem 1.15rem;
+  background: var(--surface-botanical);
+  border: 1px solid var(--border-strong);
+  min-width: 0;
+}
+
+.journey-share-box .journey-input {
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .journey-action-bar-group {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .journey-action-bar-group .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.journey-share-box label {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-forest);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.journey-saved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.journey-saved-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.journey-consult-form {
+  display: grid;
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
    Responsive & Reduced Motion
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {

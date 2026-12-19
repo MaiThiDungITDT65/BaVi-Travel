@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { Badge, Button, EmptyState, Media } from '../../../components/ui';
+import { AlertTriangle, ArrowUpRight, Bookmark } from 'lucide-react';
+import { Badge, Button, EmptyState, Media, useToast } from '../../../components/ui';
 import { getJourneyAssetSlot } from '../../../config/assets';
 import { ITINERARY_BY_ID } from '../../../data/itineraries';
+import { useSavedJourneysStore } from '../../../stores/savedJourneys';
 import type { CanonicalItineraryTemplateId, TravelPreferences } from '../../../types';
 import { formatTripDuration, formatVnd } from '../../../utils';
 import type { JourneyCostEstimateOptions, JourneyRecommendationResult } from '../engine';
@@ -25,6 +26,9 @@ export function JourneyResults({
   costOptions,
   onJumpToStep,
 }: JourneyResultsProps) {
+  const saveJourney = useSavedJourneysStore((s) => s.saveJourney);
+  const { showToast } = useToast();
+
   const resolveRecoveryStep = (actionLabel: string): 1 | 2 | 3 => {
     const lower = actionLabel.toLowerCase();
     if (lower.includes('phương tiện') || lower.includes('chỗ ở')) return 3;
@@ -181,20 +185,30 @@ export function JourneyResults({
                 </div>
 
                 <div className="journey-rec-footer">
-                  <span className="journey-rec-cost-sub">
-                    {rec.filterStatus === 'eligible' ? (
-                      <>
-                        <CheckCircle2
-                          size={13}
-                          aria-hidden
-                          style={{ verticalAlign: '-2px', marginRight: '0.25rem' }}
-                        />
-                        Sẵn sàng xem chi tiết
-                      </>
-                    ) : (
-                      'Có thông tin chờ xác thực'
-                    )}
-                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    leftIcon={<Bookmark size={14} aria-hidden />}
+                    onClick={() => {
+                      if (!template) return;
+                      const saved = saveJourney({ template, preferences, costOptions });
+                      showToast(
+                        saved.ok
+                          ? {
+                              variant: 'success',
+                              title: 'Đã lưu hành trình',
+                              description: `${template.id} đã được lưu để mở lại sau.`,
+                            }
+                          : {
+                              variant: 'warning',
+                              title: 'Chưa thể lưu',
+                              description: 'Kiểm tra dung lượng lưu trữ của trình duyệt.',
+                            },
+                      );
+                    }}
+                  >
+                    Lưu
+                  </Button>
                   <Link
                     to={detailPath}
                     state={{ preferences, costOptions }}

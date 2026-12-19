@@ -7,6 +7,7 @@ import type { JourneyQuestionStep, TravelPreferences, TripDurationPreset } from 
 import { formatTripDuration, formatVnd } from '../../utils';
 import { JourneyPlannerForm } from './components/JourneyPlannerForm';
 import { JourneyResults } from './components/JourneyResults';
+import { SavedJourneysSection } from './components/SavedJourneysSection';
 import {
   createInitialJourneyPreferences,
   recommendJourneys,
@@ -90,6 +91,8 @@ function JourneyPlannerPage() {
           </div>
         </Container>
       </section>
+
+      <SavedJourneysSection />
 
       <section className="journey-section journey-section-tinted" id="journey-catalog">
         <Container>

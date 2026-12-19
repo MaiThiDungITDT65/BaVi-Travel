@@ -44,3 +44,14 @@ export {
   type MandatoryRequirementsInput,
   type RecommendJourneysOptions,
 } from './recommendationEngine';
+
+export {
+  buildJourneyShareUrl,
+  parseJourneyShareParams,
+  validateConsultationDraftInput,
+  type BuiltShareLink,
+  type ConsultationFormInput,
+  type ConsultationValidationError,
+  type ConsultationValidationResult,
+  type ParsedShareParamsResult,
+} from './shareCodec';

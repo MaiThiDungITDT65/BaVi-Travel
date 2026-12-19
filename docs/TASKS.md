@@ -1,6 +1,6 @@
 # Work breakdown
 
-Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01–06 (`F01`–`F04`, `A01`, `A02`) are complete and merged on `develop`. Phase 07.1–07.3 (Journey data contracts, 30-itinerary dataset `BV01`–`BV30`, mapping refinements, questionnaire/recommendation/cost engines, planner UI, schematic route map, and itinerary detail pages) are implemented on `feature/bavi-journey` (local commits; save/share/consultation `A06` pending for Phase 07.4). Other business modules remain pending.
+Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01–06 (`F01`–`F04`, `A01`, `A02`) are complete and merged on `develop`. Phase 07.1–07.4 (Journey data contracts, 30-itinerary dataset `BV01`–`BV30`, mapping refinements, questionnaire/recommendation/cost engines, planner UI, schematic route map, itinerary details, save/share/simulated consultation `A06`) are implemented on `feature/bavi-journey` (local commits; not yet pushed/merged). Other business modules remain pending.
 
 | ID | Owner | Task | Status |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | A03 | A | All 30 itinerary templates and verified destination dataset | In Progress (Phase 07.1: Contracts & 30-itinerary dataset done; partner/GPS verification pending) |
 | A04 | A | Six-question planner and conditional accommodation | Done (Phase 07.3: UI, validation, conditional overnight stay & Passport consent) |
 | A05 | A | Filtering, scoring, cost, exceptions, result UI | Done (Phase 07.3: pure engine + results UI, itemized cost & exceptions; provisional sub-scoring pending approval) |
-| A06 | A | Map, save/share and consultation demo | Pending |
+| A06 | A | Map, save/share and consultation demo | Done (Phase 07.4: schematic GPS-pending map, LocalStorage save/reload/delete, privacy-safe share URL, simulated consultation modal) |
 | B01 | B | Local profile + canonical reward ledger | Pending |
 | B02 | B | Passport, check-in, 12 stamps, memories, milestones | Pending |
 | B03 | B | Three confirmed games (Bạn hiểu Ba Vì đến đâu, Nhìn hình đoán địa danh, Nông trại Ba Vì) + delta reward logic | Pending |

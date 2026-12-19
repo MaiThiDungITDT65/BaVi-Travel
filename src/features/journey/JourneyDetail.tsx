@@ -1,26 +1,42 @@
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { ArrowLeft, CloudRain, MapPin } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Bookmark,
+  Check,
+  CloudRain,
+  MapPin,
+  MessageSquare,
+  Share2,
+} from 'lucide-react';
 import {
   Badge,
+  Button,
   ButtonLink,
   Container,
   EmptyState,
   Media,
   PageHero,
   Tabs,
+  useToast,
   type TabItem,
 } from '../../components/ui';
 import { getJourneyAssetSlot } from '../../config/assets';
 import { EXPLORE_DESTINATION_BY_ID } from '../../data/destinations';
 import { findItineraryByIdOrSlug } from '../../data/itineraries';
+import { useSavedJourneysStore } from '../../stores/savedJourneys';
 import type { DestinationId, TravelPreferences } from '../../types';
 import { formatTripDuration, isDestinationId } from '../../utils';
+import { JourneyConsultationModal } from './components/JourneyConsultationModal';
 import { JourneyCostBreakdown } from './components/JourneyCostBreakdown';
 import { JourneyRouteMap } from './components/JourneyRouteMap';
 import {
+  buildJourneyShareUrl,
   createInitialJourneyPreferences,
   estimateJourneyCost,
   getWeatherFallbackRules,
+  parseJourneyShareParams,
   type JourneyCostEstimateOptions,
 } from './engine';
 
@@ -56,8 +72,40 @@ export function JourneyDetail() {
   const { slugOrId } = useParams<{ slugOrId: string }>();
   const location = useLocation();
   const state = (location.state as JourneyLocationState | null) ?? null;
+  const { showToast } = useToast();
+
+  const hydrated = useSavedJourneysStore((s) => s.hydrated);
+  const hydrate = useSavedJourneysStore((s) => s.hydrate);
+  const savedJourneys = useSavedJourneysStore((s) => s.savedJourneys);
+  const saveJourney = useSavedJourneysStore((s) => s.saveJourney);
+
+  const [shareUrlBox, setShareUrlBox] = useState<string | null>(null);
+  const [savedFeedback, setSavedFeedback] = useState(false);
+  const [consultOpen, setConsultOpen] = useState(false);
+
+  useEffect(() => {
+    if (!hydrated) {
+      hydrate();
+    }
+  }, [hydrated, hydrate]);
+
+  useEffect(() => {
+    setShareUrlBox(null);
+  }, [location.pathname, location.search]);
 
   const template = findItineraryByIdOrSlug(slugOrId);
+
+  const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
+  const savedParamId = searchParams.get('saved');
+  const savedRecord = savedParamId
+    ? savedJourneys.find((item) => item.id === savedParamId)
+    : undefined;
+  const savedMissing = Boolean(savedParamId && hydrated && !savedRecord);
+
+  const shareParsed = useMemo(
+    () => (template ? parseJourneyShareParams(location.search, template) : null),
+    [location.search, template],
+  );
 
   if (!template) {
     return (
@@ -88,24 +136,75 @@ export function JourneyDetail() {
     );
   }
 
-  const effectivePreferences: TravelPreferences = state?.preferences ?? {
-    ...createInitialJourneyPreferences(),
-    companion: template.suitableCompanions[0] ?? 'friends',
-    adults: template.sampleGroupSize,
-    children: 0,
-    duration: template.duration.preset,
-    durationSpec: template.duration,
-    origin: template.defaultOrigin,
-    transport: template.defaultTransport,
-    accommodation: template.defaultAccommodation,
-    interests: template.interests.slice(0, 3),
-    style: template.styles[0] ?? 'balanced',
-  };
+  const effectivePreferences: TravelPreferences =
+    state?.preferences ??
+    savedRecord?.preferences ??
+    shareParsed?.preferences ?? {
+      ...createInitialJourneyPreferences(),
+      companion: template.suitableCompanions[0] ?? 'friends',
+      adults: template.sampleGroupSize,
+      children: 0,
+      duration: template.duration.preset,
+      durationSpec: template.duration,
+      origin: template.defaultOrigin,
+      transport: template.defaultTransport,
+      accommodation: template.defaultAccommodation,
+      interests: template.interests.slice(0, 3),
+      style: template.styles[0] ?? 'balanced',
+    };
 
-  const costOptions = state?.costOptions ?? {};
+  const costOptions: JourneyCostEstimateOptions =
+    state?.costOptions ?? savedRecord?.costOptions ?? shareParsed?.costOptions ?? {};
   const costEstimate = estimateJourneyCost(template, effectivePreferences, costOptions);
   const weatherRules = getWeatherFallbackRules(template);
   const coverSlot = getJourneyAssetSlot(template.coverSlotId);
+
+  const handleSave = () => {
+    const res = saveJourney({
+      template,
+      preferences: effectivePreferences,
+      costOptions,
+    });
+    if (res.ok) {
+      setSavedFeedback(true);
+      showToast({
+        variant: 'success',
+        title: 'Đã lưu hành trình',
+        description: `${template.id} — ${template.title} đã được lưu trên trình duyệt.`,
+      });
+      setTimeout(() => setSavedFeedback(false), 2500);
+    } else {
+      showToast({
+        variant: 'warning',
+        title: 'Không thể lưu hành trình',
+        description:
+          res.error === 'quota-exceeded'
+            ? 'Bộ nhớ trình duyệt đã đầy.'
+            : 'Có lỗi khi ghi dữ liệu xuống LocalStorage.',
+      });
+    }
+  };
+
+  const handleShare = async () => {
+    const built = buildJourneyShareUrl(template, effectivePreferences, costOptions);
+    setShareUrlBox(built.url);
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(built.url);
+        showToast({
+          variant: 'success',
+          title: 'Đã sao chép liên kết chia sẻ',
+          description: 'Liên kết chỉ chứa tham số chuyến đi, không kèm thông tin cá nhân.',
+        });
+      }
+    } catch {
+      showToast({
+        variant: 'info',
+        title: 'Sẵn sàng sao chép thủ công',
+        description: 'Vui lòng sao chép liên kết trong hộp bên dưới.',
+      });
+    }
+  };
 
   const dayTabs: TabItem[] = template.days.map((day) => ({
     id: `day-${day.dayNumber}`,
@@ -175,6 +274,69 @@ export function JourneyDetail() {
       <section className="journey-section">
         <Container>
           <div className="journey-shell">
+            {savedMissing && (
+              <div className="journey-notice journey-notice-warning" role="status">
+                <AlertTriangle size={18} aria-hidden />
+                <div>
+                  Không tìm thấy bản lưu hành trình theo mã trong đường dẫn (có thể đã bị xóa).
+                  Đang hiển thị khung lịch trình mẫu của {template.id}.
+                </div>
+              </div>
+            )}
+
+            {shareParsed?.hadInvalidParams && shareParsed.fallbackNotice && (
+              <div className="journey-notice journey-notice-warning" role="status">
+                <AlertTriangle size={18} aria-hidden />
+                <div>{shareParsed.fallbackNotice}</div>
+              </div>
+            )}
+
+            <div className="journey-action-bar" role="group" aria-label="Thao tác với hành trình">
+              <div className="journey-action-bar-group">
+                <Button
+                  variant={savedFeedback ? 'secondary' : 'primary'}
+                  size="sm"
+                  leftIcon={savedFeedback ? <Check size={15} aria-hidden /> : <Bookmark size={15} aria-hidden />}
+                  onClick={handleSave}
+                >
+                  {savedFeedback ? 'Đã lưu hành trình' : 'Lưu hành trình'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  leftIcon={<Share2 size={15} aria-hidden />}
+                  onClick={() => void handleShare()}
+                >
+                  Chia sẻ liên kết
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  leftIcon={<MessageSquare size={15} aria-hidden />}
+                  onClick={() => setConsultOpen(true)}
+                >
+                  Yêu cầu tư vấn (Mô phỏng)
+                </Button>
+              </div>
+              <Badge variant="simulation">Không gửi dữ liệu ra ngoài</Badge>
+            </div>
+
+            {shareUrlBox && (
+              <div className="journey-share-box" role="status">
+                <label htmlFor="journey-share-url">
+                  Liên kết chia sẻ (không chứa thông tin cá nhân)
+                </label>
+                <input
+                  id="journey-share-url"
+                  type="text"
+                  readOnly
+                  className="journey-input"
+                  value={shareUrlBox}
+                  onFocus={(e) => e.currentTarget.select()}
+                />
+              </div>
+            )}
+
             <div className="journey-detail-cover">
               <Media
                 label={template.title}
@@ -327,6 +489,14 @@ export function JourneyDetail() {
           </div>
         </Container>
       </section>
+
+      <JourneyConsultationModal
+        open={consultOpen}
+        onClose={() => setConsultOpen(false)}
+        template={template}
+        defaultGroupSize={costEstimate.groupSize}
+        defaultPreferredDate={effectivePreferences.departureDate}
+      />
     </>
   );
 }

@@ -17,7 +17,11 @@
   - Sửa lỗi reset hồ sơ (`useProfileStore.resetDemoProfile()` gọi `syncDeveloperBSummary({ profileId: null })` thay vì `resetDeveloperBSummary()` để không tạm xóa `productFavoritesCount`/`cartCount` trên Header trước reload) và khóa bằng regression test (`111/111` tests).
   - Keyboard `Escape` đóng modal dấu mộc & Favorites Drawer + trả focus: **PASS**.
   - Console errors: **`0`** · Failed HTTP requests: **`0`** (`51/51`) · External requests: **`0`**.
-  - Responsive: `1440px`, `768px`, `375px` PASS; đã thu gọn header ở `≤ 380px` cho lỗi tràn ngang `320px` (cần lưu ý kiểm tra lại trực quan khi thiết bị thật `< 340px`). *(Ghi nhận ngoài phạm vi T01: Favorites Drawer vẫn hiển thị đoạn placeholder mô tả khi đã có `1 sản vật` đã thích; `evaluate_script` bị chặn bởi policy; Playwright/WebKit & Safari thực tế chưa kiểm thử).*
+  - Responsive: `1440px`, `768px`, `375px` PASS; đã thu gọn header ở `≤ 380px` cho lỗi tràn ngang `320px`. *(Lưu ý: `evaluate_script` bị chặn bởi policy; Playwright/WebKit & Safari thực tế chưa kiểm thử).*
+- **Phase 08.3.1 Final Integration QA Fixes (Chrome preview `/BaVi-Travel/`):**
+  - Favorites Drawer (`Header.tsx`) hiển thị thật danh sách sản vật từ `useShopStore` (`PRODUCT_BY_ID`, bỏ đoạn placeholder cũ): **PASS** (`1 điểm` + `1 sản vật` = `2`, bỏ lưu từng mục trong drawer giảm `2 → 1 → 0` và giữ nguyên sau reload).
+  - Header `320×700` & `375×812` khi có đầy đủ hồ sơ (`Khách Demo B`, chấm vàng), `40 Xu`, `1/12 dấu mộc`, yêu thích `2`, giỏ hàng `1` trên cả `/#/` và `/#/dau-chan`: **PASS** (đủ 4 phần tử, không cắt/tràn ngang).
+  - Console errors: **`0`** · Failed HTTP requests: **`0`** (`27/27`). *(Ghi nhận: `evaluate_script` bị chặn bởi policy; WebKit/Safari thực tế chưa kiểm thử).*
 
 ## Module QA (Pending — do not mark PASS until implemented and executed)
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.

@@ -1,6 +1,6 @@
 # Work breakdown
 
-Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01–06 (`F01`–`F04`, `A01`, `A02`) are complete and merged on `develop`. Phase 07.1 (Journey data contracts & 30-itinerary dataset `BV01`–`BV30`) is implemented on `feature/bavi-journey` (local commit; UI and recommendation engine remain pending for Phase 07.2+). Other business modules remain pending.
+Foundation & Design System first (A, both review): setup, design tokens, layout, routing, component API, schema, storage, asset registry, CI. Phase 01–06 (`F01`–`F04`, `A01`, `A02`) are complete and merged on `develop`. Phase 07.1–07.2 (Journey data contracts, 30-itinerary dataset `BV01`–`BV30`, mapping refinements, questionnaire/recommendation/cost engines) are implemented on `feature/bavi-journey` (local commits; UI remains pending for Phase 07.3+). Other business modules remain pending.
 
 | ID | Owner | Task | Status |
 |---|---|---|---|
@@ -11,8 +11,8 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | A01 | A | Explore and detail pages, favorites | Done |
 | A02 | A | Five News articles | Done |
 | A03 | A | All 30 itinerary templates and verified destination dataset | In Progress (Phase 07.1: Contracts & 30-itinerary dataset done; partner/GPS verification pending) |
-| A04 | A | Six-question planner and conditional accommodation | Pending |
-| A05 | A | Filtering, scoring, cost, exceptions, result UI | Pending |
+| A04 | A | Six-question planner and conditional accommodation | In Progress (Phase 07.2: logic & validation done; UI pending for Phase 07.3+) |
+| A05 | A | Filtering, scoring, cost, exceptions, result UI | In Progress (Phase 07.2: pure engine & tests done; result UI pending for Phase 07.3+) |
 | A06 | A | Map, save/share and consultation demo | Pending |
 | B01 | B | Local profile + canonical reward ledger | Pending |
 | B02 | B | Passport, check-in, 12 stamps, memories, milestones | Pending |

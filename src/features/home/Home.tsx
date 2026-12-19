@@ -17,7 +17,9 @@ import {
   StaggerItem,
   TextReveal,
 } from '../../components/motion';
-import { ASSET_REGISTRY, media } from '../../config/assets';
+import { ASSET_REGISTRY, getArticleAssetSlot, media } from '../../config/assets';
+import { buildArticleDetailRoute } from '../../constants';
+import { findArticleBySlugOrId } from '../../data/articles';
 import './Home.css';
 
 const EXPLORE_CHAPTERS = [
@@ -69,38 +71,16 @@ const SPECIALTY_GROUPS = [
   },
 ] as const;
 
-const NEWS_TEASERS = [
-  {
-    id: 'bai-1',
-    date: '04/10/2026',
-    category: 'Thiên nhiên & Trải nghiệm',
-    title: 'Ba Vì vào mùa săn mây, hàng nghìn du khách đổ về đón bình minh trên đỉnh Tản Viên',
-    excerpt:
-      'Ở độ cao 1.227 m, biển mây trắng bồng bềnh phủ kín sườn núi biến bình minh trên đỉnh Tản Viên thành điểm hẹn đáng nhớ mỗi dịp cuối năm.',
-  },
-  {
-    id: 'bai-2',
-    date: '19/10/2026',
-    category: 'Tin tức du lịch',
-    title: 'Ba Vì hướng tới trở thành khu du lịch quốc gia vào năm 2030',
-    excerpt:
-      'Định hướng phát triển du lịch sinh thái, bảo tồn di sản Tản Viên Sơn Thánh và gắn kết cộng đồng bản địa phía Tây Thủ đô.',
-  },
-  {
-    id: 'bai-5',
-    date: '13/12/2026',
-    category: 'Văn hóa & Lễ hội',
-    title: 'Ba Vì tổ chức lễ dâng hương tưởng niệm Đức Thánh Tản Viên Sơn năm 2026',
-    excerpt:
-      'Nghi thức rước kiệu truyền thống và không gian văn hóa tâm linh tại di tích Đền Thượng giữ gìn mạch nguồn di sản phi vật thể quốc gia.',
-  },
-] as const;
+const HOME_NEWS_ARTICLES = ['bai-1', 'bai-2', 'bai-5']
+  .map((id) => findArticleBySlugOrId(id))
+  .filter((article): article is NonNullable<typeof article> => Boolean(article));
 
 export function Home() {
   const heroSlot = ASSET_REGISTRY['home.hero'];
   const introSlot = ASSET_REGISTRY['home.intro'];
   const shopSlot = ASSET_REGISTRY['home.shop'];
-  const newsSlot = ASSET_REGISTRY['home.news'];
+  const leadArticle = HOME_NEWS_ARTICLES[0];
+  const leadArticleSlot = getArticleAssetSlot(leadArticle?.coverSlotId ?? 'home.news');
   const hasRealHeroMedia = Boolean(
     media.heroVideo || media.heroPoster || heroSlot.src || heroSlot.videoSrc,
   );
@@ -628,41 +608,47 @@ export function Home() {
           />
 
           <Reveal className="bv-news-editorial">
-            <div className="bv-news-lead">
-              <Link to="/tin-tuc" className="bv-news-lead-card">
-                <Media
-                  label={NEWS_TEASERS[0].title}
-                  path={newsSlot.src}
-                  variant="news"
-                  aspectRatio="16/9"
-                  hoverZoom
-                />
-                <div className="bv-news-lead-body">
-                  <div className="bv-news-meta">
-                    <span className="eyebrow">{NEWS_TEASERS[0].category}</span>
-                    <span>{NEWS_TEASERS[0].date}</span>
+            {leadArticle && (
+              <div className="bv-news-lead">
+                <Link to={buildArticleDetailRoute(leadArticle.slug)} className="bv-news-lead-card">
+                  <Media
+                    label={leadArticle.title}
+                    path={leadArticleSlot.src}
+                    variant={leadArticleSlot.mood}
+                    aspectRatio="16/9"
+                    hoverZoom
+                  />
+                  <div className="bv-news-lead-body">
+                    <div className="bv-news-meta">
+                      <span className="eyebrow">{leadArticle.category}</span>
+                      <span>{leadArticle.date}</span>
+                    </div>
+                    <h3>{leadArticle.title}</h3>
+                    <p>{leadArticle.excerpt ?? leadArticle.body[0]}</p>
+                    <span className="text-link">
+                      <span>Đọc bài viết</span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </span>
                   </div>
-                  <h3>{NEWS_TEASERS[0].title}</h3>
-                  <p>{NEWS_TEASERS[0].excerpt}</p>
-                  <span className="text-link">
-                    <span>Đọc bài viết</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            </div>
+                </Link>
+              </div>
+            )}
 
             <div className="bv-news-stack">
-              {NEWS_TEASERS.slice(1).map((article) => (
-                <Link key={article.id} to="/tin-tuc" className="bv-news-row">
+              {HOME_NEWS_ARTICLES.slice(1).map((article) => (
+                <Link
+                  key={article.id}
+                  to={buildArticleDetailRoute(article.slug)}
+                  className="bv-news-row"
+                >
                   <div className="bv-news-meta">
                     <span className="eyebrow">{article.category}</span>
                     <span>{article.date}</span>
                   </div>
                   <h3>{article.title}</h3>
-                  <p>{article.excerpt}</p>
+                  <p>{article.excerpt ?? article.body[0]}</p>
                   <span className="text-link">
-                    <span>Xem tại Ba Vì News</span>
+                    <span>Đọc bài viết</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </span>
                 </Link>

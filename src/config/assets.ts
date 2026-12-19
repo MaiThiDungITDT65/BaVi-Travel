@@ -442,6 +442,22 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     mood: 'heritage',
     status: 'pending',
   },
+  'journey.hero': {
+    id: 'journey.hero',
+    src: null,
+    alt: 'Hành trình Ba Vì — Thiết kế chuyến đi cá nhân hóa giữa thiên nhiên, di sản và cộng đồng',
+    recommendedSize: '2560x1440 WebP (16:9)',
+    mood: 'forest',
+    status: 'pending',
+  },
+  'journey.map.placeholder': {
+    id: 'journey.map.placeholder',
+    src: null,
+    alt: 'Bản đồ minh họa tuyến hành trình Ba Vì (chờ tọa độ xác thực từ khách hàng)',
+    recommendedSize: '1600x1000 WebP (16:10)',
+    mood: 'tea',
+    status: 'pending',
+  },
 };
 
 /** Returns the centralized asset slot for a canonical destination ID D01–D20. */
@@ -453,6 +469,12 @@ export function getDestinationAssetSlot(id: DestinationId): AssetSlot {
 export function getArticleAssetSlot(slotId?: string): AssetSlot {
   if (!slotId) return ASSET_REGISTRY['home.news'];
   return ASSET_REGISTRY[slotId] ?? ASSET_REGISTRY['home.news'];
+}
+
+/** Returns the centralized asset slot for Journey hero, map placeholder, or reused destination cover. */
+export function getJourneyAssetSlot(slotId?: string): AssetSlot {
+  if (!slotId) return ASSET_REGISTRY['journey.hero'];
+  return ASSET_REGISTRY[slotId] ?? ASSET_REGISTRY['journey.hero'];
 }
 
 /**

@@ -230,7 +230,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "15:00",
             "end": "16:00",
             "label": "Tìm hiểu quy trình chế biến và thưởng thức trà cùng bánh sữa Ba Vì",
-            "destinationId": "D19",
+            "destinationId": "D13",
             "needsConfirmation": true
           },
           {
@@ -372,8 +372,8 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       "D01",
       "D02",
       "D04",
-      "D19",
-      "D13"
+      "D13",
+      "D19"
     ],
     "days": [
       {
@@ -407,7 +407,6 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "11:30",
             "end": "13:30",
             "label": "Ăn trưa, thưởng thức đặc sản và nghỉ ngơi",
-            "destinationId": "D19",
             "needsConfirmation": true
           },
           {
@@ -453,28 +452,26 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
         "destinationId": "D02",
         "label": "Tham quan rừng thông cốt 400 m, dạo bộ và chụp ảnh",
         "dayNumber": 1,
-        "coordinatesStatus": "pending",
-        "isParentCoveredTicket": true
+        "coordinatesStatus": "pending"
       },
       {
         "order": 3,
         "destinationId": "D04",
         "label": "Khám phá nhà thờ cổ và những dấu tích kiến trúc Pháp nếu khu vực mở cửa",
         "dayNumber": 1,
-        "coordinatesStatus": "pending",
-        "isParentCoveredTicket": true
+        "coordinatesStatus": "pending"
       },
       {
         "order": 4,
-        "destinationId": "D19",
-        "label": "Ăn trưa, thưởng thức đặc sản và nghỉ ngơi",
+        "destinationId": "D13",
+        "label": "Di chuyển đến vùng chè Ba Trại",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       },
       {
         "order": 5,
-        "destinationId": "D13",
-        "label": "Di chuyển đến vùng chè Ba Trại",
+        "destinationId": "D19",
+        "label": "Ghé mua bánh sữa, sữa chua và đặc sản địa phương",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       }
@@ -497,15 +494,15 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "fromDestinationId": "D04",
         "fromLabel": "Khám phá nhà thờ cổ và những dấu tích kiến trúc Pháp nếu khu vực mở cửa",
-        "toDestinationId": "D19",
-        "toLabel": "Ăn trưa, thưởng thức đặc sản và nghỉ ngơi",
+        "toDestinationId": "D13",
+        "toLabel": "Di chuyển đến vùng chè Ba Trại",
         "isEstimate": true
       },
       {
-        "fromDestinationId": "D19",
-        "fromLabel": "Ăn trưa, thưởng thức đặc sản và nghỉ ngơi",
-        "toDestinationId": "D13",
-        "toLabel": "Di chuyển đến vùng chè Ba Trại",
+        "fromDestinationId": "D13",
+        "fromLabel": "Di chuyển đến vùng chè Ba Trại",
+        "toDestinationId": "D19",
+        "toLabel": "Ghé mua bánh sữa, sữa chua và đặc sản địa phương",
         "isEstimate": true
       }
     ],
@@ -1042,7 +1039,6 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "defaultOrigin": "hanoi-center",
     "destinationIds": [
       "D14",
-      "D01",
       "D13"
     ],
     "days": [
@@ -1067,7 +1063,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "09:30",
             "end": "11:00",
             "label": "Tham quan vườn dược liệu và tìm hiểu nghề thuốc Nam truyền thống",
-            "destinationId": "D01",
+            "destinationId": "D14",
             "needsConfirmation": true
           },
           {
@@ -1115,13 +1111,6 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       },
       {
         "order": 2,
-        "destinationId": "D01",
-        "label": "Tham quan vườn dược liệu và tìm hiểu nghề thuốc Nam truyền thống",
-        "dayNumber": 1,
-        "coordinatesStatus": "pending"
-      },
-      {
-        "order": 3,
         "destinationId": "D13",
         "label": "Nghỉ ngơi và di chuyển đến Ba Trại",
         "dayNumber": 1,
@@ -1132,13 +1121,6 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "fromDestinationId": "D14",
         "fromLabel": "Khởi hành từ Hà Nội đến bản Miền",
-        "toDestinationId": "D01",
-        "toLabel": "Tham quan vườn dược liệu và tìm hiểu nghề thuốc Nam truyền thống",
-        "isEstimate": true
-      },
-      {
-        "fromDestinationId": "D01",
-        "fromLabel": "Tham quan vườn dược liệu và tìm hiểu nghề thuốc Nam truyền thống",
         "toDestinationId": "D13",
         "toLabel": "Nghỉ ngơi và di chuyển đến Ba Trại",
         "isEstimate": true
@@ -2405,7 +2387,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "10:00",
             "end": "11:30",
             "label": "Tham quan vườn dược liệu và khám phá nghề thuốc Nam truyền thống",
-            "destinationId": "D01",
+            "destinationId": "D14",
             "needsConfirmation": true
           },
           {
@@ -2471,8 +2453,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
         "destinationId": "D02",
         "label": "Dạo bộ tại rừng thông cốt 400 m, tìm hiểu cảnh quan thiên nhiên",
         "dayNumber": 2,
-        "coordinatesStatus": "pending",
-        "isParentCoveredTicket": true
+        "coordinatesStatus": "pending"
       },
       {
         "order": 7,
@@ -2490,13 +2471,6 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       },
       {
         "order": 9,
-        "destinationId": "D01",
-        "label": "Tham quan vườn dược liệu và khám phá nghề thuốc Nam truyền thống",
-        "dayNumber": 3,
-        "coordinatesStatus": "pending"
-      },
-      {
-        "order": 10,
         "destinationId": "D19",
         "label": "Tham quan gian hàng đặc sản, lựa chọn quà lưu niệm",
         "dayNumber": 3,
@@ -2556,13 +2530,6 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "fromDestinationId": "D14",
         "fromLabel": "Di chuyển đến bản Miền",
-        "toDestinationId": "D01",
-        "toLabel": "Tham quan vườn dược liệu và khám phá nghề thuốc Nam truyền thống",
-        "isEstimate": true
-      },
-      {
-        "fromDestinationId": "D01",
-        "fromLabel": "Tham quan vườn dược liệu và khám phá nghề thuốc Nam truyền thống",
         "toDestinationId": "D19",
         "toLabel": "Tham quan gian hàng đặc sản, lựa chọn quà lưu niệm",
         "isEstimate": true
@@ -2648,8 +2615,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     ],
     "defaultOrigin": "bavi-area",
     "destinationIds": [
-      "D08",
-      "D19"
+      "D08"
     ],
     "days": [
       {
@@ -2673,7 +2639,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "15:00",
             "end": "16:00",
             "label": "Picnic nhẹ, thưởng thức bánh sữa và đặc sản địa phương",
-            "destinationId": "D19",
+            "destinationId": "D08",
             "needsConfirmation": true
           },
           {
@@ -2698,24 +2664,9 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
         "label": "Di chuyển đến khu vực hồ Suối Hai",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
-      },
-      {
-        "order": 2,
-        "destinationId": "D19",
-        "label": "Picnic nhẹ, thưởng thức bánh sữa và đặc sản địa phương",
-        "dayNumber": 1,
-        "coordinatesStatus": "pending"
       }
     ],
-    "segments": [
-      {
-        "fromDestinationId": "D08",
-        "fromLabel": "Di chuyển đến khu vực hồ Suối Hai",
-        "toDestinationId": "D19",
-        "toLabel": "Picnic nhẹ, thưởng thức bánh sữa và đặc sản địa phương",
-        "isEstimate": true
-      }
-    ],
+    "segments": [],
     "notes": [
       "Xác nhận khu vực được phép tiếp cận và tổ chức picnic. Không tự ý đi vào khu vực quản lý riêng hoặc xuống hồ."
     ],
@@ -2935,8 +2886,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     ],
     "defaultOrigin": "bavi-area",
     "destinationIds": [
-      "D14",
-      "D01"
+      "D14"
     ],
     "days": [
       {
@@ -2960,7 +2910,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "09:00",
             "end": "10:00",
             "label": "Tham quan vườn dược liệu theo hướng dẫn",
-            "destinationId": "D01",
+            "destinationId": "D14",
             "needsConfirmation": true
           },
           {
@@ -2985,24 +2935,9 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
         "label": "Tập trung, di chuyển tới bản Miền",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
-      },
-      {
-        "order": 2,
-        "destinationId": "D01",
-        "label": "Tham quan vườn dược liệu theo hướng dẫn",
-        "dayNumber": 1,
-        "coordinatesStatus": "pending"
       }
     ],
-    "segments": [
-      {
-        "fromDestinationId": "D14",
-        "fromLabel": "Tập trung, di chuyển tới bản Miền",
-        "toDestinationId": "D01",
-        "toLabel": "Tham quan vườn dược liệu theo hướng dẫn",
-        "isEstimate": true
-      }
-    ],
+    "segments": [],
     "notes": [
       "Xác nhận khả năng tiếp nhận đoàn đông, điểm đỗ xe, người hướng dẫn và thực đơn trước chuyến đi."
     ],
@@ -3884,6 +3819,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "defaultOrigin": "hanoi-center",
     "destinationIds": [
       "D01",
+      "D02",
       "D04",
       "D20",
       "D13"
@@ -3977,21 +3913,27 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       },
       {
         "order": 2,
-        "destinationId": "D04",
+        "destinationId": "D02",
         "label": "Tham quan rừng thông và nhà thờ cổ",
         "dayNumber": 1,
-        "coordinatesStatus": "pending",
-        "isParentCoveredTicket": true
+        "coordinatesStatus": "pending"
       },
       {
         "order": 3,
+        "destinationId": "D04",
+        "label": "Tham quan rừng thông và nhà thờ cổ",
+        "dayNumber": 1,
+        "coordinatesStatus": "pending"
+      },
+      {
+        "order": 4,
         "destinationId": "D20",
         "label": "Nhận phòng homestay, nghỉ ngơi",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       },
       {
-        "order": 4,
+        "order": 5,
         "destinationId": "D13",
         "label": "Tham quan vùng chè Ba Trại theo hẹn",
         "dayNumber": 2,
@@ -4002,6 +3944,13 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "fromDestinationId": "D01",
         "fromLabel": "Hà Nội – Vườn quốc gia Ba Vì",
+        "toDestinationId": "D02",
+        "toLabel": "Tham quan rừng thông và nhà thờ cổ",
+        "isEstimate": true
+      },
+      {
+        "fromDestinationId": "D02",
+        "fromLabel": "Tham quan rừng thông và nhà thờ cổ",
         "toDestinationId": "D04",
         "toLabel": "Tham quan rừng thông và nhà thờ cổ",
         "isEstimate": true
@@ -4436,7 +4385,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
   {
     "id": "BV24",
     "slug": "bv24-ky-nghi-lang-man-giua-nui-rung",
-    "coverSlotId": "destination.D01",
+    "coverSlotId": "destination.D20",
     "title": "Kỳ nghỉ lãng mạn giữa núi rừng",
     "tagline": "Hai người, một khoảng trời riêng.",
     "summary": "Một buổi chiều dạo vườn, bữa tối dành cho hai người và buổi sáng thư giãn tại khu nghỉ dưỡng. Lịch trình chừa nhiều thời gian để hai bạn tự chọn hoạt động.",
@@ -4499,7 +4448,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     ],
     "defaultOrigin": "hanoi-center",
     "destinationIds": [
-      "D01"
+      "D20"
     ],
     "days": [
       {
@@ -4528,13 +4477,14 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "14:00",
             "end": "16:00",
             "label": "Nhận phòng và nghỉ ngơi",
-            "needsConfirmation": true
+            "needsConfirmation": true,
+            "destinationId": "D20"
           },
           {
             "start": "16:00",
             "end": "18:00",
             "label": "Dạo vườn, chụp ảnh, thưởng trà",
-            "destinationId": "D01",
+            "destinationId": "D20",
             "needsConfirmation": true
           },
           {
@@ -4559,7 +4509,8 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "09:00",
             "end": "11:00",
             "label": "Sử dụng dịch vụ thư giãn đã đặt",
-            "needsConfirmation": true
+            "needsConfirmation": true,
+            "destinationId": "D20"
           },
           {
             "start": "11:30",
@@ -4579,8 +4530,8 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "mapWaypoints": [
       {
         "order": 1,
-        "destinationId": "D01",
-        "label": "Dạo vườn, chụp ảnh, thưởng trà",
+        "destinationId": "D20",
+        "label": "Nhận phòng và nghỉ ngơi",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       }
@@ -4893,6 +4844,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "defaultOrigin": "hanoi-center",
     "destinationIds": [
       "D15",
+      "D07",
       "D13"
     ],
     "days": [
@@ -4947,7 +4899,8 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
             "start": "09:00",
             "end": "11:30",
             "label": "Tham gia hoạt động vui chơi phù hợp độ tuổi",
-            "needsConfirmation": true
+            "needsConfirmation": true,
+            "destinationId": "D07"
           },
           {
             "start": "11:30",
@@ -5017,6 +4970,13 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       },
       {
         "order": 2,
+        "destinationId": "D07",
+        "label": "Tham gia hoạt động vui chơi phù hợp độ tuổi",
+        "dayNumber": 2,
+        "coordinatesStatus": "pending"
+      },
+      {
+        "order": 3,
         "destinationId": "D13",
         "label": "Tham quan vùng chè hoặc cơ sở giới thiệu nông sản",
         "dayNumber": 3,
@@ -5027,6 +4987,13 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "fromDestinationId": "D15",
         "fromLabel": "Tham quan trang trại bò sữa",
+        "toDestinationId": "D07",
+        "toLabel": "Tham gia hoạt động vui chơi phù hợp độ tuổi",
+        "isEstimate": true
+      },
+      {
+        "fromDestinationId": "D07",
+        "fromLabel": "Tham gia hoạt động vui chơi phù hợp độ tuổi",
         "toDestinationId": "D13",
         "toLabel": "Tham quan vùng chè hoặc cơ sở giới thiệu nông sản",
         "isEstimate": true
@@ -5116,6 +5083,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "defaultOrigin": "hanoi-center",
     "destinationIds": [
       "D01",
+      "D02",
       "D04",
       "D20",
       "D05",
@@ -5249,42 +5217,55 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "mapWaypoints": [
       {
         "order": 1,
-        "destinationId": "D04",
+        "destinationId": "D01",
         "label": "Vườn quốc gia Ba Vì, rừng thông, nhà thờ cổ",
         "dayNumber": 1,
-        "coordinatesStatus": "pending",
-        "isParentCoveredTicket": true
+        "coordinatesStatus": "pending"
       },
       {
         "order": 2,
+        "destinationId": "D02",
+        "label": "Vườn quốc gia Ba Vì, rừng thông, nhà thờ cổ",
+        "dayNumber": 1,
+        "coordinatesStatus": "pending"
+      },
+      {
+        "order": 3,
+        "destinationId": "D04",
+        "label": "Vườn quốc gia Ba Vì, rừng thông, nhà thờ cổ",
+        "dayNumber": 1,
+        "coordinatesStatus": "pending"
+      },
+      {
+        "order": 4,
         "destinationId": "D20",
         "label": "Nhận villa",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       },
       {
-        "order": 3,
+        "order": 5,
         "destinationId": "D05",
         "label": "Thiên Sơn – Suối Ngà",
         "dayNumber": 2,
         "coordinatesStatus": "pending"
       },
       {
-        "order": 4,
+        "order": 6,
         "destinationId": "D20",
         "label": "Trở về villa",
         "dayNumber": 2,
         "coordinatesStatus": "pending"
       },
       {
-        "order": 5,
+        "order": 7,
         "destinationId": "D13",
         "label": "Đồi chè Ba Trại",
         "dayNumber": 3,
         "coordinatesStatus": "pending"
       },
       {
-        "order": 6,
+        "order": 8,
         "destinationId": "D19",
         "label": "Mua đặc sản và trở về Hà Nội",
         "dayNumber": 3,
@@ -5292,6 +5273,20 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       }
     ],
     "segments": [
+      {
+        "fromDestinationId": "D01",
+        "fromLabel": "Vườn quốc gia Ba Vì, rừng thông, nhà thờ cổ",
+        "toDestinationId": "D02",
+        "toLabel": "Vườn quốc gia Ba Vì, rừng thông, nhà thờ cổ",
+        "isEstimate": true
+      },
+      {
+        "fromDestinationId": "D02",
+        "fromLabel": "Vườn quốc gia Ba Vì, rừng thông, nhà thờ cổ",
+        "toDestinationId": "D04",
+        "toLabel": "Vườn quốc gia Ba Vì, rừng thông, nhà thờ cổ",
+        "isEstimate": true
+      },
       {
         "fromDestinationId": "D04",
         "fromLabel": "Vườn quốc gia Ba Vì, rừng thông, nhà thờ cổ",

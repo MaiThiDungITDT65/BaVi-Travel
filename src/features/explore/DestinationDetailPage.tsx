@@ -284,8 +284,17 @@ export function DestinationDetailPage() {
             {/* Gallery */}
             <div className="bv-detail-block">
               <p className="eyebrow">THƯ VIỆN HÌNH ẢNH</p>
-              <h2>Không gian minh họa (Chờ ảnh chính thức từ khách hàng)</h2>
-              <ImageGallery items={destination.galleryItems} aspectRatio="16/9" allowLightbox />
+              <h2>
+                {destination.galleryItems.some((item) => Boolean(item.path))
+                  ? 'Không gian hình ảnh điểm đến'
+                  : 'Không gian minh họa (Chờ ảnh chính thức từ khách hàng)'}
+              </h2>
+              <ImageGallery
+                key={destination.id}
+                items={destination.galleryItems}
+                aspectRatio="16/9"
+                allowLightbox
+              />
             </div>
 
             {/* Facilities, Suitability & Needs Confirmation */}

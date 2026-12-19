@@ -467,6 +467,23 @@
   display: block;
 }
 
+.bv-scene-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-cinematic), filter 420ms var(--ease-cinematic);
+}
+
+.bv-scene-photo.is-cropped {
+  transform: scale(2.05);
+  filter: contrast(1.04) saturate(1.05);
+}
+
+.bv-scene-photo.is-revealed {
+  transform: scale(1);
+}
+
 .bv-scene-crop-badge {
   position: absolute;
   top: var(--space-3);

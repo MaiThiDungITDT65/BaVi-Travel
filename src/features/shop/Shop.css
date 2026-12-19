@@ -618,12 +618,90 @@
   }
 }
 
+/* Editorial Specialty Photo Strip (Phase 08.6.1) */
+.bv-shop-specialty-strip {
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-specialty-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.bv-specialty-tile {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 240ms var(--ease-cinematic), box-shadow 240ms var(--ease-cinematic);
+}
+
+.bv-specialty-tile:hover,
+.bv-specialty-tile:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.bv-specialty-tile-media {
+  position: relative;
+  width: 100%;
+}
+
+.bv-specialty-count {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-xs);
+  background: rgba(11, 38, 30, 0.86);
+  color: var(--color-ivory);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.bv-specialty-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.bv-specialty-tile-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-forest);
+}
+
+.bv-specialty-tile-body p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
+.bv-specialty-tile-body small {
+  color: var(--color-ink-subtle);
+  font-size: var(--text-caption);
+}
+
 @media (max-width: 900px) {
   .bv-shop-showcase-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bv-catalog-grid {
+  .bv-catalog-grid,
+  .bv-specialty-showcase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -638,6 +716,7 @@
 @media (max-width: 560px) {
   .bv-shop-showcase-tabs,
   .bv-catalog-grid,
+  .bv-specialty-showcase-grid,
   .bv-shop-controls {
     grid-template-columns: minmax(0, 1fr);
   }

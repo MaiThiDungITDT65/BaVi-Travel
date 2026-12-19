@@ -131,11 +131,12 @@ export function Media({
   placeholderText = 'ẢNH MINH HỌA TẠM · CHỜ TƯ LIỆU KHÁCH HÀNG',
   className = '',
 }: MediaProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedPath, setFailedPath] = useState<string | null>(null);
   const prefersReduced = Boolean(useReducedMotion());
   const [videoPaused, setVideoPaused] = useState(prefersReduced);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  const imgFailed = Boolean(path && failedPath === path);
   const resolvedVideo = resolveAssetUrl(videoPath);
   const resolvedPoster = resolveAssetUrl(posterPath);
   const resolvedImg = !imgFailed ? resolveAssetUrl(path) : undefined;
@@ -187,7 +188,7 @@ export function Media({
           src={resolvedImg}
           alt={label}
           loading="lazy"
-          onError={() => setImgFailed(true)}
+          onError={() => setFailedPath(path ?? null)}
         />
       ) : (
         <div

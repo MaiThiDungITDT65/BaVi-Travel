@@ -5,20 +5,26 @@ import {
   ButtonLink,
   Container,
   EmptyState,
+  ImageGallery,
   Input,
+  Media,
+  Modal,
   PageHero,
   ProductCard,
   SectionHeading,
   Select,
   useToast,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { buildProductDetailRoute, ROUTES } from '../../constants';
 import {
   PRODUCT_CATEGORY_LABELS,
   PRODUCTS_CATALOG,
   SHOP_SHOWCASE_GROUPS,
+  SHOP_SPECIALTY_SHOWCASE,
   type ShopProduct,
   type ShopShowcaseGroupId,
+  type ShopSpecialtyShowcaseItem,
 } from '../../data/productsData';
 import { calculateCartSummary, useShopStore } from '../../stores/useShopStore';
 import type { ProductCategory } from '../../types';
@@ -88,6 +94,7 @@ export function ShopCatalogView() {
   const [availabilityFilter, setAvailabilityFilter] = useState<AvailabilityFilter>('all');
   const [sortMode, setSortMode] = useState<SortMode>('featured');
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeSpecialty, setActiveSpecialty] = useState<ShopSpecialtyShowcaseItem | null>(null);
 
   const cartSummary = calculateCartSummary(cart);
   const favoriteSet = useMemo(() => new Set(productFavorites), [productFavorites]);
@@ -210,6 +217,7 @@ export function ShopCatalogView() {
         eyebrow="TINH HOA BA VÌ"
         title="Sản vật địa phương & Gian hàng xanh"
         description="Khám phá đặc sản sữa Ba Vì, nông sản Ba Trại và tinh hoa thủ công bản địa. Giá bán, tồn kho và giỏ hàng trong bản này được mô phỏng hoàn toàn trên trình duyệt."
+        backgroundImage={ASSET_REGISTRY['shop.hero'].src}
         mood="craft"
       />
       <ShopSubNav />
@@ -220,9 +228,9 @@ export function ShopCatalogView() {
             <div className="bv-shop-notice-copy">
               <strong>Danh mục trưng bày & đặt đơn mô phỏng (B06–B07)</strong>
               <p>
-                Hình ảnh hiện là khung mẫu chờ dữ liệu chính thức từ khách hàng; toàn bộ đơn vị cung
-                cấp, mức giá VNĐ tham khảo và giỏ hàng chỉ lưu cục bộ trong trình duyệt, không thu
-                tiền hay kết nối giao hàng thật.
+                Các sản phẩm khớp trực tiếp đã hiển thị ảnh tư liệu khách hàng; các SKU mẫu chưa
+                có ảnh riêng giữ khung minh họa demo. Mức giá VNĐ, tồn kho, đơn vị cung cấp và giỏ
+                hàng chỉ lưu cục bộ trong trình duyệt, không phát sinh giao dịch thật.
               </p>
             </div>
             <div className="bv-shop-detail-actions">
@@ -370,8 +378,66 @@ export function ShopCatalogView() {
               <div className="bv-catalog-grid">{filteredProducts.map(renderProductCard)}</div>
             </section>
           )}
+
+          <section className="bv-shop-group-section bv-shop-specialty-strip" aria-label="Khám phá sản vật bản địa">
+            <SectionHeading
+              eyebrow="TƯ LIỆU SẢN VẬT ĐỊA PHƯƠNG"
+              title="Khám phá sản vật bản địa"
+              description="Bộ ảnh tư liệu khách hàng giới thiệu thêm đặc sản, nông sản và văn hóa thủ công Ba Vì (chưa gán SKU bán hàng trực tuyến)."
+            />
+            <div className="bv-specialty-showcase-grid">
+              {SHOP_SPECIALTY_SHOWCASE.map((item) => {
+                const leadPhoto = item.galleryItems[0];
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="bv-specialty-tile"
+                    onClick={() => setActiveSpecialty(item)}
+                  >
+                    <div className="bv-specialty-tile-media">
+                      <Media
+                        label={leadPhoto?.label ?? item.title}
+                        path={leadPhoto?.path}
+                        variant={item.mood}
+                        aspectRatio="4/3"
+                        hoverZoom
+                      />
+                      {item.galleryItems.length > 1 && (
+                        <span className="bv-specialty-count">
+                          {item.galleryItems.length} ảnh
+                        </span>
+                      )}
+                    </div>
+                    <div className="bv-specialty-tile-body">
+                      <span className="eyebrow">{item.groupLabel}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                      <small>{item.note}</small>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </Container>
+
+      <Modal
+        open={Boolean(activeSpecialty)}
+        onClose={() => setActiveSpecialty(null)}
+        title={activeSpecialty?.title ?? 'Sản vật địa phương'}
+        description={activeSpecialty?.description}
+        size="lg"
+      >
+        {activeSpecialty && (
+          <ImageGallery
+            items={activeSpecialty.galleryItems}
+            aspectRatio="16/9"
+            allowLightbox={false}
+          />
+        )}
+      </Modal>
     </>
   );
 }

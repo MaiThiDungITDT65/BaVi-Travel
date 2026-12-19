@@ -182,7 +182,12 @@ export function ProductDetailView() {
 
           <div className="bv-shop-detail-grid">
             <div className="bv-shop-detail-panel">
-              <ImageGallery items={product.galleryItems} aspectRatio="4/3" allowLightbox />
+              <ImageGallery
+                key={product.id}
+                items={product.galleryItems}
+                aspectRatio="4/3"
+                allowLightbox
+              />
             </div>
 
             <div className="bv-shop-panel bv-shop-panel--lg bv-shop-detail-panel">

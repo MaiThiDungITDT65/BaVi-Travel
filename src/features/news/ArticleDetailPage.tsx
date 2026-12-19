@@ -76,6 +76,16 @@ export function ArticleDetailPage() {
   }
 
   const coverSlot = getArticleAssetSlot(article.coverSlotId);
+  const firstBlock = article.blocks?.[0];
+  const dedupeLeadFigure = Boolean(
+    firstBlock &&
+      firstBlock.type === 'figure' &&
+      coverSlot.src &&
+      getArticleAssetSlot(firstBlock.slotId).src === coverSlot.src,
+  );
+  const coverCaption =
+    dedupeLeadFigure && firstBlock?.type === 'figure' ? firstBlock.caption : coverSlot.alt;
+  const visibleBlocks = dedupeLeadFigure ? article.blocks?.slice(1) : article.blocks;
   const headings = getArticleHeadings(article);
   const relatedArticles = getRelatedArticles(article.id, 3);
   const relatedDestinations = (article.relatedDestinationIds ?? [])
@@ -223,7 +233,7 @@ export function ArticleDetailPage() {
             path={coverSlot.src}
             variant={coverSlot.mood}
             aspectRatio="16/9"
-            caption={coverSlot.alt}
+            caption={coverCaption}
           />
         </Container>
       </header>
@@ -255,8 +265,8 @@ export function ArticleDetailPage() {
             )}
 
             <div className="bv-article-prose">
-              {article.blocks && article.blocks.length > 0
-                ? article.blocks.map((block, index) => renderBlock(block, index))
+              {visibleBlocks && visibleBlocks.length > 0
+                ? visibleBlocks.map((block, index) => renderBlock(block, index))
                 : article.body.map((paragraph, index) => (
                     <p key={index} className="bv-article-paragraph">
                       {paragraph}

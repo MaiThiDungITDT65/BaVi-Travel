@@ -516,10 +516,280 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
   },
 ];
 
-export const PRODUCTS_CATALOG: readonly ShopProduct[] = RAW_PRODUCTS_CATALOG.map((product) => ({
-  ...product,
-  image_url: `images/shop-demo/${product.slug}.svg`,
-}));
+const CLIENT_PRODUCT_MEDIA: Partial<
+  Record<
+    string,
+    {
+      cover: string;
+      gallery: ReadonlyArray<{ path: string; label: string; caption: string; mood: MediaMood }>;
+    }
+  >
+> = {
+  'sp-01': {
+    cover: 'assets/images/shop/banh-sua-ba-vi.webp',
+    gallery: [
+      {
+        path: 'assets/images/shop/banh-sua-ba-vi.webp',
+        label: 'Bánh sữa Ba Vì — Hình ảnh sản phẩm tham khảo',
+        caption: 'Ảnh tư liệu khách hàng cung cấp minh họa đặc sản bánh sữa Ba Vì.',
+        mood: 'craft',
+      },
+    ],
+  },
+  'sp-03': {
+    cover: 'assets/images/shop/mat-ong-ba-vi.webp',
+    gallery: [
+      {
+        path: 'assets/images/shop/mat-ong-ba-vi.webp',
+        label: 'Mật ong hoa rừng & hoa nhãn Tản Viên – Ba Vì',
+        caption: 'Ảnh tư liệu khách hàng cung cấp minh họa đặc sản mật ong Ba Vì.',
+        mood: 'forest',
+      },
+    ],
+  },
+  'sp-05': {
+    cover: 'assets/images/shop/che-ba-trai-02.webp',
+    gallery: [
+      {
+        path: 'assets/images/shop/che-ba-trai-02.webp',
+        label: 'Chè xanh Ba Trại và hoa chè tươi',
+        caption: 'Búp chè xanh khô và chén nước chè tham khảo từ vùng đồi chè Ba Trại.',
+        mood: 'tea',
+      },
+      {
+        path: 'assets/images/destinations/doi-che-ba-trai-02.jpg',
+        label: 'Vùng nguyên liệu đồi chè Ba Trại',
+        caption: 'Toàn cảnh đồi chè Ba Trại — ảnh dùng chung với thư viện điểm đến D13.',
+        mood: 'tea',
+      },
+    ],
+  },
+  'sp-06': {
+    cover: 'assets/images/shop/duoc-lieu-ba-vi-01.jpg',
+    gallery: [
+      {
+        path: 'assets/images/shop/duoc-lieu-ba-vi-01.jpg',
+        label: 'Sản phẩm lá tắm thảo dược truyền thống người Dao',
+        caption: 'Gói dược liệu lá tắm cổ truyền do cộng đồng địa phương giới thiệu.',
+        mood: 'forest',
+      },
+      {
+        path: 'assets/images/shop/duoc-lieu-ba-vi-02.jpg',
+        label: 'Sơ chế dược liệu truyền thống người Dao',
+        caption: 'Công đoạn băm thái và chuẩn bị lá thuốc Nam của người dân địa phương.',
+        mood: 'forest',
+      },
+      {
+        path: 'assets/images/shop/duoc-lieu-ba-vi-03.jpg',
+        label: 'Thu hái thảo dược giữa rừng Ba Vì',
+        caption: 'Nguồn nguyên liệu thảo mộc gắn với tri thức bản địa người Dao Quần Chẹt.',
+        mood: 'tea',
+      },
+    ],
+  },
+  'sp-09': {
+    cover: 'assets/images/shop/tho-cam-nguoi-muong-02.jpg',
+    gallery: [
+      {
+        path: 'assets/images/shop/tho-cam-nguoi-muong-02.jpg',
+        label: 'Hoa văn thổ cẩm dệt tay truyền thống',
+        caption: 'Ảnh tư liệu khách hàng minh họa họa tiết thổ cẩm rực rỡ của đồng bào.',
+        mood: 'heritage',
+      },
+      {
+        path: 'assets/images/shop/tho-cam-nguoi-muong-01.jpg',
+        label: 'Khung cửi dệt thổ cẩm truyền thống người Mường',
+        caption: 'Nghề dệt thủ công được gìn giữ trong đời sống văn hóa cộng đồng.',
+        mood: 'heritage',
+      },
+    ],
+  },
+};
+
+export interface ShopSpecialtyShowcaseItem {
+  id: string;
+  title: string;
+  groupLabel: string;
+  description: string;
+  note: string;
+  mood: MediaMood;
+  galleryItems: GalleryItem[];
+}
+
+export const SHOP_SPECIALTY_SHOWCASE: readonly ShopSpecialtyShowcaseItem[] = [
+  {
+    id: 'sua-tuoi-ba-vi',
+    title: 'Sữa tươi Ba Vì',
+    groupLabel: 'Đặc sản Ba Vì',
+    description:
+      'Sản phẩm sữa thanh trùng và tiệt trùng gắn liền với vùng chăn nuôi bò sữa dưới chân núi Tản.',
+    note: 'Ảnh tư liệu tham khảo (chưa gán SKU bán hàng riêng).',
+    mood: 'lake',
+    galleryItems: [
+      {
+        id: 'sua-tuoi-1',
+        label: 'Sữa tươi thanh trùng & tiệt trùng Ba Vì',
+        path: 'assets/images/shop/sua-tuoi-ba-vi.jpg',
+        mood: 'lake',
+        caption: 'Hình ảnh tham khảo sản phẩm sữa tươi Ba Vì do khách hàng cung cấp.',
+      },
+    ],
+  },
+  {
+    id: 'ga-doi-ba-vi',
+    title: 'Gà đồi Ba Vì',
+    groupLabel: 'Đặc sản địa phương',
+    description:
+      'Đặc sản ẩm thực quen thuộc của các nhà hàng và điểm dừng chân dưới chân núi Ba Vì.',
+    note: 'Bộ 3 ảnh tư liệu tham khảo.',
+    mood: 'craft',
+    galleryItems: [
+      {
+        id: 'ga-doi-1',
+        label: 'Gà đồi Ba Vì chế biến truyền thống',
+        path: 'assets/images/shop/ga-doi-ba-vi-01.jpg',
+        mood: 'craft',
+        caption: 'Món gà đồi thường xuất hiện trong thực đơn trải nghiệm ẩm thực Ba Vì.',
+      },
+      {
+        id: 'ga-doi-2',
+        label: 'Gà đồi Ba Vì — Góc ảnh 02',
+        path: 'assets/images/shop/ga-doi-ba-vi-02.jpg',
+        mood: 'craft',
+        caption: 'Ảnh tư liệu khách hàng về đặc sản gà đồi Ba Vì.',
+      },
+      {
+        id: 'ga-doi-3',
+        label: 'Gà đồi Ba Vì — Góc ảnh 03',
+        path: 'assets/images/shop/ga-doi-ba-vi-03.webp',
+        mood: 'craft',
+        caption: 'Ảnh tư liệu khách hàng về ẩm thực gà đồi địa phương.',
+      },
+    ],
+  },
+  {
+    id: 'da-dieu-ba-vi',
+    title: 'Chăn nuôi đà điểu Ba Vì',
+    groupLabel: 'Nông sản địa phương',
+    description:
+      'Mô hình chăn nuôi đặc trưng tại vùng bán sơn địa Ba Vì góp phần đa dạng hóa sản vật địa phương.',
+    note: 'Ảnh tư liệu tham khảo (chưa gán SKU bán hàng riêng).',
+    mood: 'forest',
+    galleryItems: [
+      {
+        id: 'da-dieu-1',
+        label: 'Đàn đà điểu tại cơ sở chăn nuôi Ba Vì',
+        path: 'assets/images/shop/da-dieu-ba-vi.jpg',
+        mood: 'forest',
+        caption: 'Ảnh tư liệu khách hàng về hoạt động chăn nuôi đà điểu Ba Vì.',
+      },
+    ],
+  },
+  {
+    id: 'khoai-lang-dong-thai',
+    title: 'Khoai lang Đồng Thái',
+    groupLabel: 'Nông sản địa phương',
+    description:
+      'Nông sản củ tươi đặc trưng của vùng đất Đồng Thái, Ba Vì được đóng gói giới thiệu theo mùa vụ.',
+    note: 'Ảnh tư liệu tham khảo (khác với SKU khoai sấy dẻo mô phỏng).',
+    mood: 'news',
+    galleryItems: [
+      {
+        id: 'khoai-lang-1',
+        label: 'Khoai lang tươi Đồng Thái',
+        path: 'assets/images/shop/khoai-lang-dong-thai.jpg',
+        mood: 'news',
+        caption: 'Ảnh tư liệu khách hàng giới thiệu khoai lang Đồng Thái.',
+      },
+    ],
+  },
+  {
+    id: 'mien-dong-minh-hong',
+    title: 'Miến dong Minh Hồng',
+    groupLabel: 'Nông sản địa phương',
+    description:
+      'Nông sản chế biến truyền thống từ củ dong riềng vùng núi Tản, phơi nắng tự nhiên trên phên tre.',
+    note: 'Bộ 2 ảnh tư liệu tham khảo.',
+    mood: 'craft',
+    galleryItems: [
+      {
+        id: 'mien-dong-1',
+        label: 'Sợi miến dong Minh Hồng phơi nắng trên phên tre',
+        path: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
+        mood: 'craft',
+        caption: 'Ảnh tư liệu khách hàng về sản phẩm miến dong truyền thống.',
+      },
+      {
+        id: 'mien-dong-2',
+        label: 'Sản phẩm miến dong đóng gói giới thiệu OCOP',
+        path: 'assets/images/shop/mien-dong-minh-hong-02.jpg',
+        mood: 'craft',
+        caption: 'Ảnh tư liệu khách hàng về quy cách đóng gói miến dong.',
+      },
+    ],
+  },
+  {
+    id: 'trang-phuc-nguoi-dao',
+    title: 'Trang phục thêu tay người Dao',
+    groupLabel: 'Tinh hoa thủ công',
+    description:
+      'Nét đẹp thêu tay, dải thắt lưng và hoa văn truyền thống của cộng đồng người Dao tại Ba Vì.',
+    note: 'Bộ 3 ảnh tư liệu văn hóa tham khảo.',
+    mood: 'heritage',
+    galleryItems: [
+      {
+        id: 'trang-phuc-dao-1',
+        label: 'Trang phục truyền thống cộng đồng người Dao',
+        path: 'assets/images/shop/trang-phuc-nguoi-dao-01.jpg',
+        mood: 'heritage',
+        caption: 'Ảnh tư liệu khách hàng về trang phục người Dao tại Ba Vì.',
+      },
+      {
+        id: 'trang-phuc-dao-2',
+        label: 'Cận cảnh họa tiết thêu tay trên áo người Dao',
+        path: 'assets/images/shop/trang-phuc-nguoi-dao-02.jpg',
+        mood: 'heritage',
+        caption: 'Chi tiết thêu thủ công mang bản sắc văn hóa dân tộc Dao.',
+      },
+      {
+        id: 'trang-phuc-dao-3',
+        label: 'Đai lưng và phụ kiện truyền thống người Dao',
+        path: 'assets/images/shop/trang-phuc-nguoi-dao-03.jpg',
+        mood: 'heritage',
+        caption: 'Cận cảnh phụ kiện và dải vải màu sắc trong trang phục người Dao.',
+      },
+    ],
+  },
+];
+
+export const PRODUCTS_CATALOG: readonly ShopProduct[] = RAW_PRODUCTS_CATALOG.map((product) => {
+  const clientMedia = CLIENT_PRODUCT_MEDIA[product.id];
+  if (!clientMedia) {
+    return {
+      ...product,
+      image_url: `images/shop-demo/${product.slug}.svg`,
+    };
+  }
+
+  const realGallery: GalleryItem[] = clientMedia.gallery.map((entry, idx) => ({
+    id: `${product.slug}-client-${idx + 1}`,
+    label: entry.label,
+    path: entry.path,
+    mood: entry.mood,
+    caption: entry.caption,
+  }));
+
+  const mergedGallery =
+    realGallery.length >= 3
+      ? realGallery
+      : [...realGallery, ...product.galleryItems.slice(realGallery.length)];
+
+  return {
+    ...product,
+    image_url: clientMedia.cover,
+    galleryItems: mergedGallery,
+  };
+});
 
 export const PRODUCT_BY_ID: Readonly<Record<string, ShopProduct>> = PRODUCTS_CATALOG.reduce(
   (acc, product) => {

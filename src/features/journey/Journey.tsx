@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Badge, Container, PageHero, SectionHeading } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { ITINERARY_TEMPLATES } from '../../data/itineraries';
 import type { JourneyQuestionStep, TravelPreferences, TripDurationPreset } from '../../types';
 import { formatTripDuration, formatVnd } from '../../utils';
@@ -61,6 +62,7 @@ function JourneyPlannerPage() {
         eyebrow="HÀNH TRÌNH BA VÌ"
         title="Gợi ý hành trình theo cách của riêng bạn"
         description="Hoàn thành bảng hỏi ngắn gồm 3 bước để nhận tối đa 3 gợi ý hành trình phù hợp, kèm lịch trình dự kiến, sơ đồ tuyến và dự toán tách khoản minh bạch."
+        backgroundImage={ASSET_REGISTRY['journey.hero'].src}
         breadcrumbs={[
           { label: 'Trang chủ', to: '/' },
           { label: 'Hành trình Ba Vì' },

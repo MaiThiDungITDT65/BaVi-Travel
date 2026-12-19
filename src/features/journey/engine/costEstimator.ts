@@ -56,6 +56,18 @@ export interface JourneyCostEstimate {
   estimateDisclaimer: string;
 }
 
+const TRANSPORT_LABELS: Readonly<Record<string, string>> = {
+  motorbike: 'xe máy',
+  car: 'ô tô cá nhân',
+  'bus-shuttle': 'xe buýt & trung chuyển',
+  'rental-car': 'ô tô thuê',
+  'tour-bus': 'xe đoàn',
+};
+
+function formatTransportLabel(mode: string): string {
+  return TRANSPORT_LABELS[mode] ?? mode;
+}
+
 function getSafeExtraDays(template: ItineraryTemplate, preferences: TravelPreferences): {
   extraDays: number;
   extraNights: number;
@@ -206,20 +218,22 @@ export function estimateJourneyCost(
 
   // Handle transport change (e.g., BV03 motorbike -> car removes 50k fuel + 5k parking = 270k/person)
   if (transportChanged) {
+    const fromLabel = formatTransportLabel(template.defaultTransport);
+    const toLabel = formatTransportLabel(preferences.transport);
     adjustmentsApplied.push(
-      `Đã tách bỏ khoản phương tiện mẫu (${removedTransportTotal.toLocaleString('vi-VN')}đ/người) do đổi từ "${template.defaultTransport}" sang "${preferences.transport}".`,
+      `Đã tách bỏ khoản phương tiện mẫu (${removedTransportTotal.toLocaleString('vi-VN')}đ/người) do đổi từ ${fromLabel} sang ${toLabel}.`,
     );
     if (typeof options.confirmedTransportGroupCost === 'number' && options.confirmedTransportGroupCost >= 0) {
       groupSharedItems.push({
         category: 'transport',
-        label: `Phương tiện mới đã xác nhận (${preferences.transport})`,
+        label: `Phương tiện mới đã xác nhận (${toLabel})`,
         groupSharedAmount: Math.round(options.confirmedTransportGroupCost),
         pendingConfirmation: false,
       });
     } else {
       pendingItems.push({
         category: 'transport',
-        label: `Chi phí phương tiện mới (${preferences.transport})`,
+        label: `Chi phí phương tiện mới (${toLabel})`,
         reason: 'Chưa có báo giá phương tiện thay thế cho nhóm; phần chi phí còn lại chưa phải tổng hoàn chỉnh.',
       });
     }

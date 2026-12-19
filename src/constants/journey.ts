@@ -29,7 +29,7 @@ export const JOURNEY_BUDGET_RANGES: readonly JourneyBudgetRange[] = [
 ] as const;
 
 /**
- * 100-point internal reference rubric from Hanh-trinh-Ba-Vi.docx Section 04.
+ * 100-point internal reference rubric from the approved client Journey specification (Section 04).
  * Point weights are sourced directly from `JOURNEY_SCORE_WEIGHTS` to keep a single source of truth.
  */
 export const JOURNEY_SCORING_CRITERIA: readonly JourneyScoringCriterion[] = [
@@ -84,7 +84,7 @@ export const JOURNEY_SCORING_CRITERIA: readonly JourneyScoringCriterion[] = [
 ] as const;
 
 /**
- * Questionnaire structure from Hanh-trinh-Ba-Vi.docx Section 02:
+ * Questionnaire structure from the approved client Journey specification (Section 02):
  * 6 core questions grouped into 3 steps + conditional overnight accommodation + optional revisit/accessibility.
  */
 export const JOURNEY_QUESTIONNAIRE: readonly JourneyQuestionDefinition[] = [

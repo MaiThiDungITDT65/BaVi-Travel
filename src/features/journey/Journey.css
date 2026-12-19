@@ -495,6 +495,10 @@
 .journey-catalog-meta {
   font-size: var(--text-caption);
   color: var(--color-ink-muted);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -870,6 +874,16 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .journey-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-detail-meta-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .journey-detail-meta-strip {
     grid-template-columns: minmax(0, 1fr);
   }
 }

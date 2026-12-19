@@ -14,11 +14,13 @@ import {
 import { asset, media } from '../../config/assets';
 import { buildDestinationDetailRoute } from '../../constants';
 import { CATEGORY_LABELS, EXPLORE_DESTINATION_BY_ID } from '../../data/destinations';
+import { PRODUCT_BY_ID, PRODUCT_CATEGORY_LABELS } from '../../data/productsData';
 import { useHeaderBridge } from '../../stores/bridge';
 import {
   subscribeDestinationFavoritesStorage,
   useDestinationFavoritesStore,
 } from '../../stores/destinationFavorites';
+import { useShopStore } from '../../stores/useShopStore';
 import { Badge, Button, Drawer, IconButton, Input, Modal } from '../ui';
 
 export const nav = [
@@ -67,10 +69,14 @@ export function Header() {
   const { pathname } = useLocation();
   const cartCount = useHeaderBridge((s) => s.cartCount);
   const favoritesCount = useHeaderBridge((s) => s.favoritesCount);
-  const productFavoritesCount = useHeaderBridge((s) => s.productFavoritesCount);
   const displayName = useHeaderBridge((s) => s.displayName);
   const favoriteDestinationIds = useDestinationFavoritesStore((s) => s.favoriteIds);
   const removeFavoriteDestination = useDestinationFavoritesStore((s) => s.removeFavorite);
+  const productFavorites = useShopStore((s) => s.productFavorites);
+  const toggleProductFavorite = useShopStore((s) => s.toggleProductFavorite);
+  const savedProducts = productFavorites
+    .map((id) => PRODUCT_BY_ID[id])
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   useEffect(() => {
     useDestinationFavoritesStore.getState().hydrate();
@@ -325,12 +331,35 @@ export function Header() {
           <section className="bv-fav-section" aria-label="Sản vật đã lưu">
             <div className="bv-fav-section-head">
               <span className="eyebrow">Tinh hoa Ba Vì</span>
-              <Badge variant="simulation">{productFavoritesCount} sản vật</Badge>
+              <span className="bv-fav-section-count">{savedProducts.length} sản vật</span>
             </div>
-            <p className="bv-fav-intro">
-              Khi phân hệ <strong>Tinh hoa Ba Vì</strong> kích hoạt, danh sách đặc sản và sản vật
-              đánh dấu trái tim sẽ hiển thị đồng bộ tại đây.
-            </p>
+            {savedProducts.length > 0 ? (
+              <ul className="bv-fav-list">
+                {savedProducts.map((product) => (
+                  <li key={product.id} className="bv-fav-item">
+                    <Link
+                      to={`/tinh-hoa/${product.slug}`}
+                      className="bv-fav-item-link"
+                      onClick={() => setFavoritesOpen(false)}
+                    >
+                      <small>{PRODUCT_CATEGORY_LABELS[product.category]}</small>
+                      <strong>{product.name}</strong>
+                    </Link>
+                    <IconButton
+                      aria-label={`Bỏ lưu ${product.name}`}
+                      icon={<Trash2 size={16} />}
+                      variant="ghost"
+                      onClick={() => toggleProductFavorite(product.id)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="bv-fav-intro">
+                Chưa có sản vật nào được lưu. Nhấn biểu tượng trái tim trên trang Tinh hoa Ba Vì để
+                ghi nhớ đặc sản yêu thích.
+              </p>
+            )}
           </section>
 
           <div className="bv-fav-actions">

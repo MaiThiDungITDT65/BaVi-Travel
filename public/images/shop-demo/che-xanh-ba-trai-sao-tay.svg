@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f6faf4"/>
+      <stop offset="68%" stop-color="#d9e5d5"/>
+      <stop offset="100%" stop-color="#c0d1bb"/>
+    </radialGradient>
+    <linearGradient id="pouch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b5442"/>
+      <stop offset="100%" stop-color="#0f3428"/>
+    </linearGradient>
+    <linearGradient id="teaLiquid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5ec9a"/>
+      <stop offset="100%" stop-color="#98b44c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <path d="M-20 570 Q210 500 450 560 T820 530 L820 800 L-20 800 Z" fill="#123d30" fill-opacity="0.08"/>
+  <ellipse cx="400" cy="614" rx="225" ry="30" fill="#123d30" fill-opacity="0.16"/>
+
+  <!-- Tea Pouch -->
+  <g transform="translate(215 190)">
+    <path d="M22 12 H242 L258 378 Q258 398 238 398 H26 Q6 398 6 378 Z" fill="url(#pouch)" stroke="#0b261e" stroke-width="3"/>
+    <path d="M18 58 H246" stroke="#e1b54b" stroke-width="4" stroke-dasharray="10 6"/>
+    <rect x="44" y="102" width="176" height="224" rx="10" fill="#f8f5ed"/>
+    <path d="M78 214 Q132 146 186 214 Z" fill="#64845b" opacity="0.28"/>
+    <!-- Tea Leaf Crest -->
+    <path d="M132 144 C106 168 108 202 132 222 C156 202 158 168 132 144 Z" fill="#123d30"/>
+    <path d="M132 152 V222" stroke="#e1b54b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M88 264 H176" stroke="#123d30" stroke-width="4" stroke-linecap="round"/>
+    <path d="M104 284 H160" stroke="#64845b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Ceramic Tea Cup -->
+  <g transform="translate(418 464)">
+    <ellipse cx="88" cy="128" rx="84" ry="18" fill="#123d30" opacity="0.18"/>
+    <path d="M16 32 H160 L144 106 Q88 132 32 106 Z" fill="#f8f5ed" stroke="#c8bfa8" stroke-width="3"/>
+    <ellipse cx="88" cy="32" rx="72" ry="20" fill="#fffdf7" stroke="#c8bfa8" stroke-width="3"/>
+    <ellipse cx="88" cy="34" rx="58" ry="14" fill="url(#teaLiquid)"/>
+    <!-- Steam Wisps -->
+    <path d="M68 6 Q58 -18 72 -36 M96 4 Q108 -20 94 -42" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- Fresh Tea Leaves -->
+  <g transform="translate(540 375)">
+    <path d="M0 44 C12 10 46 0 66 12 C58 44 26 56 0 44 Z" fill="#4f7b4b"/>
+    <path d="M40 52 C68 24 104 26 116 44 C96 72 60 72 40 52 Z" fill="#6d9960"/>
+  </g>
+</svg>

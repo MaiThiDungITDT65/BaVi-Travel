@@ -324,7 +324,16 @@ export function scoreTemplate(
       w.interests * (isRef ? cfg.interests.suggestReferenceRatio : cfg.interests.suggestOtherRatio),
     );
     if (isRef && rule) {
-      matchReasons.push(`Phù hợp gợi ý mặc định cho nhóm ${preferences.companion} (${rule.defaultFocus})`);
+      const companionLabels: Readonly<Record<string, string>> = {
+        solo: 'đi một mình',
+        couple: 'cặp đôi',
+        family: 'gia đình',
+        friends: 'nhóm bạn',
+        school: 'trường học',
+        corporate: 'doanh nghiệp',
+      };
+      const label = companionLabels[preferences.companion] ?? preferences.companion;
+      matchReasons.push(`Phù hợp gợi ý mặc định cho nhóm ${label} (${rule.defaultFocus})`);
     }
   } else {
     const matched = selectedInterests.filter((i) =>

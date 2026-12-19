@@ -22,6 +22,10 @@
   - Favorites Drawer (`Header.tsx`) hiển thị thật danh sách sản vật từ `useShopStore` (`PRODUCT_BY_ID`, bỏ đoạn placeholder cũ): **PASS** (`1 điểm` + `1 sản vật` = `2`, bỏ lưu từng mục trong drawer giảm `2 → 1 → 0` và giữ nguyên sau reload).
   - Header `320×700` & `375×812` khi có đầy đủ hồ sơ (`Khách Demo B`, chấm vàng), `40 Xu`, `1/12 dấu mộc`, yêu thích `2`, giỏ hàng `1` trên cả `/#/` và `/#/dau-chan`: **PASS** (đủ 4 phần tử, không cắt/tràn ngang).
   - Console errors: **`0`** · Failed HTTP requests: **`0`** (`27/27`). *(Ghi nhận: `evaluate_script` bị chặn bởi policy; WebKit/Safari thực tế chưa kiểm thử).*
+- **Phase 08.3.2 Desktop Responsive Fix (`layout.css`, `DauChanSubNav.css`, `ShopSubNav.css`, `ui.css`):**
+  - Nguyên nhân gốc cắt Header bên phải ở desktop `1024px–1279px` (đã xác nhận từ ảnh `1024×768` trước sửa): tổng bề rộng `gutter + Brand + 5 nav links + 4 icon actions + gap` xấp xỉ `~1117px > 1024px`, kết hợp `overflow-x: clip` nên đẩy 4 icon bên phải ra khỏi viewport mà không hiện thanh cuộn.
+  - Đã sửa bằng flex/sizing & breakpoint `@media (max-width: 1279px) and (min-width: 1024px)` (`min-width: 0` trên `.bv-nav`, gap/font-size/emblem/icon gọn hợp lý, không dùng `overflow-x: hidden`), thêm `min-width/min-height: 36px` cho icon mobile `≤ 380px`, hạ sticky `top` của `DauChanSubNav` và `ShopSubNav` về `70px` khớp header `.is-solid` (hết khe hở 12px), và tinh chỉnh padding dọc `.inner-hero`.
+  - CLI: `lint`, `typecheck`, `test` (`111/111`), `build` (`3.72s`), `git diff --check` **PASS**. *(Chưa chụp lại screenshot sau sửa vì Chrome Remote Debugging bị ngắt sau restart: `DevToolsActivePort / 403`).*
 
 ## Module QA (Pending — do not mark PASS until implemented and executed)
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.

@@ -93,7 +93,8 @@
 .bv-nav {
   display: flex;
   align-items: center;
-  gap: clamp(0.9rem, 2.1vw, 2.25rem);
+  min-width: 0;
+  gap: clamp(0.65rem, 1.75vw, 2.25rem);
 }
 
 .bv-nav-link {
@@ -101,9 +102,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 0.78rem;
+  font-size: clamp(0.73rem, 0.85vw, 0.78rem);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   white-space: nowrap;
   transition: opacity var(--duration-fast) var(--ease-standard);
 }
@@ -581,6 +582,51 @@
 /* --------------------------------------------------------------------------
    Responsive Header & Footer Breakpoints
    -------------------------------------------------------------------------- */
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .bv-header-inner {
+    width: min(100% - 2rem, var(--container-wide));
+    gap: 0.75rem;
+  }
+
+  .bv-brand {
+    gap: 0.5rem;
+  }
+
+  .bv-brand-emblem {
+    width: 34px;
+    height: 34px;
+  }
+
+  .bv-brand-text strong {
+    font-size: 1.05rem;
+    letter-spacing: 0.11em;
+  }
+
+  .bv-brand-text small {
+    font-size: 0.44rem;
+    letter-spacing: 0.14em;
+  }
+
+  .bv-nav {
+    gap: clamp(0.65rem, 1.35vw, 1.15rem);
+  }
+
+  .bv-nav-link {
+    font-size: 0.74rem;
+    letter-spacing: 0.015em;
+  }
+
+  .bv-header-actions {
+    gap: 0.1rem;
+    padding-left: 0.5rem;
+  }
+
+  .bv-header-actions .bv-icon-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
+
 @media (max-width: 1023px) {
   .bv-nav {
     display: none;
@@ -665,6 +711,8 @@
   }
 
   .bv-header-actions .bv-icon-btn {
+    min-width: 36px;
+    min-height: 36px;
     width: 36px;
     height: 36px;
   }

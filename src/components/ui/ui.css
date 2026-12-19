@@ -417,7 +417,7 @@
 .inner-hero {
   position: relative;
   overflow: hidden;
-  padding: calc(var(--header-height-desktop) + var(--space-16)) 0 var(--space-16);
+  padding: calc(70px + clamp(2rem, 4vw, 3.75rem)) 0 clamp(2rem, 4vw, 3.5rem);
   background: var(--color-forest);
   color: var(--color-ivory);
 }

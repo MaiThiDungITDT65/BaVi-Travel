@@ -2,7 +2,7 @@
   background: var(--color-white);
   border-bottom: 1px solid var(--border-hairline);
   position: sticky;
-  top: var(--header-height-desktop);
+  top: 70px;
   z-index: var(--z-sticky);
 }
 

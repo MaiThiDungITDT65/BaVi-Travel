@@ -7,7 +7,7 @@
   inset: 0 0 auto 0;
   z-index: var(--z-header);
   padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(248, 245, 237, 0.97);
+  background: var(--color-ivory);
   color: var(--color-forest);
   border-bottom: 1px solid var(--border-hairline);
   transition:
@@ -22,7 +22,12 @@
 }
 
 .bv-header.header-transparent {
-  background: linear-gradient(180deg, rgba(11, 38, 30, 0.68) 0%, rgba(11, 38, 30, 0.22) 72%, transparent 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(11, 38, 30, 0.76) 0%,
+    rgba(11, 38, 30, 0.34) 72%,
+    transparent 100%
+  );
   color: var(--color-white);
   border-bottom-color: transparent;
 }

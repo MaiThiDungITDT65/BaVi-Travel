@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronRight, Compass, Loader2 } from 'lucide-react';
 import type { MediaMood } from '../../config/assets';
+import { resolveAssetUrl } from '../../config/assets';
 
 /* --------------------------------------------------------------------------
    Container
@@ -247,6 +248,7 @@ export interface PageHeroProps {
   breadcrumbs?: BreadcrumbItem[];
   actions?: ReactNode;
   mood?: MediaMood;
+  backgroundImage?: string | null;
 }
 
 export function PageHero({
@@ -256,24 +258,36 @@ export function PageHero({
   breadcrumbs,
   actions,
   mood = 'forest',
+  backgroundImage,
 }: PageHeroProps) {
+  const resolvedBg = resolveAssetUrl(backgroundImage);
+
   return (
-    <section className={`inner-hero inner-hero-${mood}`}>
-      <div className="inner-hero-backdrop" aria-hidden="true">
-        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
-          <path
-            d="M0 280 L190 190 L370 245 L580 120 L780 215 L1030 95 L1250 190 L1440 135 L1440 320 L0 320 Z"
-            fill="currentColor"
-            fillOpacity="0.06"
-          />
-          <path
-            d="M0 300 L260 235 L490 270 L740 175 L980 250 L1210 165 L1440 225 L1440 320 L0 320 Z"
-            fill="currentColor"
-            fillOpacity="0.08"
-          />
-        </svg>
-      </div>
-      <Container>
+    <section className={`inner-hero inner-hero-${mood} ${resolvedBg ? 'inner-hero-has-image' : ''}`.trim()}>
+      {resolvedBg ? (
+        <>
+          <div className="inner-hero-media" aria-hidden="true">
+            <img className="media" src={resolvedBg} alt="" loading="eager" />
+          </div>
+          <div className="inner-hero-scrim" aria-hidden="true" />
+        </>
+      ) : (
+        <div className="inner-hero-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path
+              d="M0 280 L190 190 L370 245 L580 120 L780 215 L1030 95 L1250 190 L1440 135 L1440 320 L0 320 Z"
+              fill="currentColor"
+              fillOpacity="0.06"
+            />
+            <path
+              d="M0 300 L260 235 L490 270 L740 175 L980 250 L1210 165 L1440 225 L1440 320 L0 320 Z"
+              fill="currentColor"
+              fillOpacity="0.08"
+            />
+          </svg>
+        </div>
+      )}
+      <Container className="inner-hero-content">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumb items={breadcrumbs} theme="dark" className="inner-hero-breadcrumb" />
         )}
@@ -301,7 +315,7 @@ export interface EmptyStateProps {
 export function EmptyState({
   title,
   children,
-  eyebrow = 'TRẠNG THÁI MÔ PHỎNG / ĐANG PHÁT TRIỂN',
+  eyebrow = 'THÔNG BÁO',
   icon,
   action,
   className = '',

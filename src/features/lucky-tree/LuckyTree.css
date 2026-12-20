@@ -1,0 +1,471 @@
+.bv-lucky-page {
+  padding-bottom: var(--space-16);
+}
+
+.bv-lucky-section {
+  padding-block: var(--space-10);
+}
+
+/* KPI Strip */
+.bv-lucky-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+/* NV20 Progress Panel */
+.bv-nv20-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-xs);
+}
+
+.bv-nv20-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.bv-nv20-head h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  color: var(--color-forest-deep);
+  margin: 0 0 4px;
+}
+
+.bv-nv20-head p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-nv20-track-wrap {
+  position: relative;
+  margin-bottom: var(--space-3);
+}
+
+.bv-nv20-track {
+  height: 12px;
+  width: 100%;
+  background: var(--color-ivory-deep);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.bv-nv20-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-green) 0%, var(--color-sunflower) 100%);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-base) var(--ease-cinematic);
+}
+
+.bv-nv20-milestones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Tree Stage (2-Column)
+   -------------------------------------------------------------------------- */
+.bv-tree-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-bottom: var(--space-10);
+}
+
+.bv-tree-column,
+.bv-blessing-column {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.bv-tree-stage-box {
+  margin-bottom: var(--space-5);
+}
+
+.bv-tree-canvas {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--color-ivory);
+}
+
+.bv-tree-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bv-tree-leaves-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.bv-tree-leaf-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-sunflower);
+  background: rgba(248, 245, 237, 0.94);
+  color: var(--color-forest-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform var(--duration-fast) var(--ease-cinematic),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.bv-tree-leaf-btn:hover:not(:disabled) {
+  transform: translate(-50%, -56%) scale(1.04);
+  background: var(--color-sunflower-pale);
+}
+
+.bv-tree-leaf-btn.is-picked {
+  border-color: var(--color-forest-deep);
+  background: var(--color-sunflower);
+  color: var(--color-forest-deep);
+}
+
+.bv-tree-leaf-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bv-leaf-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-forest);
+}
+
+.bv-leaf-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bv-tree-caption {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+  text-align: center;
+}
+
+.bv-tree-action-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-tree-empty-alert {
+  padding: var(--space-4);
+  background: var(--color-ivory);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+}
+
+.bv-tree-empty-alert p {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+.bv-tree-empty-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Blessing Reveal Card */
+.bv-blessing-reveal {
+  background: linear-gradient(155deg, var(--color-forest) 0%, var(--color-forest-deep) 100%);
+  color: var(--color-ivory);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bv-blessing-reveal .eyebrow {
+  color: var(--color-sunflower);
+  margin: 0;
+}
+
+.bv-blessing-reveal h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  color: var(--color-white);
+  margin: 0;
+}
+
+.bv-blessing-greeting {
+  margin: 0;
+  font-size: var(--text-body);
+  color: rgba(248, 245, 237, 0.9);
+}
+
+.bv-blessing-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bv-blessing-stats {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(248, 245, 237, 0.16);
+  font-size: var(--text-body-sm);
+  color: rgba(248, 245, 237, 0.84);
+}
+
+.bv-blessing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bv-blessing-placeholder {
+  padding: var(--space-6);
+  background: var(--color-ivory);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+  text-align: center;
+}
+
+.bv-blessing-placeholder h3 {
+  font-family: var(--font-display);
+  color: var(--color-forest-deep);
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.bv-blessing-placeholder p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Green Missions, Turn Sources & Blessings Gallery Tabs
+   -------------------------------------------------------------------------- */
+.bv-green-missions-card,
+.bv-sources-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+}
+
+.bv-green-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.bv-green-head h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  color: var(--color-forest-deep);
+  margin: 0 0 4px;
+}
+
+.bv-green-head p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-green-task-list {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-green-task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--color-ivory);
+}
+
+.bv-green-task-item.is-done {
+  border-color: var(--status-success);
+  background: var(--color-green-pale);
+}
+
+.bv-green-task-copy {
+  flex: 1;
+  min-width: 220px;
+}
+
+.bv-green-task-copy strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-forest-deep);
+  margin-bottom: 4px;
+}
+
+.bv-green-task-copy p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-green-claim-bar {
+  padding: var(--space-5);
+  background: var(--color-sunflower-pale);
+  border: 1px solid var(--color-sunflower);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.bv-green-claim-bar p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+/* Sources & NV20 Table */
+.bv-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.bv-nv20-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-sm);
+}
+
+.bv-nv20-table th,
+.bv-nv20-table td {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bv-nv20-table th {
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-subtle);
+}
+
+/* 8 Blessings Gallery */
+.bv-blessings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.bv-blessing-mini-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-4);
+}
+
+.bv-blessing-mini-card strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--color-forest-deep);
+  margin: var(--space-2) 0 4px;
+}
+
+.bv-blessing-mini-card p {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (320px–1920px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .bv-lucky-kpi-strip,
+  .bv-blessings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bv-tree-stage-grid,
+  .bv-sources-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .bv-tree-column,
+  .bv-blessing-column,
+  .bv-nv20-card,
+  .bv-green-missions-card,
+  .bv-sources-card {
+    padding: var(--space-4);
+  }
+
+  .bv-lucky-kpi-strip,
+  .bv-blessings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bv-leaf-label {
+    display: none;
+  }
+
+  .bv-tree-leaf-btn {
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-nv20-fill,
+  .bv-tree-leaf-btn {
+    transition: none;
+  }
+}

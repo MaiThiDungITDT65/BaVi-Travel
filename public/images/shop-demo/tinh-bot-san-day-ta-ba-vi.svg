@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f9faf7"/>
+      <stop offset="68%" stop-color="#e3e9e0"/>
+      <stop offset="100%" stop-color="#cdd8ca"/>
+    </radialGradient>
+    <linearGradient id="lidWood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a87948"/>
+      <stop offset="50%" stop-color="#cea06c"/>
+      <stop offset="100%" stop-color="#8c6235"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="616" rx="210" ry="28" fill="#123d30" fill-opacity="0.14"/>
+
+  <!-- Glass Kudzu Powder Jar -->
+  <g transform="translate(274 222)">
+    <rect x="8" y="48" width="236" height="332" rx="34" fill="#ffffff" fill-opacity="0.72" stroke="#9db2a8" stroke-width="3"/>
+    <!-- Pure White Kudzu Starch Flakes Inside -->
+    <path d="M22 142 Q126 122 230 142 V348 Q230 366 212 366 H40 Q22 366 22 348 Z" fill="#f9f7f2"/>
+    <g fill="#ece6d8" stroke="#dcd3c0" stroke-width="1.5">
+      <polygon points="56,162 84,150 96,174 68,184"/>
+      <polygon points="118,154 152,148 164,172 132,182"/>
+      <polygon points="174,162 208,154 214,180 182,188"/>
+      <polygon points="74,196 108,190 118,214 82,220"/>
+      <polygon points="146,192 184,188 192,214 154,218"/>
+    </g>
+    <rect x="34" y="0" width="184" height="44" rx="12" fill="url(#lidWood)" stroke="#6d4a23" stroke-width="3"/>
+    <!-- Band Label -->
+    <rect x="44" y="236" width="164" height="84" rx="10" fill="#123d30"/>
+    <circle cx="126" cy="278" r="24" fill="#f8f5ed"/>
+    <path d="M126 260 C114 272 114 286 126 294 C138 286 138 272 126 260 Z" fill="#64845b"/>
+    <rect x="26" y="76" width="16" height="252" rx="8" fill="#ffffff" opacity="0.7"/>
+  </g>
+
+  <!-- Bamboo Scoop & Powder Flakes -->
+  <g transform="translate(465 516) rotate(-14)">
+    <rect x="42" y="12" width="144" height="14" rx="7" fill="#cca06b" stroke="#8a6235" stroke-width="2"/>
+    <ellipse cx="32" cy="19" rx="34" ry="22" fill="#dfc08d" stroke="#8a6235" stroke-width="2.5"/>
+    <ellipse cx="32" cy="17" rx="22" ry="12" fill="#fffdf8"/>
+  </g>
+</svg>

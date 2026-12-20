@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f9f7ef"/>
+      <stop offset="68%" stop-color="#e8e2d3"/>
+      <stop offset="100%" stop-color="#d5ccb8"/>
+    </radialGradient>
+    <linearGradient id="kraftEnv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cfa976"/>
+      <stop offset="100%" stop-color="#aa804d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="612" rx="236" ry="30" fill="#123d30" fill-opacity="0.16"/>
+
+  <!-- Kraft Envelope Base -->
+  <g transform="translate(196 320) rotate(-6)">
+    <rect x="0" y="0" width="338" height="226" rx="14" fill="url(#kraftEnv)" stroke="#7a572e" stroke-width="3"/>
+    <path d="M8 10 L169 124 L330 10" stroke="#7a572e" stroke-width="3" fill="#be9662"/>
+  </g>
+
+  <!-- Fanned Art Postcards (Tan Vien Mountains) -->
+  <g transform="translate(274 205) rotate(8)">
+    <rect x="0" y="0" width="248" height="316" rx="12" fill="#f8f5ed" stroke="#c8bfa8" stroke-width="3"/>
+    <rect x="18" y="18" width="212" height="226" rx="6" fill="#20493a"/>
+    <circle cx="176" cy="76" r="28" fill="#e1b54b"/>
+    <path d="M18 206 L82 128 L138 182 L182 114 L230 206 Z" fill="#123d30"/>
+    <path d="M18 228 Q124 202 230 228 V244 H18 Z" fill="#64845b"/>
+    <rect x="18" y="264" width="128" height="10" rx="5" fill="#123d30" opacity="0.65"/>
+    <rect x="18" y="284" width="84" height="8" rx="4" fill="#64845b" opacity="0.65"/>
+  </g>
+
+  <!-- Second Postcard Foreground -->
+  <g transform="translate(328 242) rotate(16)">
+    <rect x="0" y="0" width="224" height="284" rx="12" fill="#fffdf8" stroke="#c8bfa8" stroke-width="3"/>
+    <rect x="16" y="16" width="192" height="202" rx="6" fill="#64845b"/>
+    <path d="M16 178 Q88 128 164 168 T208 156 V218 H16 Z" fill="#123d30"/>
+    <circle cx="158" cy="64" r="22" fill="#f5ebd0"/>
+  </g>
+
+  <!-- Wax Seal & Enamel Pin Badge -->
+  <g transform="translate(232 456)">
+    <circle cx="56" cy="56" r="46" fill="#123d30" stroke="#e1b54b" stroke-width="5"/>
+    <circle cx="56" cy="56" r="35" fill="#1b5242" stroke="#e1b54b" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M36 68 L56 38 L76 68 Z" fill="#e1b54b"/>
+  </g>
+</svg>

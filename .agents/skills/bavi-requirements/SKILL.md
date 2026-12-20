@@ -19,5 +19,5 @@ Preserve confirmed customer functional requirements, navigation structure, copy,
 
 1. **No `langnho.com` Reference:** Never imitate `langnho.com` layout, branding, or assets, even though the draft header mentions it.
 2. **Exact Navigation & Simulation Scope:** Preserve the 5 main tabs (`Trang chủ`, `Khám phá Ba Vì`, `Hành trình Ba Vì`, `Dấu chân Ba Vì`, `Tinh hoa Ba Vì`). Keep all transactions, check-ins, vouchers, and profiles LocalStorage-only with honest simulation labels.
-3. **Never Invent Missing Rules:** If a customer specification is incomplete or contradictory (e.g., 3 vs 10 games, Hái lộc turn cap, shipping fees), document it in `docs/OPEN_QUESTIONS.md` rather than inventing prices, partners, or mechanics.
+3. **Never Invent Missing Rules:** If a customer specification is incomplete or contradictory (e.g., unused Hái lộc turn expiry, shipping fees, partner terms, AI label), document it in `docs/OPEN_QUESTIONS.md` rather than inventing prices, partners, or mechanics.
 4. **Protect Private Documents:** Never copy raw client exports into tracked files, never remove `docs/client-private/` from `.gitignore`, and never publish real PII, phone numbers, or credentials.

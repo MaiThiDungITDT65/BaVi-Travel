@@ -1,3 +1,19 @@
-import { Container, PageHero, EmptyState, ButtonLink } from '../../components/ui';
-// FOUNDATION ONLY — replace this placeholder inside the assigned feature folder.
-export function Shop(){return <><PageHero eyebrow="TINH HOA BA VÌ" title="Mang tinh hoa Ba Vì đến gần hơn với mọi nhà" description="Đặc sản · Nông sản · Thủ công"/><Container><EmptyState title="Module đang phát triển">Chức năng này chưa được triển khai. Đây là trang khung để đội phát triển tiếp tục xây dựng theo đặc tả.</EmptyState><div className="placeholder-actions"><ButtonLink to="/tinh-hoa/gio-hang">Giỏ hàng</ButtonLink></div></Container></>}
+import { Route, Routes } from 'react-router-dom';
+import { useDeveloperBHydration } from '../../stores/syncDeveloperBBridge';
+import { CartCheckoutView } from './CartCheckoutView';
+import { ProductDetailView } from './ProductDetailView';
+import { ShopCatalogView } from './ShopCatalogView';
+import './Shop.css';
+
+export function Shop() {
+  useDeveloperBHydration();
+
+  return (
+    <Routes>
+      <Route index element={<ShopCatalogView />} />
+      <Route path="gio-hang" element={<CartCheckoutView />} />
+      <Route path=":slug" element={<ProductDetailView />} />
+      <Route path="*" element={<ShopCatalogView />} />
+    </Routes>
+  );
+}

@@ -1,0 +1,686 @@
+.bv-games-page {
+  padding-bottom: var(--space-16);
+}
+
+.bv-game-section {
+  padding-block: var(--space-10);
+}
+
+/* Summary Bar */
+.bv-games-summary-bar {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-xs);
+}
+
+.bv-games-summary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bv-games-summary-copy p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+.bv-games-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* 3 Games Grid */
+.bv-games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+.bv-game-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.bv-game-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.bv-game-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-ivory-deep);
+  color: var(--color-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bv-game-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-forest-deep);
+  margin: 0;
+}
+
+.bv-game-card-sub {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+.bv-game-card-meta {
+  margin: 0;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink-subtle);
+}
+
+.bv-game-card-rules {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  flex: 1;
+}
+
+.bv-game-card-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-ivory);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+}
+
+.bv-game-card-stats span {
+  display: block;
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-game-card-stats strong {
+  font-size: var(--text-body-sm);
+  color: var(--color-forest-deep);
+}
+
+.bv-game-card-cta {
+  width: 100%;
+}
+
+/* History Card */
+.bv-games-history-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+}
+
+.bv-games-history-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.bv-games-history-head h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  color: var(--color-forest-deep);
+  margin: 0 0 4px;
+}
+
+.bv-games-history-head p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-history-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bv-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  background: var(--color-ivory);
+}
+
+.bv-history-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bv-history-title strong {
+  display: block;
+  font-size: var(--text-body-sm);
+  color: var(--color-forest-deep);
+}
+
+.bv-history-title span {
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+}
+
+.bv-history-done {
+  color: var(--status-success);
+  flex-shrink: 0;
+}
+
+.bv-history-pending {
+  color: var(--color-ink-subtle);
+  flex-shrink: 0;
+}
+
+.bv-history-metrics {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Game Stage & Result Cards
+   -------------------------------------------------------------------------- */
+.bv-game-stage,
+.bv-game-result-card {
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.bv-game-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bv-game-progress-text {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-game-controls-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.bv-timer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.bv-timer-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-forest);
+}
+
+.bv-quiz-question {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  color: var(--color-forest-deep);
+  margin: 0 0 var(--space-5);
+}
+
+.bv-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.bv-quiz-option-btn {
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.bv-quiz-option-btn:hover:not(:disabled) {
+  border-color: var(--color-forest);
+  background: var(--color-white);
+}
+
+.bv-quiz-option-btn.is-correct {
+  border-color: var(--status-success);
+  background: var(--color-green-pale);
+  color: var(--color-forest-deep);
+  font-weight: 600;
+}
+
+.bv-quiz-option-btn.is-wrong {
+  border-color: var(--status-warning);
+  background: var(--color-sunflower-pale);
+  color: var(--color-ink);
+}
+
+.bv-option-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--color-forest);
+  flex-shrink: 0;
+}
+
+.bv-quiz-feedback {
+  padding: var(--space-4);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: var(--space-5);
+}
+
+.bv-quiz-feedback.is-correct {
+  background: var(--color-green-pale);
+  border-color: var(--status-success);
+}
+
+.bv-quiz-feedback.is-wrong {
+  background: var(--color-sunflower-pale);
+  border-color: var(--color-sunflower-deep);
+}
+
+.bv-quiz-feedback-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 4px;
+  color: var(--color-forest-deep);
+}
+
+.bv-quiz-feedback p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+}
+
+.bv-game-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-game-rule-hint {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+/* Result Card */
+.bv-game-result-card {
+  text-align: center;
+}
+
+.bv-game-result-card h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  color: var(--color-forest-deep);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.bv-game-result-lead {
+  margin: 0 auto var(--space-6);
+  max-width: 52ch;
+  color: var(--color-ink-muted);
+}
+
+.bv-game-reward-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.bv-reward-pill {
+  background: var(--color-ivory);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  padding: var(--space-4);
+}
+
+.bv-reward-pill span {
+  display: block;
+  font-size: var(--text-caption);
+  color: var(--color-ink-subtle);
+  margin-bottom: 4px;
+}
+
+.bv-reward-pill strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--color-forest-deep);
+}
+
+.bv-game-guest-note,
+.bv-game-delta-note {
+  margin: 0 auto var(--space-6);
+  max-width: 54ch;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+.bv-game-result-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   Game 02 Scene Illustration Frame
+   -------------------------------------------------------------------------- */
+.bv-scene-frame {
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--color-ivory);
+}
+
+.bv-scene-canvas {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bv-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bv-scene-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-cinematic), filter 420ms var(--ease-cinematic);
+}
+
+.bv-scene-photo.is-cropped {
+  transform: scale(2.05);
+  filter: contrast(1.04) saturate(1.05);
+}
+
+.bv-scene-photo.is-revealed {
+  transform: scale(1);
+}
+
+.bv-scene-crop-badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  background: rgba(11, 38, 30, 0.88);
+  color: var(--color-sunflower);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.bv-scene-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-ivory-deep);
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Game 03 — Nông trại Ba Vì Arena
+   -------------------------------------------------------------------------- */
+.bv-farm-arena {
+  position: relative;
+  height: 360px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: linear-gradient(180deg, var(--color-ivory) 0%, #e5ecdf 78%, #64845b 100%);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  margin-bottom: var(--space-4);
+}
+
+.bv-farm-backdrop-hill {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 54px;
+  background: var(--color-forest);
+  opacity: 0.88;
+}
+
+.bv-farm-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(248, 245, 237, 0.88);
+}
+
+.bv-farm-overlay h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  color: var(--color-forest-deep);
+  margin: 0 0 var(--space-2);
+}
+
+.bv-farm-overlay p {
+  max-width: 46ch;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+  margin: 0 0 var(--space-5);
+}
+
+.bv-farm-catch-pill {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 3;
+  background: var(--color-forest-deep);
+  color: var(--color-sunflower);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+  font-weight: 700;
+}
+
+.bv-farm-falling-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-xs);
+  border: 2px solid var(--color-forest);
+  background: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs);
+  pointer-events: none;
+}
+
+.bv-farm-falling-item.is-hazard {
+  background: var(--color-sunflower-pale);
+}
+
+.bv-farm-item-pts {
+  font-weight: 800;
+  font-size: var(--text-caption);
+  color: var(--color-forest-deep);
+}
+
+.bv-farm-item-name {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.bv-farm-basket {
+  position: absolute;
+  bottom: 14px;
+  transform: translateX(-50%);
+  min-width: 96px;
+  height: 40px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-xs);
+  border: 2px solid var(--color-sunflower);
+  background: var(--color-forest-deep);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.bv-farm-touch-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.bv-farm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.bv-farm-legend-chip {
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--color-ivory);
+  font-size: var(--text-caption);
+  color: var(--color-ink);
+}
+
+.bv-farm-legend-chip.is-hazard {
+  background: var(--color-sunflower-pale);
+  border-color: var(--color-sunflower);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (320px–1920px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .bv-games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .bv-game-stage,
+  .bv-game-result-card,
+  .bv-games-history-card {
+    padding: var(--space-5);
+  }
+
+  .bv-games-grid,
+  .bv-quiz-options,
+  .bv-game-reward-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .bv-farm-arena {
+    height: 310px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-quiz-option-btn {
+    transition: none;
+  }
+}

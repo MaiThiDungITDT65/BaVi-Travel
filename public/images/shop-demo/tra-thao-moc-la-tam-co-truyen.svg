@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f5f8f2"/>
+      <stop offset="68%" stop-color="#dce5d6"/>
+      <stop offset="100%" stop-color="#c3d2bd"/>
+    </radialGradient>
+    <linearGradient id="tubWood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c502b"/>
+      <stop offset="45%" stop-color="#ac7847"/>
+      <stop offset="100%" stop-color="#694220"/>
+    </linearGradient>
+    <linearGradient id="herbalBag" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#efe3c9"/>
+      <stop offset="100%" stop-color="#d6c29a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="612" rx="230" ry="30" fill="#123d30" fill-opacity="0.16"/>
+
+  <!-- Wooden Herbal Soaking Tub -->
+  <g transform="translate(216 364)">
+    <path d="M18 46 H350 L322 222 Q184 252 46 222 Z" fill="url(#tubWood)" stroke="#523216" stroke-width="3"/>
+    <ellipse cx="184" cy="46" rx="166" ry="34" fill="#c49461" stroke="#523216" stroke-width="3"/>
+    <ellipse cx="184" cy="48" rx="146" ry="26" fill="#2f6653"/>
+    <!-- Herbal Water & Leaves Floating -->
+    <path d="M98 48 C118 32 146 34 156 48 C140 60 112 60 98 48 Z" fill="#7aa66a"/>
+    <path d="M210 52 C230 38 258 40 266 52 C248 64 222 64 210 52 Z" fill="#9bc07e"/>
+    <!-- Brass Tub Hoops -->
+    <path d="M26 106 Q184 134 342 106" stroke="#d8ad4b" stroke-width="8" fill="none"/>
+    <path d="M36 176 Q184 202 332 176" stroke="#d8ad4b" stroke-width="8" fill="none"/>
+    <!-- Warm Steam -->
+    <path d="M134 10 Q120 -26 138 -52 M186 2 Q200 -34 182 -60 M236 12 Q222 -24 240 -48" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- Linen Herbal Filter Bag -->
+  <g transform="translate(425 232) rotate(12)">
+    <rect x="8" y="28" width="136" height="164" rx="18" fill="url(#herbalBag)" stroke="#9f8961" stroke-width="3"/>
+    <path d="M26 28 Q76 44 126 28 L118 0 Q76 12 34 0 Z" fill="#e6d6b4" stroke="#9f8961" stroke-width="2.5"/>
+    <path d="M18 34 Q76 48 134 34" stroke="#123d30" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="76" cy="112" r="24" fill="#123d30" fill-opacity="0.16"/>
+    <path d="M76 92 C60 106 62 126 76 134 C90 126 92 106 76 92 Z" fill="#123d30"/>
+  </g>
+
+  <!-- Cinnamon Sticks & Lemongrass Foreground -->
+  <g transform="translate(215 538) rotate(-10)">
+    <rect x="0" y="16" width="128" height="22" rx="11" fill="#8b4e24" stroke="#5e3214" stroke-width="2.5"/>
+    <rect x="18" y="34" width="124" height="20" rx="10" fill="#a4602e" stroke="#5e3214" stroke-width="2.5"/>
+  </g>
+</svg>

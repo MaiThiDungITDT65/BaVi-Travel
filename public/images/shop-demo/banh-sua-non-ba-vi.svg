@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fbf8f1"/>
+      <stop offset="65%" stop-color="#ede5d4"/>
+      <stop offset="100%" stop-color="#dfd3bc"/>
+    </radialGradient>
+    <linearGradient id="boxBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9a574"/>
+      <stop offset="100%" stop-color="#a67e4c"/>
+    </linearGradient>
+    <linearGradient id="boxSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#966e3f"/>
+      <stop offset="100%" stop-color="#7c5930"/>
+    </linearGradient>
+    <linearGradient id="milkBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#f2e6cf"/>
+    </linearGradient>
+    <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4a238"/>
+      <stop offset="50%" stop-color="#ebd07a"/>
+      <stop offset="100%" stop-color="#c9962c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <path d="M-20 610 Q200 540 420 595 T820 565 L820 800 L-20 800 Z" fill="#123d30" fill-opacity="0.06"/>
+  <ellipse cx="400" cy="618" rx="225" ry="34" fill="#123d30" fill-opacity="0.14"/>
+
+  <!-- Kraft Gift Box Back Lid -->
+  <polygon points="180,320 400,225 620,320 400,415" fill="#b78e5c" stroke="#8a6539" stroke-width="3"/>
+  <polygon points="180,320 400,225 400,295 180,390" fill="#a17949" opacity="0.45"/>
+
+  <!-- Milk Cake Bars Arranged Inside -->
+  <g stroke="#d9c6a3" stroke-width="2">
+    <rect x="275" y="340" width="66" height="118" rx="8" transform="rotate(-14 308 399)" fill="url(#milkBar)"/>
+    <rect x="342" y="325" width="66" height="122" rx="8" transform="rotate(-6 375 386)" fill="url(#milkBar)"/>
+    <rect x="410" y="328" width="66" height="122" rx="8" transform="rotate(6 443 389)" fill="url(#milkBar)"/>
+    <rect x="468" y="348" width="62" height="114" rx="8" transform="rotate(15 499 405)" fill="url(#milkBar)"/>
+  </g>
+  <!-- Milk drop accents on bars -->
+  <circle cx="372" cy="368" r="10" fill="#e1b54b" fill-opacity="0.45"/>
+  <circle cx="445" cy="372" r="10" fill="#123d30" fill-opacity="0.18"/>
+
+  <!-- Box Front & Side Panels -->
+  <polygon points="180,410 400,505 400,612 180,515" fill="url(#boxBase)" stroke="#7c5930" stroke-width="3"/>
+  <polygon points="400,505 620,410 620,515 400,612" fill="url(#boxSide)" stroke="#684824" stroke-width="3"/>
+  <polygon points="180,410 400,315 620,410 400,505" fill="none" stroke="#8a6539" stroke-width="3"/>
+
+  <!-- Forest Green Sleeve + Sunflower Gold Ribbon -->
+  <polygon points="246,438 334,476 334,583 246,544" fill="#123d30"/>
+  <polygon points="256,442 276,451 276,558 256,549" fill="url(#goldRibbon)"/>
+  <circle cx="295" cy="508" r="17" fill="#f8f5ed"/>
+  <path d="M284 514 L295 496 L306 514 Z" fill="#123d30"/>
+
+  <!-- Foreground Stacked Bars -->
+  <g transform="translate(425 512) rotate(-8)">
+    <rect x="0" y="16" width="126" height="44" rx="7" fill="url(#milkBar)" stroke="#cbb68e" stroke-width="2.5"/>
+    <rect x="14" y="-12" width="122" height="42" rx="7" fill="#fffef9" stroke="#cbb68e" stroke-width="2.5"/>
+    <path d="M28 8 H120" stroke="#e1b54b" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+</svg>

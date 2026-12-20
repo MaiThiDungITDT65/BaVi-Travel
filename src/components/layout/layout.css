@@ -7,7 +7,7 @@
   inset: 0 0 auto 0;
   z-index: var(--z-header);
   padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(248, 245, 237, 0.97);
+  background: var(--color-ivory);
   color: var(--color-forest);
   border-bottom: 1px solid var(--border-hairline);
   transition:
@@ -22,7 +22,12 @@
 }
 
 .bv-header.header-transparent {
-  background: linear-gradient(180deg, rgba(11, 38, 30, 0.68) 0%, rgba(11, 38, 30, 0.22) 72%, transparent 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(11, 38, 30, 0.76) 0%,
+    rgba(11, 38, 30, 0.34) 72%,
+    transparent 100%
+  );
   color: var(--color-white);
   border-bottom-color: transparent;
 }
@@ -53,10 +58,20 @@
   flex-shrink: 0;
 }
 
-.bv-brand img {
-  max-width: 140px;
-  max-height: 50px;
+.bv-brand img,
+.bv-brand-logo {
+  display: block;
+  height: 46px;
+  max-height: 48px;
   width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  filter: none;
+}
+
+.bv-footer-statement .bv-brand-logo {
+  height: 48px;
+  max-width: 210px;
 }
 
 .bv-brand-emblem {
@@ -93,7 +108,8 @@
 .bv-nav {
   display: flex;
   align-items: center;
-  gap: clamp(0.9rem, 2.1vw, 2.25rem);
+  min-width: 0;
+  gap: clamp(0.65rem, 1.75vw, 2.25rem);
 }
 
 .bv-nav-link {
@@ -101,9 +117,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 0.78rem;
+  font-size: clamp(0.73rem, 0.85vw, 0.78rem);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   white-space: nowrap;
   transition: opacity var(--duration-fast) var(--ease-standard);
 }
@@ -288,6 +304,70 @@
   gap: var(--space-3);
 }
 
+.bv-fav-section {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bv-fav-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.bv-fav-section-count {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-forest);
+}
+
+.bv-fav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bv-fav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.bv-fav-item-link {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-1) 0;
+}
+
+.bv-fav-item-link small {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-green);
+}
+
+.bv-fav-item-link strong {
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-forest-deep);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.bv-fav-item-link:hover strong {
+  color: var(--color-sunflower-deep);
+}
+
 /* --------------------------------------------------------------------------
    Footer
    -------------------------------------------------------------------------- */
@@ -356,7 +436,8 @@
 .bv-footer-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1.2fr 0.85fr 1.15fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: var(--space-10);
   padding: var(--space-12) 0;
 }
@@ -517,6 +598,58 @@
 /* --------------------------------------------------------------------------
    Responsive Header & Footer Breakpoints
    -------------------------------------------------------------------------- */
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .bv-header-inner {
+    width: min(100% - 2rem, var(--container-wide));
+    gap: 0.75rem;
+  }
+
+  .bv-brand {
+    gap: 0.5rem;
+  }
+
+  .bv-brand img,
+  .bv-brand-logo {
+    height: 40px;
+    max-width: 160px;
+  }
+
+  .bv-brand-emblem {
+    width: 34px;
+    height: 34px;
+  }
+
+  .bv-brand-text strong {
+    font-size: 1.05rem;
+    letter-spacing: 0.11em;
+  }
+
+  .bv-brand-text small {
+    font-size: 0.44rem;
+    letter-spacing: 0.14em;
+  }
+
+  .bv-nav {
+    gap: clamp(0.65rem, 1.35vw, 1.15rem);
+  }
+
+  .bv-nav-link {
+    font-size: 0.74rem;
+    letter-spacing: 0.015em;
+    white-space: normal;
+  }
+
+  .bv-header-actions {
+    gap: 0.1rem;
+    padding-left: 0.5rem;
+  }
+
+  .bv-header-actions .bv-icon-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
+
 @media (max-width: 1023px) {
   .bv-nav {
     display: none;
@@ -537,7 +670,7 @@
   }
 
   .bv-footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8);
   }
 }
@@ -545,6 +678,12 @@
 @media (max-width: 639px) {
   .bv-header-action-desktop {
     display: none;
+  }
+
+  .bv-brand img,
+  .bv-brand-logo {
+    height: 38px;
+    max-width: 148px;
   }
 
   .bv-brand-emblem {
@@ -562,12 +701,54 @@
   }
 
   .bv-footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
 
   .bv-footer-grid > section:not(:first-child) {
     padding-top: var(--space-6);
     border-top: 1px solid rgba(248, 245, 237, 0.14);
+  }
+}
+
+@media (max-width: 380px) {
+  .bv-header-inner {
+    gap: 0.4rem;
+  }
+
+  .bv-brand {
+    gap: 0.45rem;
+  }
+
+  .bv-brand img,
+  .bv-brand-logo {
+    height: 34px;
+    max-width: 132px;
+  }
+
+  .bv-brand-emblem {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bv-brand-text strong {
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bv-brand-text small {
+    font-size: 0.4rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bv-header-actions {
+    gap: 0;
+  }
+
+  .bv-header-actions .bv-icon-btn {
+    min-width: 36px;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
   }
 }

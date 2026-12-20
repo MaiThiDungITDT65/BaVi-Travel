@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowUpRight, Compass, Mountain, Sparkles, Stamp } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Mountain, Sparkles, Stamp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
+  ArticleCard,
   Badge,
   ButtonLink,
   Container,
@@ -20,6 +21,7 @@ import {
 import { ASSET_REGISTRY, getArticleAssetSlot, media } from '../../config/assets';
 import { buildArticleDetailRoute } from '../../constants';
 import { findArticleBySlugOrId } from '../../data/articles';
+import { NewsPhotoCredit } from '../news/NewsPhotoCredit';
 import './Home.css';
 
 const EXPLORE_CHAPTERS = [
@@ -78,9 +80,8 @@ const HOME_NEWS_ARTICLES = ['bai-1', 'bai-2', 'bai-5']
 export function Home() {
   const heroSlot = ASSET_REGISTRY['home.hero'];
   const introSlot = ASSET_REGISTRY['home.intro'];
+  const mapSlot = ASSET_REGISTRY['home.tourism-map'];
   const shopSlot = ASSET_REGISTRY['home.shop'];
-  const leadArticle = HOME_NEWS_ARTICLES[0];
-  const leadArticleSlot = getArticleAssetSlot(leadArticle?.coverSlotId ?? 'home.news');
   const hasRealHeroMedia = Boolean(
     media.heroVideo || media.heroPoster || heroSlot.src || heroSlot.videoSrc,
   );
@@ -349,133 +350,14 @@ export function Home() {
 
           <Reveal className="bv-route-board">
             <figure className="bv-route-card">
-              <div className="bv-route-card-top">
-                <span className="eyebrow">BẢN ĐỒ KHÔNG GIAN DU LỊCH BA VÌ</span>
-                <Compass size={18} aria-hidden="true" />
-              </div>
-
-              <svg
+              <Media
                 className="bv-travel-map"
-                viewBox="0 0 520 350"
-                role="img"
-                aria-label="Bản đồ minh họa không gian du lịch Ba Vì gồm Sông Đà, Hồ Suối Hai, Vườn quốc gia, Đền Thượng và Đồi chè Ba Trại"
-              >
-                {/* Topographic contour rings around Mount Tản Viên */}
-                <g fill="none" stroke="rgba(248, 245, 237, 0.14)" strokeWidth="1">
-                  <ellipse cx="255" cy="182" rx="185" ry="128" />
-                  <ellipse cx="255" cy="182" rx="135" ry="92" />
-                  <ellipse cx="255" cy="182" rx="88" ry="58" strokeDasharray="4 6" />
-                  <ellipse cx="255" cy="182" rx="46" ry="30" stroke="rgba(225, 181, 75, 0.35)" />
-                </g>
-
-                {/* Sông Đà River (West) */}
-                <path
-                  d="M28 18 C52 92, 24 166, 62 238 C86 284, 72 318, 94 342"
-                  fill="none"
-                  stroke="rgba(138, 184, 168, 0.38)"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                />
-                <text x="20" y="132" className="bv-map-water-label" transform="rotate(-76 20 132)">
-                  SÔNG ĐÀ
-                </text>
-
-                {/* Hồ Suối Hai (East) */}
-                <path
-                  d="M362 195 C388 180, 434 190, 444 216 C454 242, 412 260, 382 244 C356 230, 344 208, 362 195 Z"
-                  fill="rgba(138, 184, 168, 0.24)"
-                  stroke="rgba(138, 184, 168, 0.5)"
-                  strokeWidth="1.2"
-                />
-                <text x="398" y="224" textAnchor="middle" className="bv-map-water-label">
-                  Hồ Suối Hai
-                </text>
-
-                {/* Subtle 3-Peak Tản Viên Ridge Silhouette */}
-                <path
-                  d="M150 202 L205 148 L235 170 L262 130 L292 168 L322 152 L364 202"
-                  fill="none"
-                  stroke="rgba(248, 245, 237, 0.28)"
-                  strokeWidth="1.3"
-                  strokeLinejoin="round"
-                />
-
-                {/* Compass Rose (North) */}
-                <g transform="translate(468 46)" stroke="rgba(225, 181, 75, 0.72)" fill="none">
-                  <circle cx="0" cy="0" r="18" strokeWidth="1" strokeOpacity="0.45" />
-                  <path d="M0 -14 L3.5 -3 L0 0 L-3.5 -3 Z" fill="#E1B54B" stroke="none" />
-                  <path d="M0 14 L3.5 3 L0 0 L-3.5 3 Z" strokeWidth="1" />
-                  <path d="M-12 0 H12" strokeWidth="0.9" strokeOpacity="0.5" />
-                  <text
-                    x="0"
-                    y="-22"
-                    textAnchor="middle"
-                    fill="#E1B54B"
-                    stroke="none"
-                    fontSize="9"
-                    fontWeight="700"
-                    letterSpacing="1.5"
-                  >
-                    B
-                  </text>
-                </g>
-
-                {/* Illustrated Expedition Route */}
-                <path
-                  d="M462 308 C390 296, 355 268, 315 245 C270 218, 286 172, 260 156 C228 136, 178 158, 148 118 C126 88, 138 66, 178 58"
-                  fill="none"
-                  stroke="#E1B54B"
-                  strokeWidth="2.2"
-                  strokeDasharray="6 6"
-                  strokeLinecap="round"
-                />
-
-                {/* Landmark 1: Hà Nội gateway */}
-                <g transform="translate(462 308)">
-                  <circle r="5" fill="#F8F5ED" />
-                  <text x="-12" y="-12" textAnchor="end" className="bv-map-label">
-                    Hướng Hà Nội (~60km)
-                  </text>
-                </g>
-
-                {/* Landmark 2: Vườn quốc gia Ba Vì */}
-                <g transform="translate(315 245)">
-                  <circle r="11" fill="rgba(225, 181, 75, 0.16)" />
-                  <circle r="5.5" fill="#E1B54B" />
-                  <text x="0" y="22" textAnchor="middle" className="bv-map-label">
-                    Vườn quốc gia Ba Vì
-                  </text>
-                </g>
-
-                {/* Landmark 3: Đền Thượng · Đỉnh Tản Viên */}
-                <g transform="translate(260 156)">
-                  <polygon points="0,-9 8,6 -8,6" fill="#E1B54B" />
-                  <text x="14" y="-6" className="bv-map-label-strong">
-                    Đỉnh Tản Viên · Đền Thượng
-                  </text>
-                </g>
-
-                {/* Landmark 4: Nhà thờ cổ & Rừng thông */}
-                <g transform="translate(148 118)">
-                  <circle r="5.5" fill="#E1B54B" />
-                  <text x="-10" y="-12" textAnchor="start" className="bv-map-label">
-                    Nhà thờ cổ · Rừng thông
-                  </text>
-                </g>
-
-                {/* Landmark 5: Đồi chè Ba Trại */}
-                <g transform="translate(178 58)">
-                  <circle r="10" fill="rgba(225, 181, 75, 0.18)" />
-                  <circle r="5.5" fill="#F8F5ED" stroke="#E1B54B" strokeWidth="2" />
-                  <text x="14" y="4" className="bv-map-label-strong">
-                    Đồi chè Ba Trại
-                  </text>
-                </g>
-              </svg>
-
-              <figcaption className="bv-map-disclaimer">
-                Bản đồ minh họa không gian du lịch — không phải tuyến đường hay tỷ lệ thực tế.
-              </figcaption>
+                label={mapSlot.alt}
+                path={mapSlot.src}
+                variant={mapSlot.mood}
+                imageSize={mapSlot.imageSize}
+                objectFit="contain"
+              />
             </figure>
           </Reveal>
         </Container>
@@ -608,52 +490,23 @@ export function Home() {
           />
 
           <Reveal className="bv-news-editorial">
-            {leadArticle && (
-              <div className="bv-news-lead">
-                <Link to={buildArticleDetailRoute(leadArticle.slug)} className="bv-news-lead-card">
-                  <Media
-                    label={leadArticle.title}
-                    path={leadArticleSlot.src}
-                    variant={leadArticleSlot.mood}
-                    aspectRatio="16/9"
-                    hoverZoom
-                  />
-                  <div className="bv-news-lead-body">
-                    <div className="bv-news-meta">
-                      <span className="eyebrow">{leadArticle.category}</span>
-                      <span>{leadArticle.date}</span>
-                    </div>
-                    <h3>{leadArticle.title}</h3>
-                    <p>{leadArticle.excerpt ?? leadArticle.body[0]}</p>
-                    <span className="text-link">
-                      <span>Đọc bài viết</span>
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              </div>
-            )}
-
-            <div className="bv-news-stack">
-              {HOME_NEWS_ARTICLES.slice(1).map((article) => (
-                <Link
+            {HOME_NEWS_ARTICLES.map((article) => {
+              const slot = getArticleAssetSlot(article.coverSlotId);
+              return (
+                <ArticleCard
                   key={article.id}
+                  title={article.title}
+                  excerpt={article.excerpt ?? article.body[0] ?? ''}
+                  date={article.date}
+                  category={article.category}
                   to={buildArticleDetailRoute(article.slug)}
-                  className="bv-news-row"
-                >
-                  <div className="bv-news-meta">
-                    <span className="eyebrow">{article.category}</span>
-                    <span>{article.date}</span>
-                  </div>
-                  <h3>{article.title}</h3>
-                  <p>{article.excerpt ?? article.body[0]}</p>
-                  <span className="text-link">
-                    <span>Đọc bài viết</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
-            </div>
+                  imagePath={slot.src}
+                  imageAlt={slot.attribution ? slot.alt : undefined}
+                  imageCaption={<NewsPhotoCredit slot={slot} compact />}
+                  mood={slot.mood}
+                />
+              );
+            })}
           </Reveal>
         </Container>
       </section>

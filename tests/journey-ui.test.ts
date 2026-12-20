@@ -23,7 +23,7 @@ describe('Phase 07.3 — Journey UI integration contracts & detail routing', () 
     expect(findItineraryByIdOrSlug('khong-ton-tai')).toBeUndefined();
   });
 
-  it('links all canonical destination waypoints in the route map to valid Explore slugs', () => {
+  it('keeps internal itinerary waypoints associated with valid Explore destinations', () => {
     for (const template of ITINERARY_TEMPLATES) {
       for (const wp of template.mapWaypoints ?? []) {
         expect(wp.coordinatesStatus).toBe('pending');

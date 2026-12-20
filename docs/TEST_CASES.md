@@ -52,6 +52,27 @@
   - Captured 18 final screenshots for Passport, Shop detail, and the News CTA at `320/390/768/1024/1440/1920px`. Verified Chrome DevTools CSS emulation with `innerWidth` matching each target, page scale 1 and DPR 1. All five Dấu chân tabs fit. The checked subnavs, identity, actions, KPIs, product image, and CTA stayed within their available width. WebKit and real Safari were not tested.
   - `typecheck`, `test` (118/118), `build`, and `git diff --check` passed. Workspace lint reported 21 `no-undef` errors in the untracked `tools/bavi-bridge/bridge.mjs`. Lint excluding that folder passed.
 
+## Phase 08.7.2 Final Fix
+
+- **CLI:** `lint`, `typecheck` and `build` passed on the first run. Vite reported a chunk over 500 kB. The full test run passed the existing 118 tests, but the new suite failed to collect because its Shop fixture omitted the default availability mode. The corrected `tests/detail-media.test.tsx` passed 6/6 in a targeted run. The full suite was run once. The final News card selector was tightened after the build to override zoom on hover.
+- **Hash entry coverage:** Node renders the real app with an initial hash and Vite base path. The six cases cover Explore D01, Journey BV01, News list/detail and archival photo, and Shop list/detail for one real cover and the pending Minh Hồng image. Network loading, browser reload, and CSS rendering require manual verification.
+- **Manual pending:** Resize Home, Explore, Journey, News, Shop and Dấu chân from 1920 to 320 CSS px, including 1024 and 768 with a vertical scrollbar. Compare document `scrollWidth` to `clientWidth`. Verify header, footer, drawers, toast placement, sticky subnavs, five Dấu chân tabs, and two Shop tabs. At 320 px check both CTA icons in Explore and the signed-in Passport.
+- **Manual pending:** Check all five News articles at 320, 390, 768, 1024 and 1440 CSS px. Check paragraph alignment, Bài 3 headline spacing, centered captions, native aspect ratios, intact watermarks on detail views and cards, Bài 5's 2015 archival caption, and Bài 4's pending video. Reload one detail per module under `/BaVi-Travel/`. Verify Minh Hồng shows the pending image in both Shop views while keeping contact-only behavior.
+- **Browser status:** The supplied Chrome report covers baseline `3b32487`. Chrome, WebKit and real Safari were not run for this fix.
+
+## Phase 08.8 Journey Recommendation Fallback
+
+- **CLI:** `lint`, `typecheck` và `build` đạt. `test` đạt 131/131 trên 19 file, gồm 7 test mới. Vite cảnh báo chunk lớn hơn 500 kB.
+- **Tự động:** `tests/journey-engine.test.ts` kiểm tra tối đa ba kết quả qua lọc, danh sách tham khảo đủ 30 ID theo điểm giảm dần, thứ tự ổn định khi đổi thứ tự đầu vào, khử ID lặp, giữ câu trả lời và consent Hộ chiếu, chênh ngân sách/thời lượng, và loại các vi phạm bắt buộc khỏi nhãn tương đối phù hợp. `tests/journey-fallback-ui.test.tsx` kiểm tra HTML của danh sách và hai nội dung hiển thị.
+- **Nghiệm thu thủ công chờ thực hiện:** So sánh một bộ câu trả lời có kết quả với hai bộ không khớp, lần lượt có và không có mẫu tương đối phù hợp. Thử bật sẵn bộ lọc thời lượng trước khi gửi, kiểm tra danh sách mở lại đủ 30 mẫu. Mở chi tiết rồi quay lại, hoặc chọn **Điều chỉnh tiêu chí**, và đối chiếu câu trả lời đã nhập.
+- **Nghiệm thu responsive chờ thực hiện:** Kiểm tra ở 320, 390, 768, 1024 và 1440 CSS px. Cuộn phải dừng ở tiêu đề danh sách dưới header. Bật giảm chuyển động để kiểm tra cuộn tức thời. Kiểm tra disclaimer chi phí, nhãn trên thẻ và điều hướng bàn phím. Chrome, WebKit và Safari thực tế chưa chạy cho Phase 08.8.
+
+## Phase 08.8.1 Journey UI Polish
+
+- **CLI:** `lint`, `typecheck`, `test` (133/133 trên 19 file) và `build` đạt. Vite cảnh báo chunk lớn hơn 500 kB.
+- **Tự động:** `tests/detail-media.test.tsx` render trực tiếp đủ BV01–BV30, đối chiếu phần tổng quan và lịch trình ngày đầu, kiểm tra chip địa điểm, sơ đồ và thông báo GPS đã biến mất, xác nhận vẫn có nút lưu và chia sẻ. Kiểm tra giới thiệu Journey chỉ nhắc lịch trình và dự toán. Test hợp đồng vẫn kiểm tra điểm dừng nội bộ và tham chiếu Explore.
+- **Nghiệm thu thủ công chờ thực hiện:** Kiểm tra bố cục và chuyển tab ngày trên hành trình nhiều ngày, các nhãn vé/cần xác nhận và luồng lưu/chia sẻ. Chrome, WebKit và Safari thực tế chưa chạy cho Phase 08.8.1.
+
 ## Module QA (Pending — do not mark PASS until implemented and executed)
 
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.

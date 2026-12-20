@@ -949,7 +949,7 @@ const DESTINATION_GALLERY_MEDIA: Partial<
   D10: [
     {
       path: 'assets/images/destinations/den-thuong.jpg',
-      caption: 'Đền Thượng trên đỉnh núi Tản Viên linh thiêng.',
+      caption: 'Cổng đền Thượng giữa rừng trên núi Tản Viên.',
     },
     {
       path: 'assets/images/destinations/den-thuong-02.jpg',
@@ -969,11 +969,11 @@ const DESTINATION_GALLERY_MEDIA: Partial<
   D12: [
     {
       path: 'assets/images/destinations/den-ha.webp',
-      caption: 'Cổng và khuôn viên văn hóa tâm linh Đền Hạ.',
+      caption: 'Sân và điện thờ tại Đền Hạ.',
     },
     {
       path: 'assets/images/destinations/den-ha-02.jpg',
-      caption: 'Toàn cảnh kiến trúc Đền Hạ dưới chân núi Tản.',
+      caption: 'Lễ hội tại khuôn viên Đền Hạ dưới chân núi Tản.',
     },
   ],
   D13: [
@@ -1003,7 +1003,7 @@ const DESTINATION_GALLERY_MEDIA: Partial<
   D15: [
     {
       path: 'assets/images/destinations/trang-trai-bo-sua.jpg',
-      caption: 'Hoạt động tham quan tại nhóm trang trại bò sữa Ba Vì (cần xác nhận cơ sở cụ thể).',
+      caption: 'Đàn bò trên đồng cỏ tại nhóm trang trại bò sữa Ba Vì (cần xác nhận cơ sở cụ thể).',
     },
   ],
   D16: [
@@ -1135,7 +1135,11 @@ export const EXPLORE_DESTINATIONS: readonly ExploreDestination[] = DESTINATION_R
           path: entry.path,
           mood: seed.mood,
         }));
-        if (slot.src && !photos.some((photo) => photo.path === slot.src)) {
+        const coverIndex = photos.findIndex((photo) => photo.path === slot.src);
+        if (coverIndex > 0) {
+          const [cover] = photos.splice(coverIndex, 1);
+          photos.unshift(cover);
+        } else if (slot.src && coverIndex === -1) {
           photos.unshift({
             id: `${identity.id}-cover`,
             label: slot.alt,

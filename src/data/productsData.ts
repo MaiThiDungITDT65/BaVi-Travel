@@ -1,4 +1,4 @@
-import type { MediaMood } from '../config/assets';
+import { ASSET_REGISTRY, type MediaMood } from '../config/assets';
 import type { GalleryItem } from '../components/ui';
 import type { Product, ProductCategory, Supplier, VndAmount } from '../types';
 
@@ -356,8 +356,8 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     availabilityMode: 'contact',
     mood: 'craft',
     producer: 'Làng nghề miến dong Minh Hồng, Ba Vì',
-    sourceCredit: 'langngheviet.com.vn (ảnh khách hàng cung cấp)',
-    rightsStatus: 'client-provided',
+    sourceCredit: 'Khánh Long / Báo ảnh Việt Nam – TTXVN (chờ xác nhận quyền sử dụng). Ảnh bó miến: tư liệu khách hàng cung cấp.',
+    rightsStatus: 'rights-pending',
     originNote:
       'Miến dong truyền thống xuất xứ làng nghề Minh Hồng, Ba Vì. Không gán đơn vị sản xuất cụ thể hay giá bán khi chưa xác nhận.',
     description:
@@ -369,22 +369,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     certification: 'Sản vật làng nghề giới thiệu — chưa xác nhận hợp tác thương mại.',
     featured: false,
     isSimulation: true,
-    galleryItems: [
-      {
-        id: 'mien-dong-minh-hong-1',
-        label: 'Miến dong Minh Hồng — Bó miến truyền thống',
-        path: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
-        mood: 'craft',
-        caption: 'Ảnh khách hàng cung cấp · Xuất xứ làng nghề Minh Hồng, Ba Vì (Nguồn: langngheviet.com.vn).',
-      },
-      {
-        id: 'mien-dong-minh-hong-2',
-        label: 'Miến dong Minh Hồng — Sản xuất và bao bì tham khảo',
-        path: 'assets/images/shop/mien-dong-minh-hong-02.jpg',
-        mood: 'craft',
-        caption: 'Hình ảnh sản xuất/đóng gói tham khảo · Không suy ra giá hoặc quy cách bán hàng.',
-      },
-    ],
+    galleryItems: [],
   },
   {
     id: 'sp-chuoi-say-deo-thuan-my',
@@ -571,8 +556,8 @@ const CLIENT_PRODUCT_MEDIA: Partial<
   Record<
     string,
     {
-      cover: string;
-      gallery: ReadonlyArray<{ path: string; label: string; caption: string; mood: MediaMood }>;
+      cover?: string;
+      gallery: ReadonlyArray<Pick<GalleryItem, 'path' | 'label' | 'caption' | 'mood' | 'attribution'>>;
     }
   >
 > = {
@@ -670,29 +655,26 @@ const CLIENT_PRODUCT_MEDIA: Partial<
         mood: 'heritage',
       },
       {
-        path: 'assets/images/shop/tho-cam-nguoi-muong-01.jpg',
+        path: ASSET_REGISTRY['explore.muong-culture'].src ?? undefined,
         label: 'Khung cửi dệt thổ cẩm truyền thống người Mường',
-        caption: 'Nghề dệt thủ công được gìn giữ trong đời sống văn hóa cộng đồng.',
+        caption: 'Nghề dệt thủ công được gìn giữ trong đời sống văn hóa cộng đồng. Nguồn ảnh: TTXVN.',
         mood: 'heritage',
       },
     ],
   },
   'sp-mien-dong-minh-hong': {
-    cover: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
+    cover: ASSET_REGISTRY['shop.specialty.mien-dong-minh-hong'].src ?? undefined,
     gallery: [
-      {
-        path: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
-        label: 'Miến dong Minh Hồng — Bó miến truyền thống',
-        caption: 'Ảnh khách hàng cung cấp · Xuất xứ làng nghề Minh Hồng, Ba Vì (Nguồn: langngheviet.com.vn).',
-        mood: 'craft',
-      },
-      {
-        path: 'assets/images/shop/mien-dong-minh-hong-02.jpg',
-        label: 'Miến dong Minh Hồng — Sản xuất và bao bì tham khảo',
-        caption: 'Hình ảnh sản xuất/đóng gói tham khảo · Không suy ra giá hoặc quy cách bán hàng.',
-        mood: 'craft',
-      },
-    ],
+      ASSET_REGISTRY['shop.specialty.mien-dong-minh-hong'],
+      ASSET_REGISTRY['shop.specialty.mien-dong-minh-hong.drying'],
+      ASSET_REGISTRY['shop.specialty.mien-dong-minh-hong.client-photo'],
+    ].map((slot) => ({
+      path: slot.src,
+      label: slot.alt,
+      caption: slot.caption,
+      mood: slot.mood,
+      attribution: slot.attribution,
+    })),
   },
   'sp-chuoi-say-deo-thuan-my': {
     cover: 'assets/images/shop/chuoi-say-deo-thuan-my.jpg',
@@ -893,6 +875,7 @@ export const PRODUCTS_CATALOG: readonly ShopProduct[] = RAW_PRODUCTS_CATALOG.map
     objectPosition: product.imageObjectPosition,
     mood: entry.mood,
     caption: entry.caption,
+    attribution: entry.attribution,
   }));
 
   const cover = realGallery.find((item) => item.path === clientMedia.cover) ?? {

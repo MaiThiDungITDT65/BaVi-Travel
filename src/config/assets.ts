@@ -2,16 +2,61 @@ import type { DestinationId, StampId } from '../types';
 
 export type MediaMood = 'forest' | 'heritage' | 'tea' | 'lake' | 'craft' | 'news';
 
+export type AssetAttribution = {
+  credit: string;
+  sourceUrl: string;
+} & (
+  { license: string; licenseUrl: string } |
+  { rightsStatus: 'rights-pending' }
+);
+
 export interface AssetSlot {
   id: string;
   src: string | null;
   videoSrc?: string | null;
   posterSrc?: string | null;
+  imageSize?: { width: number; height: number };
+  caption?: string;
+  attribution?: AssetAttribution;
   alt: string;
   recommendedSize: string;
   mood: MediaMood;
   status: 'pending' | 'ready';
 }
+
+const MUONG_WEAVING_PHOTO = 'assets/images/shop/tho-cam-nguoi-muong-01.jpg';
+const MINH_HONG_CLIENT_PHOTO = 'assets/images/shop/mien-dong-minh-hong-01.jpg';
+
+export const BAI_3_LIBRARY_PHOTO = {
+  src: 'assets/images/news/bai-3-img-3.jpg',
+  imageSize: { width: 1200, height: 800 },
+  alt: 'Học sinh đọc sách tại thư viện Trường THCS Tản Đà',
+  caption: 'Học sinh đọc sách tại thư viện Trường THCS Tản Đà.',
+  attribution: {
+    credit: 'Giang Huy - Thanh Hằng / VnExpress',
+    sourceUrl: 'https://vnexpress.net/truong-cong-lap-nhu-du-thuyen-5-sao-duoi-chan-nui-ba-vi-5143958.html',
+    rightsStatus: 'rights-pending',
+  },
+} as const;
+
+const MINH_HONG_REPORTAGE: AssetAttribution = {
+  credit: 'Khánh Long / Báo ảnh Việt Nam – TTXVN',
+  sourceUrl: 'https://vietnam.vnanet.vn/vietnamese/tin-tuc/mien-dong-minh-hong-135731.html',
+  rightsStatus: 'rights-pending',
+};
+
+export const BAI_4_SUNSET_PHOTO = {
+  src: 'assets/images/news/bai-4-img-1.jpg',
+  imageSize: { width: 1280, height: 853 },
+  alt: 'Đỉnh Ba Vì trong hoàng hôn nhìn từ Đông Anh, Hà Nội',
+  caption: 'Đỉnh Ba Vì trong hoàng hôn, nhìn từ Đông Anh, Hà Nội (ảnh tư liệu 16/11/2021).',
+  attribution: {
+    credit: 'NKSTTSSHNVN / Wikimedia Commons',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mount_Bavi_in_sunset.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+} as const;
 
 /** Approved client brand logo assets (original colors & proportions preserved). */
 export const BRAND_LOGOS = {
@@ -172,7 +217,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     src: media.heroPoster,
     videoSrc: media.heroVideo,
     posterSrc: media.heroPoster,
-    alt: 'Toàn cảnh dãy núi Ba Vì và sông Đà — Điểm đến du lịch xanh',
+    alt: 'Toàn cảnh núi Ba Vì nhìn từ trên cao',
     recommendedSize: 'Video MP4 H.264 1920x1080 + Poster WebP 2560x1440',
     mood: 'forest',
     status: 'ready',
@@ -183,6 +228,15 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     alt: 'Biển mây và bình minh trên dãy núi Tản Viên, Ba Vì',
     recommendedSize: '1600x2000 WebP (4:5)',
     mood: 'tea',
+    status: 'ready',
+  },
+  'home.tourism-map': {
+    id: 'home.tourism-map',
+    src: 'assets/images/home/bavi-tourism-map.webp',
+    imageSize: { width: 1402, height: 1122 },
+    alt: 'Bản đồ du lịch Ba Vì minh họa bằng AI: Sông Đà, Hồ Suối Hai, Đồi chè Ba Trại, Nhà thờ cổ, Rừng thông, Đỉnh Tản Viên, Đền Thượng và Vườn quốc gia Ba Vì. Không dùng để chỉ đường.',
+    recommendedSize: '1402x1122 WebP',
+    mood: 'forest',
     status: 'ready',
   },
   'home.nature': {
@@ -231,6 +285,14 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     alt: 'Khám phá Ba Vì — Biển mây và rừng đại ngàn trên đỉnh núi Ba Vì',
     recommendedSize: '2560x1440 WebP (16:9)',
     mood: 'forest',
+    status: 'ready',
+  },
+  'explore.muong-culture': {
+    id: 'explore.muong-culture',
+    src: MUONG_WEAVING_PHOTO,
+    alt: 'Người Mường dệt thổ cẩm bên khung cửi',
+    recommendedSize: '1024x768 (4:3)',
+    mood: 'craft',
     status: 'ready',
   },
   'destination.D01': {
@@ -308,7 +370,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D10': {
     id: 'destination.D10',
     src: 'assets/images/destinations/den-thuong.jpg',
-    alt: 'Đền Thượng — Ngôi đền tựa vào núi đá giữa mây trời trên đỉnh Tản Viên',
+    alt: 'Cổng đền Thượng giữa rừng trên núi Tản Viên',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'heritage',
     status: 'ready',
@@ -324,7 +386,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D12': {
     id: 'destination.D12',
     src: 'assets/images/destinations/den-ha.webp',
-    alt: 'Đền Hạ — Cổng đền và không gian văn hóa tâm linh dưới chân núi Tản',
+    alt: 'Sân và điện thờ tại Đền Hạ dưới chân núi Tản',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'heritage',
     status: 'ready',
@@ -348,7 +410,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D15': {
     id: 'destination.D15',
     src: 'assets/images/destinations/trang-trai-bo-sua.jpg',
-    alt: 'Trang trại bò sữa Ba Vì — Hoạt động tham quan và trải nghiệm nông nghiệp',
+    alt: 'Đàn bò trên đồng cỏ tại trang trại bò sữa Ba Vì',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'tea',
     status: 'ready',
@@ -404,6 +466,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-1.cover': {
     id: 'news.bai-1.cover',
     src: 'assets/images/news/bai-1-img-1.jpg',
+    imageSize: { width: 1920, height: 1081 },
     alt: 'Toàn cảnh biển mây trắng bao phủ núi rừng Ba Vì lúc bình minh',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'news',
@@ -412,6 +475,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-1.img-1': {
     id: 'news.bai-1.img-1',
     src: 'assets/images/news/bai-1-img-1.jpg',
+    imageSize: { width: 1920, height: 1081 },
     alt: 'Toàn cảnh biển mây trắng bao phủ núi rừng Ba Vì lúc bình minh',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'news',
@@ -420,7 +484,8 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-1.img-2': {
     id: 'news.bai-1.img-2',
     src: 'assets/images/news/bai-1-img-2.png',
-    alt: 'Du khách ghi lại khoảnh khắc bình minh trên đỉnh núi Tản Viên (Nguồn ảnh: VTV Times)',
+    imageSize: { width: 2000, height: 1250 },
+    alt: 'Du khách ghi hình khung cảnh thung lũng mờ sương (Nguồn ảnh: VTV Times)',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'forest',
     status: 'ready',
@@ -428,6 +493,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-1.img-3': {
     id: 'news.bai-1.img-3',
     src: 'assets/images/news/bai-1-img-3.jpg',
+    imageSize: { width: 1200, height: 630 },
     alt: 'Dòng phương tiện nối dài trên đường lên Vườn quốc gia Ba Vì mùa săn mây',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'forest',
@@ -436,6 +502,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-1.img-4': {
     id: 'news.bai-1.img-4',
     src: 'assets/images/news/bai-1-img-4.png',
+    imageSize: { width: 720, height: 530 },
     alt: 'Những tầng mây trắng đan xen cùng màu xanh của núi rừng Ba Vì',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'news',
@@ -444,6 +511,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-2.cover': {
     id: 'news.bai-2.cover',
     src: 'assets/images/news/bai-2-img-1.jpg',
+    imageSize: { width: 1920, height: 1078 },
     alt: 'Toàn cảnh núi Ba Vì nhìn từ trên cao trong định hướng phát triển du lịch xanh',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'forest',
@@ -452,6 +520,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-2.img-1': {
     id: 'news.bai-2.img-1',
     src: 'assets/images/news/bai-2-img-1.jpg',
+    imageSize: { width: 1920, height: 1078 },
     alt: 'Toàn cảnh núi Ba Vì nhìn từ trên cao',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'forest',
@@ -460,6 +529,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-2.img-2': {
     id: 'news.bai-2.img-2',
     src: 'assets/images/news/bai-2-img-2.jpg',
+    imageSize: { width: 660, height: 440 },
     alt: 'Du khách trải nghiệm hái chè cùng người dân địa phương Ba Vì',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'tea',
@@ -468,6 +538,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-3.cover': {
     id: 'news.bai-3.cover',
     src: 'assets/images/news/bai-3-img-1.jpg',
+    imageSize: { width: 740, height: 417 },
     alt: 'Toàn cảnh Trường THCS Tản Đà mang dáng hình du thuyền dưới chân núi Ba Vì',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'lake',
@@ -476,6 +547,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-3.img-1': {
     id: 'news.bai-3.img-1',
     src: 'assets/images/news/bai-3-img-1.jpg',
+    imageSize: { width: 740, height: 417 },
     alt: 'Toàn cảnh Trường THCS Tản Đà nhìn từ trên cao',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'lake',
@@ -484,6 +556,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-3.img-2': {
     id: 'news.bai-3.img-2',
     src: 'assets/images/news/bai-3-img-2.jpg',
+    imageSize: { width: 740, height: 444 },
     alt: 'Hệ thống cầu thang ngoài trời kết nối các khối nhà Trường THCS Tản Đà',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'craft',
@@ -491,24 +564,21 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   },
   'news.bai-3.img-3': {
     id: 'news.bai-3.img-3',
-    src: null,
-    alt: 'Không gian thư viện và phòng học chức năng của Trường THCS Tản Đà',
+    ...BAI_3_LIBRARY_PHOTO,
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'craft',
-    status: 'pending',
+    status: 'ready',
   },
   'news.bai-4.cover': {
     id: 'news.bai-4.cover',
-    src: 'assets/images/news/bai-2-img-1.jpg',
-    alt: 'Toàn cảnh dãy núi Ba Vì nhìn từ trên cao — Không gian phát triển mới phía Tây Thủ đô',
+    ...BAI_4_SUNSET_PHOTO,
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'forest',
     status: 'ready',
   },
   'news.bai-4.img-1': {
     id: 'news.bai-4.img-1',
-    src: 'assets/images/news/bai-2-img-1.jpg',
-    alt: 'Toàn cảnh dãy núi Ba Vì nhìn từ trên cao',
+    ...BAI_4_SUNSET_PHOTO,
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'forest',
     status: 'ready',
@@ -516,6 +586,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-4.img-2': {
     id: 'news.bai-4.img-2',
     src: 'assets/images/news/bai-4-img-2.jpg',
+    imageSize: { width: 960, height: 512 },
     alt: 'Cung đường xuyên rừng tại Vườn quốc gia Ba Vì',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'forest',
@@ -524,6 +595,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-4.img-3': {
     id: 'news.bai-4.img-3',
     src: 'assets/images/news/bai-4-img-3.jpg',
+    imageSize: { width: 2048, height: 1399 },
     alt: 'Du khách tìm hiểu nghề thuốc Nam truyền thống của đồng bào Dao tại Bản Miền',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'craft',
@@ -542,7 +614,8 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-5.cover': {
     id: 'news.bai-5.cover',
     src: 'assets/images/news/bai-5-img-1.jpg',
-    alt: 'Toàn cảnh lễ dâng hương tưởng niệm Đức Thánh Tản Viên Sơn tại di tích Đền Thượng',
+    imageSize: { width: 900, height: 600 },
+    alt: 'Ảnh tư liệu năm 2015 tại cổng đền Thượng',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'heritage',
     status: 'ready',
@@ -550,7 +623,8 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-5.img-1': {
     id: 'news.bai-5.img-1',
     src: 'assets/images/news/bai-5-img-1.jpg',
-    alt: 'Toàn cảnh lễ dâng hương tại di tích đền Thượng',
+    imageSize: { width: 900, height: 600 },
+    alt: 'Ảnh tư liệu năm 2015 tại cổng đền Thượng',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'heritage',
     status: 'ready',
@@ -558,6 +632,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-5.img-2': {
     id: 'news.bai-5.img-2',
     src: 'assets/images/news/bai-5-img-2.jpg',
+    imageSize: { width: 2000, height: 1320 },
     alt: 'Đoàn rước kiệu lên đền Thượng giữa núi rừng Ba Vì',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'heritage',
@@ -566,6 +641,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.bai-5.img-3': {
     id: 'news.bai-5.img-3',
     src: 'assets/images/news/bai-5-img-3.jpg',
+    imageSize: { width: 1200, height: 900 },
     alt: 'Người dân và du khách thành kính dâng hương tại đền Thượng',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'heritage',
@@ -653,9 +729,32 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   },
   'shop.specialty.mien-dong-minh-hong': {
     id: 'shop.specialty.mien-dong-minh-hong',
-    src: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
-    alt: 'Miến dong Minh Hồng phơi nắng trên phên tre truyền thống',
-    recommendedSize: '1200x1200 WebP (1:1)',
+    src: 'assets/images/shop/mien-dong-minh-hong-bao-bi.jpg',
+    alt: 'Bao bì miến dong của HTX Minh Hồng',
+    caption: 'Bao bì miến dong của HTX Minh Hồng (ảnh tư liệu 2016–2017).',
+    imageSize: { width: 650, height: 433 },
+    attribution: MINH_HONG_REPORTAGE,
+    recommendedSize: '650x433 (~3:2)',
+    mood: 'craft',
+    status: 'ready',
+  },
+  'shop.specialty.mien-dong-minh-hong.drying': {
+    id: 'shop.specialty.mien-dong-minh-hong.drying',
+    src: 'assets/images/shop/mien-dong-minh-hong-phoi.jpg',
+    alt: 'Phơi miến tại làng nghề Minh Hồng',
+    caption: 'Phơi miến tại làng nghề Minh Hồng (ảnh tư liệu 2016–2017).',
+    imageSize: { width: 650, height: 433 },
+    attribution: MINH_HONG_REPORTAGE,
+    recommendedSize: '650x433 (~3:2)',
+    mood: 'craft',
+    status: 'ready',
+  },
+  'shop.specialty.mien-dong-minh-hong.client-photo': {
+    id: 'shop.specialty.mien-dong-minh-hong.client-photo',
+    src: MINH_HONG_CLIENT_PHOTO,
+    alt: 'Hai bó miến dong Minh Hồng trên mẹt tre',
+    caption: 'Ảnh bó miến từ làng nghề Minh Hồng, Ba Vì. Tư liệu khách hàng cung cấp · Nguồn đối chiếu: Tạp chí Làng nghề Việt.',
+    recommendedSize: '480x640 (3:4)',
     mood: 'craft',
     status: 'ready',
   },
@@ -768,6 +867,31 @@ export function getJourneyAssetSlot(slotId?: string): AssetSlot {
  */
 export function asset(path: string): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+}
+
+const FULL_FRAME_IMAGE_URLS = new Set([
+  MUONG_WEAVING_PHOTO,
+  MINH_HONG_CLIENT_PHOTO,
+  'assets/images/shop/mien-dong-minh-hong-bao-bi.jpg',
+  'assets/images/shop/mien-dong-minh-hong-phoi.jpg',
+  BAI_3_LIBRARY_PHOTO.src,
+  BAI_4_SUNSET_PHOTO.src,
+  'assets/images/destinations/rung-thong-cot-400m.jpg',
+  'assets/images/destinations/nong-trai-trai-nghiem.webp',
+  'assets/images/destinations/co-so-gioi-thieu-dac-san.jpg',
+  'assets/images/news/bai-1-img-2.png',
+  'assets/images/news/bai-2-img-2.jpg',
+  'assets/images/news/bai-3-img-1.jpg',
+  'assets/images/news/bai-3-img-2.jpg',
+  'assets/images/news/bai-5-img-3.jpg',
+  'assets/images/shop/caramen-con-bo-vang.png',
+  'assets/images/shop/con-bo-vang-ba-vi-ocop.jpg',
+  'assets/images/shop/ga-doi-ba-vi-02.jpg',
+].map(asset));
+
+/** These originals need a full frame to keep attribution or product details visible. */
+export function preservesImageFrame(resolvedUrl: string): boolean {
+  return FULL_FRAME_IMAGE_URLS.has(resolvedUrl);
 }
 
 /**

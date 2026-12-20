@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowUpRight, Heart, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { MediaMood } from '../../config/assets';
@@ -99,6 +100,8 @@ export interface ArticleCardProps {
   category?: string;
   to: string;
   imagePath?: string | null;
+  imageAlt?: string;
+  imageCaption?: ReactNode;
   mood?: MediaMood;
   layout?: 'vertical' | 'featured' | 'compact';
   className?: string;
@@ -111,6 +114,8 @@ export function ArticleCard({
   category = 'Ba Vì News',
   to,
   imagePath,
+  imageAlt = title,
+  imageCaption,
   mood = 'news',
   layout = 'vertical',
   className = '',
@@ -118,15 +123,16 @@ export function ArticleCard({
   return (
     <article className={`bv-card bv-article-card bv-article-${layout} ${className}`.trim()}>
       {layout !== 'compact' && (
-        <Link to={to} className="bv-card-media-link" aria-label={title}>
-          <Media
-            label={title}
-            path={imagePath}
-            variant={mood}
-            aspectRatio={layout === 'featured' ? '16/9' : '16/10'}
-            hoverZoom
-          />
-        </Link>
+        <div className="bv-card-media-wrap">
+          <Link to={to} className="bv-card-media-link" aria-label={title}>
+            <Media
+              label={imageAlt}
+              path={imagePath}
+              variant={mood}
+              aspectRatio={layout === 'featured' ? '16/9' : '16/10'}
+            />
+          </Link>
+        </div>
       )}
       <div className="bv-card-body">
         <div className="bv-card-meta-row">
@@ -137,6 +143,7 @@ export function ArticleCard({
           <Link to={to}>{title}</Link>
         </h3>
         <p className="bv-card-desc">{excerpt}</p>
+        {imageCaption}
         <div className="bv-card-footer">
           <Link to={to} className="text-link">
             <span>Đọc bài viết</span>

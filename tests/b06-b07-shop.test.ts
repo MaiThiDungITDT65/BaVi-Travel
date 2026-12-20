@@ -130,6 +130,7 @@ describe('B06 + B07: Tinh hoa Ba Vì, Giỏ hàng & Đặt đơn mô phỏng', (
     for (const product of PRODUCTS_CATALOG) {
       expect(product.galleryItems[0]?.path).toBe(product.image_url);
       expect(product.galleryItems.every((item) => item.path?.startsWith('assets/images/'))).toBe(true);
+      expect(product.image_url?.startsWith('assets/images/shop/')).toBe(true);
       expect(new Set(product.galleryItems.map((item) => item.path)).size).toBe(product.galleryItems.length);
     }
 
@@ -137,7 +138,6 @@ describe('B06 + B07: Tinh hoa Ba Vì, Giỏ hàng & Đặt đơn mô phỏng', (
       expect(product.price).toBeNull();
       expect(product.stock).toBe(0);
       expect(product.galleryItems.length).toBeGreaterThanOrEqual(1);
-      expect(product.image_url?.startsWith('assets/images/shop/')).toBe(true);
     }
 
     // Dynamic counts reflect real groups (not hardcoded 4/4/4)
@@ -146,7 +146,17 @@ describe('B06 + B07: Tinh hoa Ba Vì, Giỏ hàng & Đặt đơn mô phỏng', (
     expect(PRODUCTS_CATALOG.filter((p) => p.showcaseGroup === 'thu-cong')).toHaveLength(2);
 
     // Check 5 replacement identities & SP11 bottom focal point
-    expect(PRODUCT_BY_SLUG['mien-dong-minh-hong']).toBeDefined();
+    const minhHong = PRODUCT_BY_SLUG['mien-dong-minh-hong'];
+    expect(minhHong.availabilityMode).toBe('contact');
+    expect(minhHong.rightsStatus).toBe('rights-pending');
+    expect(minhHong.image_url).toBe('assets/images/shop/mien-dong-minh-hong-bao-bi.jpg');
+    expect(minhHong.galleryItems.map((item) => item.path)).toEqual([
+      minhHong.image_url,
+      'assets/images/shop/mien-dong-minh-hong-phoi.jpg',
+      'assets/images/shop/mien-dong-minh-hong-01.jpg',
+    ]);
+    expect(minhHong.galleryItems[0].caption).toContain('2016–2017');
+    expect(minhHong.galleryItems[1].attribution).toMatchObject({ rightsStatus: 'rights-pending' });
     expect(PRODUCT_BY_SLUG['chuoi-say-deo-thuan-my']).toBeDefined();
     expect(PRODUCT_BY_SLUG['khoai-lang-dong-thai']).toBeDefined();
     expect(PRODUCT_BY_SLUG['che-uop-huong-thanh-thiet-ba-vi']).toBeDefined();

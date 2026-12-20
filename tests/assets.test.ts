@@ -92,7 +92,6 @@ describe('assets', () => {
 
   it('keeps unconfirmed media pending while verifying every ready registry slot exists locally', () => {
     const pendingIds = [
-      'news.bai-3.img-3',
       'news.bai-4.video',
       'journey.map.placeholder',
     ];
@@ -112,10 +111,21 @@ describe('assets', () => {
     expect(ASSET_REGISTRY['home.hero'].videoSrc).toBeNull();
     expect(ASSET_REGISTRY['news.bai-4.video'].videoSrc).toBeNull();
 
-    // Bài 2 and Bài 4 share panoramic image; Bài 1–5 use first image as cover
+    expect(ASSET_REGISTRY['news.bai-2.cover'].src).toBe('assets/images/news/bai-2-img-1.jpg');
     expect(ASSET_REGISTRY['news.bai-2.img-1'].src).toBe('assets/images/news/bai-2-img-1.jpg');
-    expect(ASSET_REGISTRY['news.bai-4.img-1'].src).toBe(ASSET_REGISTRY['news.bai-2.img-1'].src);
-    expect(ASSET_REGISTRY['news.bai-4.cover'].src).toBe(ASSET_REGISTRY['news.bai-2.img-1'].src);
+    expect(ASSET_REGISTRY['news.bai-2.img-2'].src).toBe('assets/images/news/bai-2-img-2.jpg');
+    const article4Cover = ASSET_REGISTRY['news.bai-4.cover'];
+    expect(article4Cover.src).toBe('assets/images/news/bai-4-img-1.jpg');
+    expect(ASSET_REGISTRY['news.bai-4.img-1'].src).toBe(article4Cover.src);
+    expect(article4Cover.attribution).toMatchObject({ license: 'CC BY-SA 4.0' });
+    for (const id of [
+      'news.bai-3.img-3',
+      'shop.specialty.mien-dong-minh-hong',
+      'shop.specialty.mien-dong-minh-hong.drying',
+    ]) {
+      expect(ASSET_REGISTRY[id].status).toBe('ready');
+      expect(ASSET_REGISTRY[id].attribution).toMatchObject({ rightsStatus: 'rights-pending' });
+    }
 
     const readySlots = Object.values(ASSET_REGISTRY).filter((slot) => slot.status === 'ready');
     expect(readySlots.length).toBeGreaterThanOrEqual(60);
@@ -127,6 +137,7 @@ describe('assets', () => {
 
   it('verifies all destination gallery, shop product, and specialty showcase local image paths exist', () => {
     for (const destination of EXPLORE_DESTINATIONS) {
+      expect(destination.galleryItems[0]?.path).toBe(ASSET_REGISTRY[destination.assetSlotId].src);
       for (const item of destination.galleryItems) {
         if (item.path) {
           expectLocalAssetExists(item.path);
@@ -176,8 +187,23 @@ describe('assets', () => {
       }
     }
 
-    // 75 photos (63 initial + 8 supplementary + 4 new shop real media) + 12 clean stamp SVGs = 87
-    expect(PUBLIC_CLIENT_IMAGES.size).toBe(87);
+    // 78 active photos + 1 Home map illustration + 12 clean stamp SVGs.
+    expect(PUBLIC_CLIENT_IMAGES.size).toBe(91);
+    for (const path of [
+      'assets/images/news/bai-3-img-3.jpg',
+      'assets/images/shop/mien-dong-minh-hong-01.jpg',
+      'assets/images/shop/mien-dong-minh-hong-bao-bi.jpg',
+      'assets/images/shop/mien-dong-minh-hong-phoi.jpg',
+    ]) {
+      expect(PUBLIC_CLIENT_IMAGES.has(path), path).toBe(true);
+    }
+    for (const path of [
+      'assets/images/news/bai-3-phong-ngoai-ngu.jpg',
+      'assets/images/news/bai-4-ban-mien.jpg',
+      'assets/images/shop/mien-dong-minh-hong-02.jpg',
+    ]) {
+      expect(PUBLIC_CLIENT_IMAGES.has(path), path).toBe(false);
+    }
     for (const rel of PUBLIC_CLIENT_IMAGES) {
       expect(referenced.has(rel), `Unreferenced public asset: ${rel}`).toBe(true);
       expect(rel.toLowerCase()).not.toContain('tram-an');

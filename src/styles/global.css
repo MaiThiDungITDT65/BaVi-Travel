@@ -15,7 +15,6 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    overflow-x: clip;
   }
 
   body {
@@ -26,7 +25,6 @@
     color: var(--color-ink);
     background-color: var(--color-ivory);
     font-synthesis: none;
-    overflow-x: clip;
   }
 
   ::selection {

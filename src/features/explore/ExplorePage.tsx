@@ -146,6 +146,7 @@ export function ExplorePage() {
   };
 
   const heroSlot = ASSET_REGISTRY['explore.hero'];
+  const muongSlot = ASSET_REGISTRY['explore.muong-culture'];
 
   // Curated chapter groupings matching DRAFT WEBSITE.docx without losing any IDs D01–D20
   const natureLead = EXPLORE_DESTINATION_BY_ID.D01;
@@ -587,9 +588,11 @@ export function ExplorePage() {
               <div className="bv-muong-highlight">
                 <div className="bv-muong-media">
                   <Media
-                    label={MUONG_CULTURAL_HIGHLIGHT.title}
+                    label={muongSlot.alt}
+                    path={muongSlot.src}
                     variant={MUONG_CULTURAL_HIGHLIGHT.mood}
                     aspectRatio="4/3"
+                    caption="Dệt thổ cẩm của người Mường · Ảnh tư liệu TTXVN"
                   />
                 </div>
                 <div className="bv-muong-copy">

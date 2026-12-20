@@ -431,3 +431,87 @@ describe('Phase 07.2 — Journey Questionnaire, Recommendation & Cost Engines', 
     });
   });
 });
+
+describe('Phase 08.8 — Journey fallback ranking', () => {
+  it('keeps the strict results and cap when any itinerary qualifies', () => {
+    const result = recommendJourneys(makePrefs());
+    expect(result.recommendations).toHaveLength(3);
+    expect(result.fallback).toBeNull();
+    expect(recommendJourneys(makePrefs({ adults: 0 })).fallback).toBeNull();
+  });
+
+  it('ranks all 30 unique itineraries by their existing score without changing the answers', () => {
+    const preferences = makePrefs({
+      interests: ['nature', 'farm'],
+      budgetPerPerson: 1,
+      usePassportHistoryConsent: false,
+      priorVisitedDestinationIds: ['D01'],
+    });
+    const answers = structuredClone(preferences);
+    Object.freeze(preferences.interests);
+    Object.freeze(preferences.priorVisitedDestinationIds);
+    Object.freeze(preferences);
+    const options = { passportVisitedIds: ['D03'] };
+    const result = recommendJourneys(preferences, options);
+    const ranked = result.fallback?.ranked ?? [];
+    const scores = ranked.map(({ template }) =>
+      scoreTemplate(template, preferences, estimateJourneyCost(template, preferences), options).total,
+    );
+
+    expect(result.recommendations).toEqual([]);
+    expect(result.fallback?.hasRelativeMatches).toBe(false);
+    expect(ranked).toHaveLength(30);
+    expect(new Set(ranked.map(({ template }) => template.id))).toEqual(
+      new Set(ITINERARY_TEMPLATES.map(({ id }) => id)),
+    );
+    expect(scores).toEqual([...scores].sort((a, b) => b - a));
+    expect(result.fallback).toEqual(recommendJourneys(preferences).fallback);
+    expect(result.fallback).toEqual(recommendJourneys(preferences, {
+      ...options,
+      templates: [...ITINERARY_TEMPLATES].reverse(),
+    }).fallback);
+    expect(preferences).toEqual(answers);
+  });
+
+  it('reports the budget overage and duration difference while keeping both outside strict results', () => {
+    const bv05 = ITINERARY_BY_ID.BV05;
+    const preferences = makePrefs({ companion: 'family', budgetPerPerson: 500000 });
+    const overBudget = recommendJourneys(preferences, { templates: [bv05, bv05] });
+    expect(overBudget.recommendations).toEqual([]);
+    expect(overBudget.fallback?.hasRelativeMatches).toBe(true);
+    expect(overBudget.fallback?.ranked).toHaveLength(1);
+    expect(overBudget.fallback?.ranked[0].unmetConditions).toEqual([
+      'Dự toán theo lựa chọn vượt trần ngân sách 30.000 đ/người.',
+    ]);
+
+    const differentDuration = recommendJourneys(
+      makePrefs({ companion: 'family', duration: 'half-day', origin: 'bavi-area' }),
+      { templates: [bv05] },
+    );
+    expect(differentDuration.recommendations).toEqual([]);
+    expect(differentDuration.fallback?.hasRelativeMatches).toBe(true);
+    expect(differentDuration.fallback?.ranked[0].unmetConditions[0]).toMatch(/1 ngày.*Nửa ngày/i);
+  });
+
+  it('keeps unmet mandatory, accessibility and return-time conditions outside relative matches', () => {
+    const template = { ...ITINERARY_BY_ID.BV05, involvesStairs: true };
+    const preferences = makePrefs({
+      companion: 'family',
+      budgetPerPerson: 500000,
+      specialRequirements: ['limited-stairs'],
+      returnByTime: '10:00',
+    });
+    const result = recommendJourneys(preferences, {
+      templates: [template],
+      mandatory: { destinationIds: ['D99'] },
+    });
+    const entry = result.fallback?.ranked[0];
+    expect(result.recommendations).toEqual([]);
+    expect(entry?.isRelativeMatch).toBe(false);
+    expect(entry?.unmetConditions).toEqual(expect.arrayContaining([
+      expect.stringContaining('bậc đá'),
+      expect.stringContaining('giờ cần về'),
+      expect.stringContaining('D99'),
+    ]));
+  });
+});

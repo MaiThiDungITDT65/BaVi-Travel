@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
   Bookmark,
   Check,
   CloudRain,
-  MapPin,
   MessageSquare,
   Share2,
 } from 'lucide-react';
@@ -23,14 +22,12 @@ import {
   type TabItem,
 } from '../../components/ui';
 import { getJourneyAssetSlot } from '../../config/assets';
-import { EXPLORE_DESTINATION_BY_ID } from '../../data/destinations';
 import { findItineraryByIdOrSlug } from '../../data/itineraries';
 import { useSavedJourneysStore } from '../../stores/savedJourneys';
-import type { DestinationId, TravelPreferences } from '../../types';
-import { formatTripDuration, isDestinationId } from '../../utils';
+import type { TravelPreferences } from '../../types';
+import { formatTripDuration } from '../../utils';
 import { JourneyConsultationModal } from './components/JourneyConsultationModal';
 import { JourneyCostBreakdown } from './components/JourneyCostBreakdown';
-import { JourneyRouteMap } from './components/JourneyRouteMap';
 import {
   buildJourneyShareUrl,
   createInitialJourneyPreferences,
@@ -210,30 +207,20 @@ export function JourneyDetail() {
     id: `day-${day.dayNumber}`,
     label: `Ngày ${day.dayNumber}`,
     content: (
-      <div className="journey-shell" style={{ gap: '1rem', paddingTop: '1rem' }}>
+      <div className="journey-schedule-day">
         <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', color: 'var(--color-forest)' }}>
           {day.title}
         </h3>
         <ol className="journey-timeline">
-          {day.stops.map((stop, idx) => {
-            const dest =
-              stop.destinationId && isDestinationId(stop.destinationId)
-                ? EXPLORE_DESTINATION_BY_ID[stop.destinationId as DestinationId]
-                : undefined;
-            return (
-              <li key={`${day.dayNumber}-${idx}`} className="journey-stop">
-                <span className="journey-stop-time">
-                  {stop.start === stop.end ? stop.start : `${stop.start} – ${stop.end}`}
-                </span>
-                <div className="journey-stop-content">
-                  <p className="journey-stop-label">{stop.label}</p>
+          {day.stops.map((stop, idx) => (
+            <li key={`${day.dayNumber}-${idx}`} className="journey-stop">
+              <span className="journey-stop-time">
+                {stop.start === stop.end ? stop.start : `${stop.start} – ${stop.end}`}
+              </span>
+              <div className="journey-stop-content">
+                <p className="journey-stop-label">{stop.label}</p>
+                {(stop.isTicketCoveredByParent || stop.needsConfirmation) && (
                   <div className="journey-stop-tags">
-                    {dest && (
-                      <Link className="journey-dest-chip" to={`/kham-pha/${dest.slug}`}>
-                        <MapPin size={12} aria-hidden />
-                        {dest.name}
-                      </Link>
-                    )}
                     {stop.isTicketCoveredByParent && (
                       <Badge variant="green">Chung vé cổng VQG (D01)</Badge>
                     )}
@@ -241,10 +228,10 @@ export function JourneyDetail() {
                       <Badge variant="simulation">Cần xác nhận thực tế</Badge>
                     )}
                   </div>
-                </div>
-              </li>
-            );
-          })}
+                )}
+              </div>
+            </li>
+          ))}
         </ol>
       </div>
     ),
@@ -372,117 +359,97 @@ export function JourneyDetail() {
               </div>
             </div>
 
+            <section className="journey-panel" aria-labelledby="journey-overview-heading">
+              <div>
+                <p className="eyebrow">TỔNG QUAN</p>
+                <h2 id="journey-overview-heading" className="journey-panel-title">
+                  Giới thiệu hành trình
+                </h2>
+              </div>
+              <p style={{ margin: 0, lineHeight: 1.7, color: 'var(--color-ink)' }}>
+                {template.summary}
+              </p>
+            </section>
+
             <div className="journey-detail-grid">
-              <div className="journey-shell">
-                <section className="journey-panel" aria-labelledby="journey-overview-heading">
-                  <div>
-                    <p className="eyebrow">TỔNG QUAN</p>
-                    <h2 id="journey-overview-heading" className="journey-panel-title">
-                      Giới thiệu hành trình
-                    </h2>
-                  </div>
-                  <p style={{ margin: 0, lineHeight: 1.7, color: 'var(--color-ink)' }}>
-                    {template.summary}
-                  </p>
-                  <div className="journey-stop-tags">
-                    {template.destinationIds.map((id) => {
-                      const dest = isDestinationId(id)
-                        ? EXPLORE_DESTINATION_BY_ID[id as DestinationId]
-                        : undefined;
-                      if (!dest) return <Badge key={id} variant="outline">{id}</Badge>;
-                      return (
-                        <Link key={id} className="journey-dest-chip" to={`/kham-pha/${dest.slug}`}>
-                          <MapPin size={12} aria-hidden />
-                          {dest.name}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </section>
+              <section className="journey-panel" aria-labelledby="journey-schedule-heading">
+                <div>
+                  <p className="eyebrow">LỊCH TRÌNH DỰ KIẾN</p>
+                  <h2 id="journey-schedule-heading" className="journey-panel-title">
+                    Lịch trình chi tiết theo ngày
+                  </h2>
+                </div>
+                {dayTabs.length === 1 ? (
+                  dayTabs[0].content
+                ) : (
+                  <Tabs
+                    items={dayTabs}
+                    variant="editorial"
+                    ariaLabel="Chọn ngày trong lịch trình"
+                  />
+                )}
+              </section>
 
-                <section className="journey-panel" aria-labelledby="journey-schedule-heading">
-                  <div>
-                    <p className="eyebrow">LỊCH TRÌNH DỰ KIẾN</p>
-                    <h2 id="journey-schedule-heading" className="journey-panel-title">
-                      Lịch trình chi tiết theo ngày
-                    </h2>
-                  </div>
-                  {dayTabs.length === 1 ? (
-                    dayTabs[0].content
-                  ) : (
-                    <Tabs
-                      items={dayTabs}
-                      variant="editorial"
-                      ariaLabel="Chọn ngày trong lịch trình"
-                    />
-                  )}
-                </section>
+              <JourneyCostBreakdown
+                estimate={costEstimate}
+                isAlreadyBooked={effectivePreferences.accommodation === 'already-booked'}
+              />
+            </div>
 
-                <JourneyRouteMap template={template} />
+            <section className="journey-panel" aria-labelledby="journey-notes-heading">
+              <div>
+                <p className="eyebrow">LƯU Ý & THỜI TIẾT</p>
+                <h2 id="journey-notes-heading" className="journey-panel-title">
+                  Chuẩn bị & phương án dự phòng
+                </h2>
               </div>
 
-              <div className="journey-shell">
-                <JourneyCostBreakdown
-                  estimate={costEstimate}
-                  isAlreadyBooked={effectivePreferences.accommodation === 'already-booked'}
-                />
+              {template.notes.length > 0 && (
+                <ul className="journey-notes-list">
+                  {template.notes.map((note, idx) => (
+                    <li key={idx}>{note}</li>
+                  ))}
+                </ul>
+              )}
 
-                <section className="journey-panel" aria-labelledby="journey-notes-heading">
-                  <div>
-                    <p className="eyebrow">LƯU Ý & THỜI TIẾT</p>
-                    <h2 id="journey-notes-heading" className="journey-panel-title">
-                      Chuẩn bị & phương án dự phòng
-                    </h2>
-                  </div>
-
-                  {template.notes.length > 0 && (
-                    <ul className="journey-notes-list">
-                      {template.notes.map((note, idx) => (
-                        <li key={idx}>{note}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <div className="journey-notice">
-                    <CloudRain size={18} aria-hidden />
-                    <div>
-                      <strong>Nếu thời tiết thay đổi:</strong> {template.weatherFallback}
-                    </div>
-                  </div>
-
-                  {weatherRules.length > 0 && (
-                    <ul className="journey-notes-list">
-                      {weatherRules.map((rule) => (
-                        <li key={rule.activity}>
-                          <strong>{rule.activity}:</strong> {rule.fallbackGuidance}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {template.requiresConfirmation && template.requiresConfirmation.length > 0 && (
-                    <div className="journey-notice journey-notice-warning">
-                      <div>
-                        <strong>Thông tin cần xác nhận trước chuyến đi:</strong>
-                        <ul className="journey-cost-pending-list">
-                          {template.requiresConfirmation.map((item, idx) => (
-                            <li key={idx}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  )}
-                </section>
-
-                <div className="journey-detail-actions">
-                  <ButtonLink to="/hanh-trinh" variant="secondary">
-                    Thiết kế hành trình khác
-                  </ButtonLink>
-                  <ButtonLink to="/kham-pha" variant="ghost">
-                    Khám phá điểm đến
-                  </ButtonLink>
+              <div className="journey-notice">
+                <CloudRain size={18} aria-hidden />
+                <div>
+                  <strong>Nếu thời tiết thay đổi:</strong> {template.weatherFallback}
                 </div>
               </div>
+
+              {weatherRules.length > 0 && (
+                <ul className="journey-notes-list">
+                  {weatherRules.map((rule) => (
+                    <li key={rule.activity}>
+                      <strong>{rule.activity}:</strong> {rule.fallbackGuidance}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {template.requiresConfirmation && template.requiresConfirmation.length > 0 && (
+                <div className="journey-notice journey-notice-warning">
+                  <div>
+                    <strong>Thông tin cần xác nhận trước chuyến đi:</strong>
+                    <ul className="journey-cost-pending-list">
+                      {template.requiresConfirmation.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </section>
+
+            <div className="journey-detail-actions">
+              <ButtonLink to="/hanh-trinh" variant="secondary">
+                Thiết kế hành trình khác
+              </ButtonLink>
+              <ButtonLink to="/kham-pha" variant="ghost">
+                Khám phá điểm đến
+              </ButtonLink>
             </div>
           </div>
         </Container>

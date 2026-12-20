@@ -80,7 +80,7 @@ describe('Ba Vì News dataset & editorial helpers', () => {
           const mediaSlot = getArticleAssetSlot(block.slotId);
           expect(mediaSlot.id).toBe(block.slotId);
           expect(ASSET_REGISTRY[mediaSlot.id]).toBeDefined();
-          if (block.slotId === 'news.bai-3.img-3' || block.slotId === 'news.bai-4.video') {
+          if (block.slotId === 'news.bai-4.video') {
             expect(mediaSlot.status).toBe('pending');
             expect(mediaSlot.src).toBeNull();
           } else {

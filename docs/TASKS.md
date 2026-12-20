@@ -12,8 +12,8 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | A02 | A | Five News articles | Done |
 | A03 | A | All 30 itinerary templates and verified destination dataset | In Progress (Phase 07.1: Contracts & 30-itinerary dataset done; partner/GPS verification pending) |
 | A04 | A | Six-question planner and conditional accommodation | Done (Phase 07.3: UI, validation, conditional overnight stay & Passport consent) |
-| A05 | A | Filtering, scoring, cost, exceptions, result UI | Done (Phase 07.3: pure engine + results UI, itemized cost & exceptions; provisional sub-scoring pending approval) |
-| A06 | A | Map, save/share and consultation demo | Done (Phase 07.4: schematic GPS-pending map, LocalStorage save/reload/delete, privacy-safe share URL, simulated consultation modal) |
+| A05 | A | Filtering, scoring, cost, exceptions, result UI | Implemented through Phase 08.8. The planner opens the ranked BV01–BV30 catalog when no itinerary passes the strict filters. Manual responsive and scroll acceptance pending. Provisional sub-scoring pending approval. |
+| A06 | A | Itinerary details, save/share and consultation demo | Implemented. Phase 08.8.1 removes the route map and location chips from Journey details. LocalStorage save/reload/delete, privacy-safe share URL and simulated consultation remain available. |
 | B01 | B | Local profile + canonical reward ledger | Done (T01 verified on `integration/bavi-ab`) |
 | B02 | B | Passport, check-in, 12 stamps, memories, milestones | Done (T01 verified on `integration/bavi-ab`) |
 | B03 | B | Three confirmed games (Bạn hiểu Ba Vì đến đâu, Nhìn hình đoán địa danh, Nông trại Ba Vì) + delta reward logic | Done (T01 verified on `integration/bavi-ab`) |

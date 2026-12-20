@@ -4,7 +4,7 @@ import { Badge, Button, ButtonLink, Modal, useToast } from '../../components/ui'
 import { ROUTES, VOUCHER_DEFAULT_VALIDITY_DAYS } from '../../constants';
 import { getEffectiveVoucherStatus } from '../../stores/useRewardStore';
 import type { UserVoucher, Voucher } from '../../types';
-import { formatDateVi } from '../../utils';
+import { formatDateVi, formatPublicCode } from '../../utils';
 import { DemoQrSvg } from './DemoQrSvg';
 
 interface RedeemConfirmModalProps {
@@ -30,11 +30,11 @@ export function RedeemConfirmModal({
       open={open}
       onClose={onClose}
       title="Xác nhận đổi thưởng"
-      description="Kiểm tra số dư Xu xanh và điều kiện sử dụng trước khi phát hành mã voucher mô phỏng."
+      description="Kiểm tra số dư Xu xanh và điều kiện sử dụng trước khi đổi voucher."
       size="md"
     >
       <div className="bv-confirm-voucher-box">
-        <Badge variant="simulation">Voucher mô phỏng · {voucher.id}</Badge>
+        <Badge variant="ivory">Ưu đãi Ba Vì · {voucher.id}</Badge>
         <h4>{voucher.title}</h4>
         <p className="bv-confirm-discount">{voucher.discountLabel}</p>
         <p className="bv-confirm-terms">
@@ -144,7 +144,7 @@ export function RedeemSuccessModal({
       <div className="bv-redeem-success-sheet">
         <DemoQrSvg code={userVoucher.code} />
         <h4>{userVoucher.title}</h4>
-        <p className="bv-voucher-code-pill">{userVoucher.code}</p>
+        <p className="bv-voucher-code-pill">{formatPublicCode(userVoucher.code)}</p>
         <p className="bv-confirm-terms">
           Hạn sử dụng: <strong>{formatDateVi(userVoucher.expiresAt)}</strong> · Giá trị:{' '}
           {userVoucher.discountLabel}
@@ -193,11 +193,13 @@ export function VoucherQrModal({
         ? 'Đã sử dụng'
         : 'Đã hết hạn';
 
+  const displayCode = formatPublicCode(userVoucher.code);
+
   const handleCopyCode = async () => {
     let copiedOk = false;
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(userVoucher.code);
+        await navigator.clipboard.writeText(displayCode);
         copiedOk = true;
       }
     } catch {
@@ -206,7 +208,7 @@ export function VoucherQrModal({
     if (copiedOk) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
-      showToast({ variant: 'success', title: `Đã sao chép mã ${userVoucher.code}` });
+      showToast({ variant: 'success', title: `Đã sao chép mã ${displayCode}` });
     }
   };
 
@@ -221,7 +223,7 @@ export function VoucherQrModal({
       <div className="bv-redeem-success-sheet">
         <DemoQrSvg code={userVoucher.code} />
         <div className="bv-code-copy-row">
-          <span className="bv-voucher-code-pill">{userVoucher.code}</span>
+          <span className="bv-voucher-code-pill">{displayCode}</span>
           <Button
             variant="secondary"
             size="sm"
@@ -243,11 +245,11 @@ export function VoucherQrModal({
           </div>
           <div>
             <dt>Đơn vị áp dụng</dt>
-            <dd>{userVoucher.partnerNote || 'Đối tác chương trình Ba Vì (mô phỏng)'}</dd>
+            <dd>{userVoucher.partnerNote || 'Đối tác chương trình Ba Vì (tham khảo)'}</dd>
           </div>
           <div>
             <dt>Điều kiện</dt>
-            <dd>{userVoucher.conditionText || 'Áp dụng 1 lần mỗi hóa đơn (mô phỏng)'}</dd>
+            <dd>{userVoucher.conditionText || 'Áp dụng 1 lần mỗi hóa đơn.'}</dd>
           </div>
         </dl>
       </div>
@@ -262,7 +264,7 @@ export function VoucherQrModal({
             leftIcon={<CheckCircle2 size={16} aria-hidden="true" />}
             onClick={() => onMarkUsed(userVoucher.id)}
           >
-            Xác nhận đã sử dụng tại quầy (Mô phỏng)
+            Xác nhận đã sử dụng tại quầy
           </Button>
         )}
       </div>

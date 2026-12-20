@@ -53,7 +53,7 @@ export function PassportRegistration() {
       return;
     }
     if (!acceptedTerms) {
-      setTermsError('Bạn cần đồng ý với thể lệ mô phỏng để khởi tạo hộ chiếu.');
+      setTermsError('Bạn cần đồng ý với thể lệ để khởi tạo hộ chiếu.');
       return;
     }
 
@@ -125,7 +125,7 @@ export function PassportRegistration() {
                 </dl>
 
                 <p className="bv-cover-sim-note">
-                  Phiên bản mô phỏng cục bộ (LocalStorage) · Không xác thực tài khoản thật
+                  Hộ chiếu điện tử lưu trực tiếp trên thiết bị của bạn
                 </p>
               </div>
             </div>
@@ -134,7 +134,7 @@ export function PassportRegistration() {
           {/* Registration Form */}
           <div className="bv-reg-form-card">
             <div className="bv-reg-form-header">
-              <Badge variant="simulation">Khởi tạo hồ sơ cục bộ · LocalStorage</Badge>
+              <Badge variant="ivory">Hồ sơ lưu trên thiết bị</Badge>
               <h2>Mở Hộ Chiếu Du Lịch Ba Vì</h2>
               <p>
                 Tạo hồ sơ trải nghiệm ngay trên trình duyệt để nhận danh hiệu{' '}
@@ -166,12 +166,12 @@ export function PassportRegistration() {
               />
 
               <Input
-                label="Email mô phỏng (tùy chọn · không dùng email thật)"
+                label="Email liên hệ (tùy chọn)"
                 name="demoEmail"
                 type="email"
                 autoComplete="off"
-                placeholder="demo.khach@example.invalid"
-                hint="Chỉ hiển thị cục bộ trong hồ sơ demo; không gửi ra máy chủ và không dùng để xác thực."
+                placeholder="ten@example.com"
+                hint="Lưu trên thiết bị để tiện nhận diện hồ sơ; không gửi đi máy chủ bên ngoài."
                 value={demoEmail}
                 onChange={(e) => setDemoEmail(e.target.value)}
               />
@@ -214,8 +214,8 @@ export function PassportRegistration() {
                     }}
                   />
                   <span>
-                    Tôi hiểu đây là tính năng mô phỏng lưu trên trình duyệt (LocalStorage),
-                    không thu thập dữ liệu cá nhân thật và đồng ý với thể lệ Dấu chân Ba Vì.
+                    Tôi hiểu hồ sơ và tiến trình hiện được lưu trực tiếp trên trình duyệt này và
+                    đồng ý với thể lệ Dấu chân Ba Vì.
                   </span>
                 </label>
                 {termsError && (

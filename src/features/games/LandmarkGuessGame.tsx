@@ -196,6 +196,7 @@ export function LandmarkGuessGame() {
           </div>
 
           <LandmarkSceneSvg
+            destinationId={currentQuestion.destinationId}
             sceneId={currentQuestion.sceneId}
             revealed={answered}
             clueText={currentQuestion.clueText}

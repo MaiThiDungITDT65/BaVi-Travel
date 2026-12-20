@@ -59,8 +59,8 @@ export function JourneyConsultationModal({
       if (res.storageError) {
         setStorageError(
           res.storageError === 'quota-exceeded'
-            ? 'Bộ nhớ trình duyệt đã đầy; không thể lưu bản nháp mô phỏng.'
-            : 'Không thể lưu bản nháp mô phỏng xuống LocalStorage.',
+            ? 'Bộ nhớ trình duyệt đã đầy; không thể lưu yêu cầu tư vấn.'
+            : 'Không thể lưu yêu cầu tư vấn trên thiết bị này.',
         );
       }
       return;
@@ -74,7 +74,7 @@ export function JourneyConsultationModal({
     <Modal
       open={open}
       onClose={resetAndClose}
-      title="Yêu cầu tư vấn (Mô phỏng)"
+      title="Yêu cầu tư vấn chuyến đi"
       description={`Tham khảo lịch trình ${template.id} — ${template.title}`}
       size="md"
     >
@@ -83,10 +83,10 @@ export function JourneyConsultationModal({
           <div className="journey-notice" role="status">
             <CheckCircle2 size={20} aria-hidden />
             <div>
-              <strong>Đã ghi nhận yêu cầu mô phỏng thành công.</strong>
+              <strong>Đã ghi nhận yêu cầu tư vấn trên thiết bị này.</strong>
               <p className="journey-helper" style={{ margin: '0.35rem 0 0' }}>
-                Mã bản nháp cục bộ: <code>{submittedDraft.id}</code>. Dữ liệu chỉ được lưu trên
-                trình duyệt của bạn để minh họa quy trình và <strong>không gửi ra ngoài</strong>.
+                Biểu mẫu chưa kết nối tổng đài tư vấn trực tuyến nên thông tin của bạn chỉ được lưu
+                tạm tại trình duyệt này và <strong>không gửi ra bên ngoài</strong>.
               </p>
             </div>
           </div>
@@ -112,14 +112,14 @@ export function JourneyConsultationModal({
           <div className="journey-notice journey-notice-warning" role="note">
             <AlertTriangle size={18} aria-hidden />
             <div>
-              <Badge variant="simulation">MÔ PHỎNG CỤC BỘ</Badge>{' '}
-              Biểu mẫu này chỉ kiểm tra hợp lệ và lưu bản nháp trên LocalStorage. Không có dữ liệu
-              thật nào được gửi tới máy chủ hay đối tác.
+              <Badge variant="ivory">LƯU TRÊN THIẾT BỊ</Badge>{' '}
+              Tính năng gửi yêu cầu tư vấn trực tuyến đang chuẩn bị kết nối. Thông tin bạn nhập hiện
+              chỉ được lưu trên trình duyệt này để tiện tham khảo và không gửi đi nơi khác.
             </div>
           </div>
 
           <div className="journey-field">
-            <label htmlFor="consult-name">Họ tên người liên hệ (minh họa)</label>
+            <label htmlFor="consult-name">Họ tên người liên hệ</label>
             <input
               id="consult-name"
               type="text"
@@ -131,12 +131,12 @@ export function JourneyConsultationModal({
           </div>
 
           <div className="journey-field">
-            <label htmlFor="consult-contact">Số điện thoại hoặc email minh họa</label>
+            <label htmlFor="consult-contact">Số điện thoại hoặc email</label>
             <input
               id="consult-contact"
               type="text"
               className="journey-input"
-              placeholder="VD: 0912345678 hoặc demo@example.com"
+              placeholder="VD: 0912345678 hoặc ten@example.com"
               value={phoneOrEmailDemo}
               onChange={(e) => setPhoneOrEmailDemo(e.target.value)}
             />
@@ -199,7 +199,7 @@ export function JourneyConsultationModal({
               Hủy
             </Button>
             <Button type="submit" variant="primary">
-              Gửi yêu cầu mô phỏng
+              Gửi yêu cầu tư vấn
             </Button>
           </div>
         </form>

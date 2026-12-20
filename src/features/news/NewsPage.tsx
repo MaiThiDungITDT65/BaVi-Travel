@@ -23,6 +23,7 @@ import {
   FEATURED_ARTICLE_ID,
   filterArticles,
 } from '../../data/articles';
+import { NewsPhotoCredit } from './NewsPhotoCredit';
 
 export function NewsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -222,6 +223,8 @@ export function NewsPage() {
                       category={article.category}
                       to={buildArticleDetailRoute(article.slug)}
                       imagePath={slot.src}
+                      imageAlt={slot.attribution ? slot.alt : undefined}
+                      imageCaption={<NewsPhotoCredit slot={slot} compact />}
                       mood={slot.mood}
                     />
                   );
@@ -283,6 +286,8 @@ export function NewsPage() {
                     {featuredArticle.excerpt ?? featuredArticle.body[0]}
                   </p>
 
+                  {featuredSlot.attribution && <NewsPhotoCredit slot={featuredSlot} compact />}
+
                   <div className="bv-news-featured-footer">
                     <Link
                       to={buildArticleDetailRoute(featuredArticle.slug)}
@@ -318,6 +323,8 @@ export function NewsPage() {
                       category={article.category}
                       to={buildArticleDetailRoute(article.slug)}
                       imagePath={slot.src}
+                      imageAlt={slot.attribution ? slot.alt : undefined}
+                      imageCaption={<NewsPhotoCredit slot={slot} compact />}
                       mood={slot.mood}
                     />
                   );

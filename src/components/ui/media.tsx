@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Expand, Mountain, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
-import { resolveAssetUrl, type MediaMood } from '../../config/assets';
+import { preservesImageFrame, resolveAssetUrl, type AssetAttribution, type MediaMood } from '../../config/assets';
 import { IconButton } from './primitives';
 import { Modal } from './overlays';
 
@@ -17,6 +18,9 @@ export interface MediaProps {
   posterPath?: string | null;
   variant?: MediaMood;
   aspectRatio?: MediaAspectRatio;
+  objectPosition?: string;
+  objectFit?: 'cover' | 'contain';
+  imageSize?: { width: number; height: number };
   caption?: string;
   hoverZoom?: boolean;
   showPlaceholderBadge?: boolean;
@@ -125,21 +129,30 @@ export function Media({
   posterPath,
   variant = 'forest',
   aspectRatio = 'auto',
+  objectPosition,
+  objectFit,
+  imageSize,
   caption,
   hoverZoom = false,
   showPlaceholderBadge = true,
-  placeholderText = 'ẢNH MINH HỌA TẠM · CHỜ TƯ LIỆU KHÁCH HÀNG',
+  placeholderText = 'HÌNH ẢNH ĐANG CẬP NHẬT',
   className = '',
 }: MediaProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedPath, setFailedPath] = useState<string | null>(null);
   const prefersReduced = Boolean(useReducedMotion());
   const [videoPaused, setVideoPaused] = useState(prefersReduced);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  const imgFailed = Boolean(path && failedPath === path);
   const resolvedVideo = resolveAssetUrl(videoPath);
   const resolvedPoster = resolveAssetUrl(posterPath);
   const resolvedImg = !imgFailed ? resolveAssetUrl(path) : undefined;
+  const keepFullFrame = Boolean(resolvedImg && preservesImageFrame(resolvedImg));
+  const fit = keepFullFrame ? 'contain' : objectFit;
   const ratioClass = aspectRatio !== 'auto' ? `bv-media-ratio-${aspectRatio.replace('/', '-')}` : '';
+  const naturalRatio = aspectRatio === 'auto' && imageSize
+    ? `${imageSize.width} / ${imageSize.height}`
+    : undefined;
 
   const toggleVideoPlayback = () => {
     const el = videoRef.current;
@@ -155,7 +168,8 @@ export function Media({
 
   const frame = (
     <div
-      className={`bv-media-frame ${ratioClass} ${hoverZoom ? 'bv-media-zoom' : ''} ${!caption ? className : ''}`.trim()}
+      className={`bv-media-frame ${ratioClass} ${hoverZoom && !keepFullFrame ? 'bv-media-zoom' : ''} ${!caption ? className : ''}`.trim()}
+      style={naturalRatio ? { aspectRatio: naturalRatio } : undefined}
     >
       {resolvedVideo ? (
         <>
@@ -186,14 +200,17 @@ export function Media({
           className="media"
           src={resolvedImg}
           alt={label}
+          width={imageSize?.width}
+          height={imageSize?.height}
           loading="lazy"
-          onError={() => setImgFailed(true)}
+          style={objectPosition || fit ? { objectPosition, objectFit: fit } : undefined}
+          onError={() => setFailedPath(path ?? null)}
         />
       ) : (
         <div
           className={`media landscape landscape-${variant}`}
           role="img"
-          aria-label={`Minh họa tạm: ${label}`}
+          aria-label={`Hình ảnh đang cập nhật: ${label}`}
         >
           <EditorialArtwork mood={variant} />
           {showPlaceholderBadge && (
@@ -224,8 +241,11 @@ export interface GalleryItem {
   id: string;
   label: string;
   path?: string | null;
+  objectPosition?: string;
   mood?: MediaMood;
   caption?: string;
+  imageSize?: MediaProps['imageSize'];
+  attribution?: AssetAttribution;
 }
 
 export interface ImageGalleryProps {
@@ -246,26 +266,35 @@ export function ImageGallery({
 
   if (!items.length) return null;
   const current = items[Math.min(activeIndex, items.length - 1)];
+  const naturalSize = aspectRatio === 'auto' ? current.imageSize : undefined;
+  const attribution = current.attribution;
+  const rightsLabel = attribution && ('license' in attribution ? attribution.license : 'Chờ xác nhận quyền sử dụng công khai');
 
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % items.length);
 
   return (
     <div
-      className={`bv-gallery ${className}`.trim()}
+      className={`bv-gallery ${naturalSize ? 'bv-gallery-natural' : ''} ${className}`.trim()}
+      style={naturalSize ? { maxWidth: naturalSize.width } : undefined}
       onKeyDown={(e) => {
+        if (items.length < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+        e.preventDefault();
         if (e.key === 'ArrowLeft') goPrev();
-        if (e.key === 'ArrowRight') goNext();
+        else goNext();
       }}
     >
       <div className="bv-gallery-stage">
         <Media
           label={current.label}
           path={current.path}
+          objectPosition={current.objectPosition}
           variant={current.mood ?? 'forest'}
           aspectRatio={aspectRatio}
+          imageSize={naturalSize}
+          objectFit={aspectRatio === 'auto' ? 'contain' : undefined}
         />
-        {allowLightbox && (
+        {allowLightbox && resolveAssetUrl(current.path) && (
           <div className="bv-gallery-expand">
             <IconButton
               aria-label={`Phóng to: ${current.label}`}
@@ -280,7 +309,21 @@ export function ImageGallery({
       <div className="bv-gallery-bar">
         <div className="bv-gallery-meta">
           <strong className="bv-gallery-title">{current.label}</strong>
-          {current.caption && <span className="bv-gallery-caption">{current.caption}</span>}
+          {(current.caption || attribution) && (
+            <span className="bv-gallery-caption">
+              {current.caption}
+              {attribution && (
+                <>
+                  {current.caption && ' · '}
+                  <a className="underline" href={attribution.sourceUrl}>{attribution.credit}</a>
+                  {' · '}
+                  {'licenseUrl' in attribution ? (
+                    <a className="underline" href={attribution.licenseUrl}>{rightsLabel}</a>
+                  ) : rightsLabel}
+                </>
+              )}
+            </span>
+          )}
         </div>
         {items.length > 1 && (
           <div className="bv-gallery-controls">
@@ -320,6 +363,7 @@ export function ImageGallery({
                 <Media
                   label={item.label}
                   path={item.path}
+                  objectPosition={item.objectPosition}
                   variant={item.mood ?? 'forest'}
                   aspectRatio="4/3"
                   showPlaceholderBadge={false}
@@ -330,21 +374,23 @@ export function ImageGallery({
         </div>
       )}
 
-      {allowLightbox && (
+      {allowLightbox && typeof document !== 'undefined' && createPortal(
         <Modal
           open={lightboxOpen}
           onClose={() => setLightboxOpen(false)}
           title={current.label}
-          description={current.caption}
+          description={[current.caption, attribution?.credit, rightsLabel].filter(Boolean).join(' · ') || undefined}
           size="lg"
         >
           <Media
             label={current.label}
             path={current.path}
+            objectFit="contain"
             variant={current.mood ?? 'forest'}
             aspectRatio="16/9"
           />
-        </Modal>
+        </Modal>,
+        document.body,
       )}
     </div>
   );

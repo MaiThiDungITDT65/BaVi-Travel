@@ -59,14 +59,15 @@ describe('Ba Vì News dataset & editorial helpers', () => {
     expect(filterArticles(ARTICLES, { query: 'tu-khoa-khong-co-999' })).toEqual([]);
   });
 
-  it('links only valid destinationIds and valid pending Asset Registry slots', () => {
+  it('links only valid destinationIds and valid Asset Registry slots (preserving pending slots)', () => {
     for (const article of ARTICLES) {
       expect(article.coverSlotId).toBeTruthy();
       if (article.coverSlotId) {
         const coverSlot = getArticleAssetSlot(article.coverSlotId);
         expect(coverSlot.id).toBe(article.coverSlotId);
         expect(ASSET_REGISTRY[coverSlot.id]).toBeDefined();
-        expect(coverSlot.status).toBe('pending');
+        expect(coverSlot.status).toBe('ready');
+        expect(coverSlot.src).toBeTruthy();
       }
 
       for (const destId of article.relatedDestinationIds ?? []) {
@@ -79,7 +80,13 @@ describe('Ba Vì News dataset & editorial helpers', () => {
           const mediaSlot = getArticleAssetSlot(block.slotId);
           expect(mediaSlot.id).toBe(block.slotId);
           expect(ASSET_REGISTRY[mediaSlot.id]).toBeDefined();
-          expect(mediaSlot.status).toBe('pending');
+          if (block.slotId === 'news.bai-4.video') {
+            expect(mediaSlot.status).toBe('pending');
+            expect(mediaSlot.src).toBeNull();
+          } else {
+            expect(mediaSlot.status).toBe('ready');
+            expect(mediaSlot.src).toBeTruthy();
+          }
         }
       }
     }

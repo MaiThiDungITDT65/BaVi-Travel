@@ -12,14 +12,14 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | A02 | A | Five News articles | Done |
 | A03 | A | All 30 itinerary templates and verified destination dataset | In Progress (Phase 07.1: Contracts & 30-itinerary dataset done; partner/GPS verification pending) |
 | A04 | A | Six-question planner and conditional accommodation | Done (Phase 07.3: UI, validation, conditional overnight stay & Passport consent) |
-| A05 | A | Filtering, scoring, cost, exceptions, result UI | Done (Phase 07.3: pure engine + results UI, itemized cost & exceptions; provisional sub-scoring pending approval) |
-| A06 | A | Map, save/share and consultation demo | Done (Phase 07.4: schematic GPS-pending map, LocalStorage save/reload/delete, privacy-safe share URL, simulated consultation modal) |
+| A05 | A | Filtering, scoring, cost, exceptions, result UI | Implemented through Phase 08.8. The planner opens the ranked BV01–BV30 catalog when no itinerary passes the strict filters. Manual responsive and scroll acceptance pending. Provisional sub-scoring pending approval. |
+| A06 | A | Itinerary details, save/share and consultation demo | Implemented. Phase 08.8.1 removes the route map and location chips from Journey details. LocalStorage save/reload/delete, privacy-safe share URL and simulated consultation remain available. |
 | B01 | B | Local profile + canonical reward ledger | Done (T01 verified on `integration/bavi-ab`) |
 | B02 | B | Passport, check-in, 12 stamps, memories, milestones | Done (T01 verified on `integration/bavi-ab`) |
 | B03 | B | Three confirmed games (Bạn hiểu Ba Vì đến đâu, Nhìn hình đoán địa danh, Nông trại Ba Vì) + delta reward logic | Done (T01 verified on `integration/bavi-ab`) |
 | B04 | B | Hái lộc (10 Xu/turn, max 25/day), NV20 (+250 Xu at 20 turns/day), missions & Nhiệm vụ du lịch xanh | Done (T01 verified on `integration/bavi-ab`) |
 | B05 | B | Voucher and wallet, expiry, terms | Done (T01 verified on `integration/bavi-ab`) |
-| B06 | B | Shop catalog, details, favorites | Done (T01 verified; 12/12 SVG loaded) |
-| B07 | B | Cart and demo order | Done (T01 verified on `integration/bavi-ab`) |
-| T01 | A+B | Cross-module tests and asset replacement | Done (Chrome preview QA + 111/111 unit tests; official client assets pending) |
+| B06 | B | Shop catalog, details, favorites | Done (Phase 08.7: 12/12 real product photos, 5 replacements with `Liên hệ`/`Trưng bày`, dynamic 4/6/2 counts, safe cart/favorite migration) |
+| B07 | B | Cart and demo order | Done (T01 verified; Phase 08.7 blocks adding non-purchasable contact/showcase items) |
+| T01 | A+B | Cross-module tests and asset replacement | Done (Phase 08.7: Passport grid fix, compact mobile UX + collapsible filters, 75 photos + 4 logo WebPs + 12 clean SVG stamps; 118/118 tests + 14-viewport Chrome QA; videos pending) |
 | T02 | A | Production deploy after approval | Pending |

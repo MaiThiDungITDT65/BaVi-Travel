@@ -1,24 +1,31 @@
 import { useMemo, useState } from 'react';
+import { SlidersHorizontal } from 'lucide-react';
 import {
   Badge,
   Button,
   ButtonLink,
   Container,
   EmptyState,
+  ImageGallery,
   Input,
+  Media,
+  Modal,
   PageHero,
   ProductCard,
   SectionHeading,
   Select,
   useToast,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { buildProductDetailRoute, ROUTES } from '../../constants';
 import {
   PRODUCT_CATEGORY_LABELS,
   PRODUCTS_CATALOG,
   SHOP_SHOWCASE_GROUPS,
+  SHOP_SPECIALTY_SHOWCASE,
   type ShopProduct,
   type ShopShowcaseGroupId,
+  type ShopSpecialtyShowcaseItem,
 } from '../../data/productsData';
 import { calculateCartSummary, useShopStore } from '../../stores/useShopStore';
 import type { ProductCategory } from '../../types';
@@ -57,10 +64,20 @@ function normalizeSearch(value: string): string {
 function sortProducts(list: readonly ShopProduct[], mode: SortMode): ShopProduct[] {
   const copy = [...list];
   if (mode === 'price-asc') {
-    return copy.sort((a, b) => a.price - b.price);
+    return copy.sort((a, b) => {
+      if (a.price === null && b.price === null) return a.name.localeCompare(b.name, 'vi');
+      if (a.price === null) return 1;
+      if (b.price === null) return -1;
+      return a.price - b.price;
+    });
   }
   if (mode === 'price-desc') {
-    return copy.sort((a, b) => b.price - a.price);
+    return copy.sort((a, b) => {
+      if (a.price === null && b.price === null) return a.name.localeCompare(b.name, 'vi');
+      if (a.price === null) return 1;
+      if (b.price === null) return -1;
+      return b.price - a.price;
+    });
   }
   if (mode === 'name-asc') {
     return copy.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
@@ -68,6 +85,10 @@ function sortProducts(list: readonly ShopProduct[], mode: SortMode): ShopProduct
   return copy.sort((a, b) => {
     const featDiff = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
     if (featDiff !== 0) return featDiff;
+    const purchasableDiff =
+      Number((b.availabilityMode ?? 'purchasable') === 'purchasable') -
+      Number((a.availabilityMode ?? 'purchasable') === 'purchasable');
+    if (purchasableDiff !== 0) return purchasableDiff;
     const stockDiff = Number(b.stock > 0) - Number(a.stock > 0);
     if (stockDiff !== 0) return stockDiff;
     return a.id.localeCompare(b.id);
@@ -88,6 +109,8 @@ export function ShopCatalogView() {
   const [availabilityFilter, setAvailabilityFilter] = useState<AvailabilityFilter>('all');
   const [sortMode, setSortMode] = useState<SortMode>('featured');
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [activeSpecialty, setActiveSpecialty] = useState<ShopSpecialtyShowcaseItem | null>(null);
 
   const cartSummary = calculateCartSummary(cart);
   const favoriteSet = useMemo(() => new Set(productFavorites), [productFavorites]);
@@ -104,7 +127,9 @@ export function ShopCatalogView() {
     const matching = PRODUCTS_CATALOG.filter((product) => {
       if (groupFilter !== 'all' && product.showcaseGroup !== groupFilter) return false;
       if (categoryFilter !== 'all' && product.category !== categoryFilter) return false;
-      if (availabilityFilter === 'in-stock' && product.stock <= 0) return false;
+      if (availabilityFilter === 'in-stock' && (product.stock <= 0 || (product.availabilityMode ?? 'purchasable') !== 'purchasable')) {
+        return false;
+      }
       if (availabilityFilter === 'favorites' && !favoriteSet.has(product.id)) return false;
 
       if (query) {
@@ -140,7 +165,7 @@ export function ShopCatalogView() {
       showToast({
         variant: 'success',
         title: `Đã thêm "${product.name}" vào giỏ`,
-        description: 'Xem giỏ hàng mô phỏng để chỉnh số lượng hoặc đặt đơn demo.',
+        description: 'Vào giỏ hàng để chỉnh số lượng hoặc gửi yêu cầu đặt hàng tham khảo.',
       });
       return;
     }
@@ -149,7 +174,7 @@ export function ShopCatalogView() {
       showToast({
         variant: 'warning',
         title: 'Sản phẩm tạm hết hàng',
-        description: `"${product.name}" hiện có tồn kho mô phỏng bằng 0.`,
+        description: `"${product.name}" hiện tạm hết hàng.`,
       });
       return;
     }
@@ -157,8 +182,8 @@ export function ShopCatalogView() {
     if (res.error === 'exceeds-stock') {
       showToast({
         variant: 'warning',
-        title: 'Đã đạt giới hạn tồn kho mô phỏng',
-        description: `"${product.name}" chỉ còn tối đa ${res.maxStock ?? product.stock} sản phẩm trong kho mô phỏng.`,
+        title: 'Đã đạt số lượng tối đa',
+        description: `"${product.name}" hiện còn tối đa ${res.maxStock ?? product.stock} sản phẩm.`,
       });
       return;
     }
@@ -176,7 +201,7 @@ export function ShopCatalogView() {
       showToast({
         variant: 'warning',
         title: 'Không thể lưu yêu thích',
-        description: 'Vui lòng kiểm tra dung lượng LocalStorage của trình duyệt.',
+        description: 'Vui lòng kiểm tra dung lượng bộ nhớ trên thiết bị.',
       });
       return;
     }
@@ -186,30 +211,37 @@ export function ShopCatalogView() {
     });
   };
 
-  const renderProductCard = (product: ShopProduct) => (
-    <ProductCard
-      key={product.id}
-      name={product.name}
-      producer={product.producer ?? 'Đơn vị Ba Vì (mô phỏng)'}
-      price={product.price}
-      category={PRODUCT_CATEGORY_LABELS[product.category]}
-      inStock={product.stock > 0}
-      to={buildProductDetailRoute(product.slug)}
-      imagePath={product.image_url}
-      mood={product.mood}
-      isFavorite={favoriteSet.has(product.id)}
-      onToggleFavorite={() => handleToggleFavorite(product)}
-      onAddToCart={() => handleQuickAdd(product)}
-      isSimulation={product.isSimulation}
-    />
-  );
+  const renderProductCard = (product: ShopProduct) => {
+    const mode = product.availabilityMode ?? 'purchasable';
+    return (
+      <ProductCard
+        key={product.id}
+        name={product.name}
+        producer={product.producer ?? 'Cơ sở sản xuất Ba Vì'}
+        price={product.price}
+        priceLabel="Liên hệ"
+        category={PRODUCT_CATEGORY_LABELS[product.category]}
+        inStock={product.stock > 0}
+        availabilityMode={mode}
+        to={buildProductDetailRoute(product.slug)}
+        imagePath={product.image_url}
+        objectPosition={product.imageObjectPosition}
+        mood={product.mood}
+        isFavorite={favoriteSet.has(product.id)}
+        onToggleFavorite={() => handleToggleFavorite(product)}
+        onAddToCart={mode === 'purchasable' ? () => handleQuickAdd(product) : undefined}
+        isSimulation={product.isSimulation}
+      />
+    );
+  };
 
   return (
     <>
       <PageHero
         eyebrow="TINH HOA BA VÌ"
         title="Sản vật địa phương & Gian hàng xanh"
-        description="Khám phá đặc sản sữa Ba Vì, nông sản Ba Trại và tinh hoa thủ công bản địa. Giá bán, tồn kho và giỏ hàng trong bản này được mô phỏng hoàn toàn trên trình duyệt."
+        description="Khám phá đặc sản sữa Ba Vì, nông sản Ba Trại và tinh hoa thủ công bản địa. Giá bán hiển thị mang tính tham khảo."
+        backgroundImage={ASSET_REGISTRY['shop.hero'].src}
         mood="craft"
       />
       <ShopSubNav />
@@ -218,16 +250,15 @@ export function ShopCatalogView() {
         <div className="bv-shop-stack">
           <div className="bv-shop-panel bv-shop-panel--muted bv-shop-notice">
             <div className="bv-shop-notice-copy">
-              <strong>Danh mục trưng bày & đặt đơn mô phỏng (B06–B07)</strong>
+              <strong>Gian hàng trưng bày sản vật Ba Vì</strong>
               <p>
-                Hình ảnh hiện là khung mẫu chờ dữ liệu chính thức từ khách hàng; toàn bộ đơn vị cung
-                cấp, mức giá VNĐ tham khảo và giỏ hàng chỉ lưu cục bộ trong trình duyệt, không thu
-                tiền hay kết nối giao hàng thật.
+                Giá bán và số lượng hiển thị mang tính tham khảo. Tính năng thanh toán trực tuyến
+                đang được hoàn thiện; đơn đặt hàng hiện chỉ được ghi nhận trên thiết bị của bạn.
               </p>
             </div>
             <div className="bv-shop-detail-actions">
               <Badge variant="sunflower" size="md">
-                {PRODUCTS_CATALOG.length} sản phẩm mẫu
+                {PRODUCTS_CATALOG.length} sản vật giới thiệu
               </Badge>
               {cartSummary.itemCount > 0 ? (
                 <ButtonLink to={ROUTES.CART} variant="primary" size="sm">
@@ -240,7 +271,7 @@ export function ShopCatalogView() {
           {lastStorageError ? (
             <div className="bv-shop-error-banner" role="alert">
               <strong>Bộ nhớ trình duyệt đang bị giới hạn ({lastStorageError}).</strong> Một số thao
-              tác lưu giỏ hàng hoặc yêu thích không thể ghi xuống LocalStorage.{' '}
+              tác lưu giỏ hàng hoặc yêu thích chưa được ghi nhận.{' '}
               <button
                 type="button"
                 onClick={clearStorageError}
@@ -269,7 +300,7 @@ export function ShopCatalogView() {
                 <span className="bv-shop-group-tab-eyebrow">TOÀN BỘ GIAN HÀNG</span>
                 <span className="bv-shop-group-tab-title">Tất cả 3 nhóm sản vật</span>
                 <span className="bv-shop-group-tab-meta">
-                  {PRODUCTS_CATALOG.length} sản phẩm mô phỏng
+                  {PRODUCTS_CATALOG.length} sản vật
                 </span>
               </button>
 
@@ -294,13 +325,36 @@ export function ShopCatalogView() {
           </section>
 
           <div className="bv-shop-panel">
-            <div className="bv-shop-controls">
-              <Input
-                label="Tìm kiếm sản vật"
-                placeholder="Bánh sữa, chè Ba Trại, thổ cẩm..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+            <div className="bv-shop-mobile-search-row">
+              <div className="bv-shop-search-wrap">
+                <Input
+                  label="Tìm kiếm sản vật"
+                  placeholder="Bánh sữa, chè Ba Trại, miến dong..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+              <button
+                type="button"
+                className={`bv-mobile-filter-toggle ${mobileFiltersOpen ? 'is-open' : ''}`}
+                aria-expanded={mobileFiltersOpen}
+                aria-controls="shop-filter-collapsible"
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
+              >
+                <SlidersHorizontal size={16} aria-hidden />
+                <span>Bộ lọc</span>
+                {(categoryFilter !== 'all' || availabilityFilter !== 'all' || sortMode !== 'featured') && (
+                  <span className="bv-mobile-filter-count">
+                    {[categoryFilter !== 'all', availabilityFilter !== 'all', sortMode !== 'featured'].filter(Boolean).length}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            <div
+              id="shop-filter-collapsible"
+              className={`bv-shop-controls bv-shop-filter-collapsible ${mobileFiltersOpen ? 'is-open' : ''}`}
+            >
               <Select
                 label="Phân loại"
                 options={CATEGORY_OPTIONS}
@@ -340,7 +394,7 @@ export function ShopCatalogView() {
               }
             >
               Thử xóa bớt từ khóa tìm kiếm hoặc chuyển bộ lọc về Tất cả sản vật để xem đầy đủ 12 sản
-              phẩm mô phỏng.
+              vật Ba Vì.
             </EmptyState>
           ) : isDefaultBrowseView ? (
             SHOP_SHOWCASE_GROUPS.map((group) => {
@@ -361,7 +415,7 @@ export function ShopCatalogView() {
               <div className="bv-shop-results-bar">
                 <p className="bv-shop-results-count">
                   Đang hiển thị <strong>{filteredProducts.length}</strong> /{' '}
-                  {PRODUCTS_CATALOG.length} sản phẩm mô phỏng
+                  {PRODUCTS_CATALOG.length} sản vật
                 </p>
                 <Button variant="ghost" size="sm" onClick={handleResetFilters}>
                   Quay lại 3 nhóm trưng bày
@@ -370,8 +424,66 @@ export function ShopCatalogView() {
               <div className="bv-catalog-grid">{filteredProducts.map(renderProductCard)}</div>
             </section>
           )}
+
+          <section className="bv-shop-group-section bv-shop-specialty-strip" aria-label="Khám phá sản vật bản địa">
+            <SectionHeading
+              eyebrow="TƯ LIỆU SẢN VẬT ĐỊA PHƯƠNG"
+              title="Khám phá sản vật bản địa"
+              description="Bộ ảnh tư liệu giới thiệu thêm đặc sản, nông sản và văn hóa thủ công truyền thống vùng núi Tản."
+            />
+            <div className="bv-specialty-showcase-grid">
+              {SHOP_SPECIALTY_SHOWCASE.map((item) => {
+                const leadPhoto = item.galleryItems[0];
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="bv-specialty-tile"
+                    onClick={() => setActiveSpecialty(item)}
+                  >
+                    <div className="bv-specialty-tile-media">
+                      <Media
+                        label={leadPhoto?.label ?? item.title}
+                        path={leadPhoto?.path}
+                        variant={item.mood}
+                        aspectRatio="4/3"
+                        hoverZoom
+                      />
+                      {item.galleryItems.length > 1 && (
+                        <span className="bv-specialty-count">
+                          {item.galleryItems.length} ảnh
+                        </span>
+                      )}
+                    </div>
+                    <div className="bv-specialty-tile-body">
+                      <span className="eyebrow">{item.groupLabel}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                      <small>{item.note}</small>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </Container>
+
+      <Modal
+        open={Boolean(activeSpecialty)}
+        onClose={() => setActiveSpecialty(null)}
+        title={activeSpecialty?.title ?? 'Sản vật địa phương'}
+        description={activeSpecialty?.description}
+        size="lg"
+      >
+        {activeSpecialty && (
+          <ImageGallery
+            items={activeSpecialty.galleryItems}
+            aspectRatio="16/9"
+            allowLightbox={false}
+          />
+        )}
+      </Modal>
     </>
   );
 }

@@ -62,7 +62,14 @@ export function DauChanSubNav() {
                 className={`bv-dc-subnav-link ${active ? 'is-active' : ''}`}
               >
                 <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>{item.label}</span>
+                <span className="bv-dc-subnav-label bv-dc-subnav-label-desktop">{item.label}</span>
+                <span className="bv-dc-subnav-label bv-dc-subnav-label-mobile">
+                  {item.id === 'passport'
+                    ? 'Hộ chiếu'
+                    : item.id === 'lucky-tree'
+                      ? 'Hái lộc'
+                      : item.label}
+                </span>
               </Link>
             );
           })}

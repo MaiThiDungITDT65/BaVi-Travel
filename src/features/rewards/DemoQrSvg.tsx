@@ -1,3 +1,5 @@
+import { formatPublicCode } from '../../utils';
+
 interface DemoQrSvgProps {
   code: string;
   size?: number;
@@ -34,6 +36,8 @@ export function DemoQrSvg({ code, size = 148 }: DemoQrSvgProps) {
     }
   }
 
+  const displayCode = formatPublicCode(code);
+
   return (
     <div className="bv-demo-qr-box">
       <svg
@@ -41,7 +45,7 @@ export function DemoQrSvg({ code, size = 148 }: DemoQrSvgProps) {
         height={size}
         viewBox={`0 0 ${gridSize + 2} ${gridSize + 2}`}
         role="img"
-        aria-label={`Mã QR mô phỏng cho voucher ${code}`}
+        aria-label={`Mã QR minh họa cho voucher ${displayCode}`}
         className="bv-demo-qr-svg"
       >
         <rect width={gridSize + 2} height={gridSize + 2} fill="#FFFFFF" />
@@ -69,7 +73,7 @@ export function DemoQrSvg({ code, size = 148 }: DemoQrSvgProps) {
           />
         ))}
       </svg>
-      <p className="bv-demo-qr-label">MÃ QR MÔ PHỎNG · KHÔNG GIÁ TRỊ THANH TOÁN THẬT</p>
+      <p className="bv-demo-qr-label">MÃ QR THAM KHẢO · ÁP DỤNG KHI ĐỐI TÁC XÁC NHẬN</p>
     </div>
   );
 }

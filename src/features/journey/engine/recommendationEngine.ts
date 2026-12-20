@@ -11,7 +11,7 @@ import type {
   JourneyWeatherRule,
   TravelPreferences,
 } from '../../../types';
-import { isDestinationId, normalizeTripDurationSpec } from '../../../utils';
+import { formatTripDuration, formatVnd, isDestinationId, normalizeTripDurationSpec } from '../../../utils';
 import {
   estimateJourneyCost,
   toTravelCostContract,
@@ -41,6 +41,7 @@ export interface HardFilterResult {
   rejectionReasons: string[];
   pendingConfirmations: string[];
   rejectedByBudget: boolean;
+  onlyBudgetOrDurationMismatch: boolean;
 }
 
 export interface MandatoryRequirementsInput {
@@ -71,9 +72,21 @@ export interface EnhancedJourneyRecommendation extends JourneyRecommendation {
   weatherRules: JourneyWeatherRule[];
 }
 
+export interface JourneyFallback {
+  ranked: Array<{
+    template: ItineraryTemplate;
+    matchReasons: string[];
+    unmetConditions: string[];
+    pendingConfirmations: string[];
+    isRelativeMatch: boolean;
+  }>;
+  hasRelativeMatches: boolean;
+}
+
 export interface JourneyRecommendationResult {
   validation: JourneyValidationResult;
   recommendations: EnhancedJourneyRecommendation[];
+  fallback: JourneyFallback | null;
   exceptions: JourneyExceptionMessage[];
   /** Always false until sub-scoring is approved by client. */
   showMatchPercentage: false;
@@ -129,9 +142,14 @@ export function evaluateHardFilters(
     normalizedDuration = normalizeTripDurationSpec(preferences.duration, preferences.durationSpec);
   } catch {
     rejectionReasons.push('Thời lượng chuyến đi không hợp lệ.');
-    return { status: 'ineligible', rejectionReasons, pendingConfirmations, rejectedByBudget };
+    return {
+      status: 'ineligible', rejectionReasons, pendingConfirmations, rejectedByBudget,
+      onlyBudgetOrDurationMismatch: false,
+    };
   }
 
+  const rejectedByDuration =
+    normalizedDuration.days <= 4 && template.duration.preset !== normalizedDuration.preset;
   if (normalizedDuration.days > 4) {
     // Only BV30 (4N3Đ) serves as the base frame for >4-day trips
     if (template.id !== 'BV30') {
@@ -141,8 +159,10 @@ export function evaluateHardFilters(
         `Chuyến đi ${normalizedDuration.days} ngày ${normalizedDuration.nights} đêm vượt khung BV30 — cần bổ sung điểm đến và báo giá ngày thêm.`,
       );
     }
-  } else if (template.duration.preset !== normalizedDuration.preset) {
-    rejectionReasons.push('Thời lượng lịch trình không khớp với lựa chọn của bạn.');
+  } else if (rejectedByDuration) {
+    rejectionReasons.push(
+      `Thời lượng mẫu là ${formatTripDuration(template.duration)}, bạn chọn ${formatTripDuration(normalizedDuration)}.`,
+    );
   }
 
   if (
@@ -181,8 +201,10 @@ export function evaluateHardFilters(
   if (budgetCap !== undefined) {
     if (costEstimate.knownPerPersonTotal > budgetCap) {
       rejectedByBudget = true;
+      const costLabel = costEstimate.isCompleteTotal ? 'Dự toán theo lựa chọn' : 'Phần chi phí đã biết';
+      const overage = formatVnd(costEstimate.knownPerPersonTotal - budgetCap, 'đ');
       rejectionReasons.push(
-        `Chi phí dự kiến (${costEstimate.knownPerPersonTotal.toLocaleString('vi-VN')}đ/người) vượt trần ngân sách (${budgetCap.toLocaleString('vi-VN')}đ/người).`,
+        `${costLabel} vượt trần ngân sách ${overage}/người.`,
       );
     } else if (!costEstimate.isCompleteTotal) {
       pendingConfirmations.push(
@@ -240,14 +262,15 @@ export function evaluateHardFilters(
       }
     }
   }
-  if (
+  const mandatoryTransportUnconfirmed = Boolean(
     mandatory?.transport &&
     mandatory.transport !== 'suggest' &&
     template.defaultTransport !== mandatory.transport &&
-    !(template.allowedTransports ?? []).includes(mandatory.transport as ItineraryTemplate['defaultTransport'])
-  ) {
+    !(template.allowedTransports ?? []).includes(mandatory.transport as ItineraryTemplate['defaultTransport']),
+  );
+  if (mandatoryTransportUnconfirmed) {
     pendingConfirmations.push(
-      `Chưa xác nhận lịch trình hỗ trợ phương tiện bắt buộc (${mandatory.transport}); đang giữ ở trạng thái cần xác nhận.`,
+      `Chưa xác nhận lịch trình hỗ trợ phương tiện bắt buộc (${mandatory?.transport}); đang giữ ở trạng thái cần xác nhận.`,
     );
   }
   if (
@@ -287,6 +310,9 @@ export function evaluateHardFilters(
       rejectionReasons,
       pendingConfirmations,
       rejectedByBudget,
+      onlyBudgetOrDurationMismatch:
+        !mandatoryTransportUnconfirmed &&
+        rejectionReasons.length === Number(rejectedByBudget) + Number(rejectedByDuration),
     };
   }
 
@@ -295,6 +321,7 @@ export function evaluateHardFilters(
     rejectionReasons: [],
     pendingConfirmations,
     rejectedByBudget: false,
+    onlyBudgetOrDurationMismatch: false,
   };
 }
 
@@ -531,6 +558,71 @@ function toItineraryContract(
   };
 }
 
+type EvaluatedTemplate = {
+  template: ItineraryTemplate;
+  filter: HardFilterResult;
+  costEstimate: JourneyCostEstimate;
+};
+
+// These limits only control the wording for reference cards after a strict no-match.
+const MAX_RELATIVE_BUDGET_OVERAGE_RATIO = 0.1;
+const MAX_RELATIVE_DURATION_GAP_DAYS = 0.5;
+
+function buildJourneyFallback(
+  rejected: EvaluatedTemplate[],
+  preferences: TravelPreferences,
+  validation: JourneyValidationResult,
+  options: RecommendJourneysOptions,
+): JourneyFallback {
+  const duration = validation.normalizedDuration;
+  const requestedDays = duration?.preset === 'half-day' ? 0.5 : duration?.days ?? 0;
+  const budgetCap = validation.budgetCapPerPerson;
+  const interests = preferences.interests.filter((interest) => interest.trim().length > 0);
+  const usesSuggestedInterests = interests.length === 0 || interests.includes('suggest');
+  const ranked = rejected.map(({ template, filter, costEstimate }) => {
+    const templateDays = template.duration.preset === 'half-day' ? 0.5 : template.duration.days;
+    const durationGap = Math.abs(requestedDays - templateDays);
+    const budgetOverage = budgetCap === undefined
+      ? 0
+      : Math.max(0, costEstimate.knownPerPersonTotal - budgetCap);
+    const score = scoreTemplate(template, preferences, costEstimate, options);
+    const isRelativeMatch =
+      filter.onlyBudgetOrDurationMismatch &&
+      (usesSuggestedInterests || template.interests.some((interest) => interests.includes(interest))) &&
+      duration?.nights === template.duration.nights &&
+      durationGap <= MAX_RELATIVE_DURATION_GAP_DAYS &&
+      (budgetCap === undefined ||
+        (costEstimate.isCompleteTotal &&
+          budgetOverage <= budgetCap * MAX_RELATIVE_BUDGET_OVERAGE_RATIO));
+
+    return {
+      template,
+      score,
+      durationGap,
+      budgetOverage,
+      isRelativeMatch,
+      unmetConditions: filter.rejectionReasons,
+      pendingConfirmations: filter.pendingConfirmations,
+    };
+  }).sort((a, b) =>
+    b.score.total - a.score.total ||
+    a.unmetConditions.length - b.unmetConditions.length ||
+    a.durationGap - b.durationGap ||
+    a.budgetOverage - b.budgetOverage ||
+    a.template.id.localeCompare(b.template.id),
+  );
+
+  // The canonical dataset is unique. Custom engine callers can pass the same ID twice.
+  const seen = new Set<string>();
+  const entries: JourneyFallback['ranked'] = [];
+  for (const { template, score, unmetConditions, pendingConfirmations, isRelativeMatch } of ranked) {
+    if (seen.has(template.id)) continue;
+    seen.add(template.id);
+    entries.push({ template, matchReasons: score.matchReasons, unmetConditions, pendingConfirmations, isRelativeMatch });
+  }
+  return { ranked: entries, hasRelativeMatches: entries.some((entry) => entry.isRelativeMatch) };
+}
+
 /**
  * Pure offline rule-based Journey recommendation engine.
  * Hard-filters strictly before scoring, ranks deterministically (max 3 results, never pads),
@@ -548,6 +640,7 @@ export function recommendJourneys(
     return {
       validation,
       recommendations: [],
+      fallback: null,
       exceptions,
       showMatchPercentage: false,
       provisionalScoringNotice: PROVISIONAL_SUBSCORING_NOTICE,
@@ -557,12 +650,8 @@ export function recommendJourneys(
   }
 
   const templates = options.templates ?? ITINERARY_TEMPLATES;
-  const candidates: Array<{
-    template: ItineraryTemplate;
-    filter: HardFilterResult;
-    costEstimate: JourneyCostEstimate;
-    score: JourneyScore;
-  }> = [];
+  const candidates: Array<EvaluatedTemplate & { score: JourneyScore }> = [];
+  const rejected: EvaluatedTemplate[] = [];
 
   let rejectedCount = 0;
   let hadBudgetRejection = false;
@@ -572,6 +661,7 @@ export function recommendJourneys(
     const filter = evaluateHardFilters(template, preferences, costEstimate, options.mandatory);
 
     if (filter.status === 'ineligible') {
+      rejected.push({ template, filter, costEstimate });
       rejectedCount += 1;
       if (filter.rejectedByBudget) {
         hadBudgetRejection = true;
@@ -627,6 +717,9 @@ export function recommendJourneys(
   return {
     validation,
     recommendations,
+    fallback: candidates.length === 0
+      ? buildJourneyFallback(rejected, preferences, validation, options)
+      : null,
     exceptions,
     showMatchPercentage: false,
     provisionalScoringNotice: PROVISIONAL_SUBSCORING_NOTICE,

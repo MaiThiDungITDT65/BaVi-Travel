@@ -108,7 +108,7 @@ export function CheckInWizardModal({
       if (res.duplicate) {
         setStepError('Bạn đã nhận dấu mộc tại địa điểm này rồi. Không cộng trùng Xu check-in.');
       } else {
-        setStepError('Không thể lưu check-in vào LocalStorage. Vui lòng kiểm tra dung lượng bộ nhớ.');
+        setStepError('Không thể lưu check-in trên thiết bị. Vui lòng kiểm tra dung lượng bộ nhớ.');
       }
       return;
     }
@@ -194,7 +194,7 @@ export function CheckInWizardModal({
       suggestion,
     });
     if (!res.ok) {
-      setFeedbackError('Không thể lưu phản hồi vào LocalStorage.');
+      setFeedbackError('Không thể lưu phản hồi trên thiết bị này.');
       return;
     }
 
@@ -216,12 +216,12 @@ export function CheckInWizardModal({
       open={open}
       onClose={onClose}
       title="Check-in nhận dấu mộc Ba Vì"
-      description="Quy trình mô phỏng 4 bước tại điểm đến (LocalStorage · không xác thực vị trí GPS thật)."
+      description="Quy trình 4 bước ghi nhận dấu mộc tại điểm đến (lưu trên thiết bị, chưa xác thực GPS)."
       size="lg"
     >
       <div className="bv-wizard">
         <div className="bv-wizard-head">
-          <Badge variant="simulation">Check-in QR mô phỏng · Không xác thực vị trí thực tế</Badge>
+          <Badge variant="ivory">Ghi nhận trên thiết bị · Chưa xác thực GPS</Badge>
           <ol className="bv-wizard-steps" aria-label="Tiến trình 4 bước check-in">
             {stepLabels.map((label, idx) => {
               const stepNum = (idx + 1) as WizardStep;
@@ -242,7 +242,7 @@ export function CheckInWizardModal({
         {/* STEP 1 */}
         {step === 1 && (
           <form className="bv-modal-form" onSubmit={handleConfirmCheckIn}>
-            <div className="bv-method-switch" role="group" aria-label="Phương thức check-in mô phỏng">
+            <div className="bv-method-switch" role="group" aria-label="Phương thức check-in">
               <button
                 type="button"
                 aria-pressed={method === 'alt-code-demo'}
@@ -252,7 +252,7 @@ export function CheckInWizardModal({
                   setStepError(null);
                 }}
               >
-                Nhập mã thay thế (BAVI-P01..P12)
+                Nhập mã điểm đến (BAVI-P01..P12)
               </button>
               <button
                 type="button"
@@ -263,14 +263,14 @@ export function CheckInWizardModal({
                   setStepError(null);
                 }}
               >
-                Mô phỏng quét QR tại điểm
+                Chọn điểm quét mã QR
               </button>
             </div>
 
             {method === 'alt-code-demo' ? (
               <div className="bv-code-panel">
                 <Input
-                  label="Mã điểm check-in mô phỏng"
+                  label="Mã điểm check-in"
                   name="demoCheckInCode"
                   placeholder="Ví dụ: BAVI-P01 hoặc P01"
                   value={codeInput}
@@ -307,7 +307,7 @@ export function CheckInWizardModal({
                 <div className="bv-qr-frame">
                   <QrCode size={44} strokeWidth={1.3} aria-hidden="true" />
                   <p>
-                    Khung mô phỏng camera quét mã QR tại điểm{' '}
+                    Khung quét mã QR tại điểm{' '}
                     <strong>{STAMP_DETAILS_BY_ID[selectedStampId].destinationName}</strong>
                   </p>
                 </div>

@@ -82,7 +82,7 @@ export function EditProfileModal({ open, onClose, profile }: EditProfileModalPro
       open={open}
       onClose={onClose}
       title="Chỉnh sửa hồ sơ hộ chiếu"
-      description="Cập nhật thông tin cá nhân mô phỏng lưu trên trình duyệt của bạn."
+      description="Cập nhật thông tin hồ sơ lưu trên thiết bị của bạn."
       size="lg"
     >
       <form className="bv-modal-form" onSubmit={handleSubmit} noValidate>
@@ -107,11 +107,11 @@ export function EditProfileModal({ open, onClose, profile }: EditProfileModalPro
         />
 
         <Input
-          label="Email mô phỏng (tùy chọn · không dùng email thật)"
+          label="Email liên hệ (tùy chọn)"
           name="editDemoEmail"
           type="email"
           autoComplete="off"
-          placeholder="demo.khach@example.invalid"
+          placeholder="ten@example.com"
           value={demoEmail}
           onChange={(e) => setDemoEmail(e.target.value)}
         />
@@ -176,7 +176,7 @@ export function SharePassportModal({
   const [copied, setCopied] = useState(false);
 
   const summaryText = [
-    `HỘ CHIẾU BA VÌ (Bản mô phỏng cục bộ)`,
+    `HỘ CHIẾU BA VÌ`,
     `Chủ hộ chiếu: ${profile.displayName}`,
     `Mã hộ chiếu: ${profile.passportCode ?? 'BV-000001'}`,
     `Danh hiệu: ${levelTitle}`,
@@ -238,7 +238,7 @@ export function SharePassportModal({
     >
       <div className="bv-share-card">
         <div className="bv-share-card-head">
-          <Badge variant="simulation">Bản tóm tắt mô phỏng cục bộ</Badge>
+          <Badge variant="ivory">Bản tóm tắt hộ chiếu</Badge>
           <span className="bv-share-code">{profile.passportCode ?? 'BV-000001'}</span>
         </div>
         <h3>{profile.displayName}</h3>
@@ -289,7 +289,7 @@ export function ResetProfileModal({ open, onClose }: ResetProfileModalProps) {
     onClose();
     showToast({
       variant: 'info',
-      title: 'Đã đặt lại hồ sơ mô phỏng',
+      title: 'Đã đặt lại hộ chiếu',
       description: 'Hồ sơ và ví Xu xanh cục bộ trên trình duyệt này đã được làm mới.',
     });
   };
@@ -298,7 +298,7 @@ export function ResetProfileModal({ open, onClose }: ResetProfileModalProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Đặt lại hồ sơ mô phỏng?"
+      title="Đặt lại hộ chiếu?"
       description="Thao tác này chỉ xóa hồ sơ, ví Xu xanh và trạng thái Dấu chân Ba Vì trên trình duyệt hiện tại."
       size="sm"
     >

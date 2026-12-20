@@ -16,6 +16,7 @@ export interface ExploreGalleryEntry {
   id: string;
   label: string;
   caption: string;
+  path?: string | null;
   mood: MediaMood;
 }
 
@@ -344,7 +345,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Cảnh quan thác nước, suối tự nhiên và cây xanh rợp bóng.',
       'Điểm dừng tích hợp dấu mộc Hộ chiếu P04 (Sơn thủy hữu tình).',
     ],
-    experiences: ['Tản bộ ngắm thác nước và suối rừng', 'Nghỉ ngơi thư giãn giữa thiên nhiên', 'Check-in mô phỏng nhận dấu mộc P04'],
+    experiences: ['Tản bộ ngắm thác nước và suối rừng', 'Nghỉ ngơi thư giãn giữa thiên nhiên', 'Check-in nhận dấu mộc P04'],
     facilities: ['Khuôn viên cảnh quan sinh thái suối thác'],
     suitableFor: ['Gia đình', 'Cặp đôi', 'Nhóm bạn thích không gian sinh thái'],
     needsConfirmation: ['Khu vực hoạt động khi trời mưa', 'Giá vé và giờ mở cửa cập nhật theo mùa'],
@@ -864,6 +865,223 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
   },
 };
 
+/**
+ * Verified client photography mapped per canonical destination ID (D01–D20).
+ * Keeps unconfirmed slots (`D02`, `D03`, `D16`, `D19`) on curated editorial fallback artwork.
+ */
+const DESTINATION_GALLERY_MEDIA: Partial<
+  Record<DestinationId, ReadonlyArray<{ path: string; label?: string; caption?: string }>>
+> = {
+  D01: [
+    {
+      path: 'assets/images/destinations/vuon-quoc-gia-ba-vi.webp',
+      caption: 'Biển mây và cánh rừng đại ngàn nhìn từ đỉnh núi trong Vườn quốc gia Ba Vì.',
+    },
+    {
+      path: 'assets/images/news/bai-4-img-2.jpg',
+      caption: 'Cung đường xuyên rừng uốn lượn bên trong Vườn quốc gia Ba Vì.',
+    },
+    {
+      path: 'assets/images/news/bai-1-img-4.png',
+      caption: 'Những tầng mây trắng đan xen cùng sắc xanh núi rừng Ba Vì.',
+    },
+  ],
+  D02: [
+    {
+      path: 'assets/images/destinations/rung-thong-cot-400m.jpg',
+      caption: 'Rừng thông tại khu vực cốt 400 m thuộc Vườn quốc gia Ba Vì (Nguồn ảnh: Cùng Phượt).',
+    },
+  ],
+  D03: [
+    {
+      path: 'assets/images/destinations/rung-hoa-da-quy.jpg',
+      caption: 'Đường hoa dã quỳ nở rộ vào mùa thu tại Vườn quốc gia Ba Vì (Nguồn ảnh: Vườn quốc gia Ba Vì).',
+    },
+    {
+      path: 'assets/images/destinations/rung-hoa-da-quy-02.jpg',
+      caption: 'Du khách tham quan và chụp ảnh mùa hoa dã quỳ (Nguồn ảnh: Vườn quốc gia Ba Vì).',
+    },
+  ],
+  D04: [
+    {
+      path: 'assets/images/destinations/nha-tho-co.jpg',
+      caption: 'Dấu tích tường đá rêu phong của Nhà thờ cổ giữa rừng thông Ba Vì.',
+    },
+    {
+      path: 'assets/images/destinations/nha-tho-co-02.avif',
+      caption: 'Góc nhìn kiến trúc cổ kính phủ xanh giữa không gian núi rừng.',
+    },
+  ],
+  D05: [
+    {
+      path: 'assets/images/destinations/thien-son-suoi-nga.webp',
+      caption: 'Thác nước và cảnh quan núi rừng tại Thiên Sơn – Suối Ngà.',
+    },
+  ],
+  D06: [
+    {
+      path: 'assets/images/destinations/khoang-xanh-suoi-tien.webp',
+      caption: 'Không gian thác suối tự nhiên tại Khoang Xanh – Suối Tiên.',
+    },
+  ],
+  D07: [
+    {
+      path: 'assets/images/destinations/ao-vua.webp',
+      caption: 'Cảnh quan vui chơi và thiên nhiên tại Khu du lịch Ao Vua.',
+    },
+  ],
+  D08: [
+    {
+      path: 'assets/images/destinations/ho-suoi-hai.jpg',
+      caption: 'Mặt hồ Suối Hai rộng lớn với các đảo xanh dưới chân núi Ba Vì.',
+    },
+  ],
+  D09: [
+    {
+      path: 'assets/images/destinations/k9-da-chong.webp',
+      caption: 'Không gian di tích lịch sử K9 – Đá Chông giữa rừng cây xanh mát.',
+    },
+    {
+      path: 'assets/images/destinations/k9-da-chong-02.jpg',
+      caption: 'Góc nhìn cảnh quan bên trong Khu di tích K9 – Đá Chông.',
+    },
+  ],
+  D10: [
+    {
+      path: 'assets/images/destinations/den-thuong.jpg',
+      caption: 'Cổng đền Thượng giữa rừng trên núi Tản Viên.',
+    },
+    {
+      path: 'assets/images/destinations/den-thuong-02.jpg',
+      caption: 'Ngôi đền tựa vách núi đá giữa không gian đại ngàn Ba Vì.',
+    },
+  ],
+  D11: [
+    {
+      path: 'assets/images/destinations/den-trung.jpg',
+      caption: 'Kiến trúc cổ kính tại Đền Trung trên sườn núi Ba Vì.',
+    },
+    {
+      path: 'assets/images/destinations/den-trung-02.jpg',
+      caption: 'Không gian thờ tự uy nghiêm giữa rừng cây tại Đền Trung.',
+    },
+  ],
+  D12: [
+    {
+      path: 'assets/images/destinations/den-ha.webp',
+      caption: 'Sân và điện thờ tại Đền Hạ.',
+    },
+    {
+      path: 'assets/images/destinations/den-ha-02.jpg',
+      caption: 'Lễ hội tại khuôn viên Đền Hạ dưới chân núi Tản.',
+    },
+  ],
+  D13: [
+    {
+      path: 'assets/images/destinations/doi-che-ba-trai.jpg',
+      caption: 'Những triền chè xanh uốn lượn tại Đồi chè Ba Trại.',
+    },
+    {
+      path: 'assets/images/destinations/doi-che-ba-trai-02.jpg',
+      caption: 'Góc nhìn toàn cảnh vùng đồi chè xanh mướt Ba Trại.',
+    },
+    {
+      path: 'assets/images/destinations/hai-che-thuong-tra.jpg',
+      caption: 'Trải nghiệm hái chè và thưởng trà cùng người dân địa phương.',
+    },
+  ],
+  D14: [
+    {
+      path: 'assets/images/destinations/ban-mien.jpg',
+      caption: 'Không gian cộng đồng và văn hóa người Dao tại Bản Miền.',
+    },
+    {
+      path: 'assets/images/news/bai-4-img-3.jpg',
+      caption: 'Du khách tìm hiểu nghề thuốc Nam truyền thống của đồng bào Dao tại Bản Miền.',
+    },
+  ],
+  D15: [
+    {
+      path: 'assets/images/destinations/trang-trai-bo-sua.jpg',
+      caption: 'Đàn bò trên đồng cỏ tại nhóm trang trại bò sữa Ba Vì (cần xác nhận cơ sở cụ thể).',
+    },
+  ],
+  D16: [
+    {
+      path: 'assets/images/destinations/nong-trai-trai-nghiem.webp',
+      caption: 'Hoạt động trải nghiệm bắt cá tại nông trại tham khảo ở Ba Vì (không phải xác nhận đối tác · Nguồn ảnh: Kim Thoa / Người Đưa Tin).',
+    },
+  ],
+  D17: [
+    {
+      path: 'assets/images/destinations/cam-trai-da-ngoai.jpg',
+      caption: 'Không gian cắm trại và dã ngoại giữa thiên nhiên Ba Vì.',
+    },
+    {
+      path: 'assets/images/destinations/cam-trai-da-ngoai-02.jpg',
+      caption: 'Hoạt động dã ngoại ngoài trời dành cho nhóm bạn và gia đình.',
+    },
+  ],
+  D18: [
+    {
+      path: 'assets/images/destinations/tam-la-thuoc-nguoi-dao.jpg',
+      caption: 'Bản sắc văn hóa cộng đồng người Dao gắn với trải nghiệm tắm lá thuốc cổ truyền.',
+    },
+    {
+      path: 'assets/images/shop/duoc-lieu-ba-vi-01.jpg',
+      caption: 'Sản phẩm lá tắm thảo dược truyền thống người Dao (cần xác nhận cơ sở cụ thể).',
+    },
+    {
+      path: 'assets/images/shop/duoc-lieu-ba-vi-02.jpg',
+      caption: 'Công đoạn sơ chế thảo dược truyền thống của đồng bào Dao.',
+    },
+  ],
+  D19: [
+    {
+      path: 'assets/images/destinations/co-so-gioi-thieu-dac-san.jpg',
+      caption: 'Ảnh trưng bày đặc sản Ba Vì tại sự kiện OCOP (không phải ảnh mặt tiền cơ sở · Nguồn ảnh: COBOVAMILK / Cổng TTĐT xã Suối Hai).',
+    },
+    {
+      path: 'assets/images/shop/con-bo-vang-ba-vi-ocop.jpg',
+      caption: 'Gian trưng bày sản phẩm sữa OCOP Ba Vì tham khảo tại sự kiện (Nguồn ảnh: COBOVAMILK / Cổng TTĐT xã Suối Hai).',
+    },
+  ],
+  D20: [
+    {
+      path: 'assets/images/destinations/resort-sinh-thai.webp',
+      caption: 'Không gian nghỉ dưỡng sinh thái tại vùng đồi núi Ba Vì (cần xác nhận cơ sở cụ thể).',
+    },
+    {
+      path: 'assets/images/destinations/melia-ba-vi.webp',
+      caption: 'Hình ảnh tham khảo khu nghỉ dưỡng giữa rừng Ba Vì (cần xác nhận đối tác).',
+    },
+    {
+      path: 'assets/images/destinations/melia-ba-vi-02.webp',
+      caption: 'Cảnh quan lưu trú sinh thái tham khảo (cần xác nhận đối tác).',
+    },
+    {
+      path: 'assets/images/destinations/homestay-villa.avif',
+      caption: 'Không gian homestay và villa sân vườn tham khảo tại Ba Vì.',
+    },
+    {
+      path: 'assets/images/destinations/homestay-villa-02.jpg',
+      caption: 'Góc lưu trú homestay/villa dành cho gia đình và nhóm bạn.',
+    },
+    {
+      path: 'assets/images/destinations/homestay-villa-03.avif',
+      caption: 'Thiết kế lưu trú gần gũi với thiên nhiên Ba Vì.',
+    },
+    {
+      path: 'assets/images/destinations/resort-sinh-thai-02.jpg',
+      caption: 'Không gian nghỉ dưỡng xanh tham khảo tại Ba Vì.',
+    },
+    {
+      path: 'assets/images/destinations/resort-sinh-thai-03.jpg',
+      caption: 'Hồ bơi ngoài trời khu nghỉ dưỡng tham khảo (cần xác nhận cơ sở cụ thể).',
+    },
+  ],
+};
+
 export const EXPLORE_DESTINATIONS: readonly ExploreDestination[] = DESTINATION_REGISTRY.map(
   (identity) => {
     const seed = DESTINATION_SEEDS[identity.id];
@@ -908,12 +1126,37 @@ export const EXPLORE_DESTINATIONS: readonly ExploreDestination[] = DESTINATION_R
       ctaLabel: seed.ctaLabel,
       mood: seed.mood,
       assetSlotId: slot.id,
-      galleryItems: seed.galleryCaptions.map((caption, idx) => ({
-        id: `${identity.id}-gallery-${idx + 1}`,
-        label: `${identity.name} — Ảnh minh họa 0${idx + 1}`,
-        caption,
-        mood: seed.mood,
-      })),
+      galleryItems: (() => {
+        const mediaEntries = DESTINATION_GALLERY_MEDIA[identity.id];
+        const photos = (mediaEntries ?? []).map((entry, idx) => ({
+          id: `${identity.id}-gallery-${idx + 1}`,
+          label: entry.label ?? `${identity.name} — Ảnh 0${idx + 1}`,
+          caption: entry.caption ?? seed.galleryCaptions[idx] ?? seed.shortIntro,
+          path: entry.path,
+          mood: seed.mood,
+        }));
+        const coverIndex = photos.findIndex((photo) => photo.path === slot.src);
+        if (coverIndex > 0) {
+          const [cover] = photos.splice(coverIndex, 1);
+          photos.unshift(cover);
+        } else if (slot.src && coverIndex === -1) {
+          photos.unshift({
+            id: `${identity.id}-cover`,
+            label: slot.alt,
+            caption: seed.shortIntro,
+            path: slot.src,
+            mood: seed.mood,
+          });
+        }
+        if (photos.length) return photos;
+        return seed.galleryCaptions.map((caption, idx) => ({
+          id: `${identity.id}-gallery-${idx + 1}`,
+          label: `${identity.name} — Ảnh minh họa 0${idx + 1}`,
+          caption,
+          path: null,
+          mood: seed.mood,
+        }));
+      })(),
       highlights: seed.highlights,
       needsConfirmation: seed.needsConfirmation,
       feeNote: seed.feeNote,

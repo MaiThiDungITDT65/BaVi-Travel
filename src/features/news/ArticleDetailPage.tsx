@@ -8,6 +8,7 @@ import {
   ButtonLink,
   Container,
   EmptyState,
+  ImageGallery,
   Media,
   PageHero,
   SectionHeading,
@@ -21,6 +22,7 @@ import {
 } from '../../data/articles';
 import { CATEGORY_LABELS, EXPLORE_DESTINATION_BY_ID } from '../../data/destinations';
 import type { ArticleBlock } from '../../types';
+import { NewsPhotoCredit } from './NewsPhotoCredit';
 
 export function ArticleDetailPage() {
   const { slugOrId } = useParams<{ slugOrId: string }>();
@@ -76,6 +78,18 @@ export function ArticleDetailPage() {
   }
 
   const coverSlot = getArticleAssetSlot(article.coverSlotId);
+  const firstBlock = article.blocks?.[0];
+  const dedupeLeadFigure = Boolean(
+    firstBlock &&
+      firstBlock.type === 'figure' &&
+      coverSlot.src &&
+      getArticleAssetSlot(firstBlock.slotId).src === coverSlot.src,
+  );
+  const coverCaption =
+    dedupeLeadFigure && firstBlock?.type === 'figure'
+      ? firstBlock.caption
+      : (coverSlot.caption ?? coverSlot.alt);
+  const visibleBlocks = dedupeLeadFigure ? article.blocks?.slice(1) : article.blocks;
   const headings = getArticleHeadings(article);
   const relatedArticles = getRelatedArticles(article.id, 3);
   const relatedDestinations = (article.relatedDestinationIds ?? [])
@@ -119,15 +133,25 @@ export function ArticleDetailPage() {
 
       case 'figure': {
         const slot = getArticleAssetSlot(block.slotId);
+        if (!slot.src) return null;
         return (
-          <figure key={`${block.slotId}-${index}`} className="bv-article-figure">
+          <figure
+            key={`${block.slotId}-${index}`}
+            className="bv-article-figure"
+            style={{ maxWidth: slot.imageSize?.width }}
+          >
             <Media
               label={block.alt}
               path={slot.src}
               variant={block.mood ?? slot.mood}
-              aspectRatio="16/9"
+              aspectRatio={slot.imageSize ? 'auto' : '16/9'}
+              imageSize={slot.imageSize}
+              objectFit="contain"
             />
-            <figcaption>{block.caption}</figcaption>
+            <figcaption>
+              {block.caption}
+              <NewsPhotoCredit slot={slot} />
+            </figcaption>
           </figure>
         );
       }
@@ -184,7 +208,7 @@ export function ArticleDetailPage() {
           1. ARTICLE HEADER & COVER STAGE
          ===================================================================== */}
       <header className="bv-article-header">
-        <Container className="bv-article-header-inner">
+        <Container className="bv-article-reading">
           <Breadcrumb
             items={[
               { label: 'Trang chủ', to: ROUTES.HOME },
@@ -215,16 +239,20 @@ export function ArticleDetailPage() {
               ))}
             </div>
           )}
-        </Container>
-
-        <Container size="wide" className="bv-article-cover-wrap">
-          <Media
-            label={coverSlot.alt}
-            path={coverSlot.src}
-            variant={coverSlot.mood}
-            aspectRatio="16/9"
-            caption={coverSlot.alt}
+          <ImageGallery
+            key={article.id}
+            className="bv-article-cover"
+            items={[{
+              id: coverSlot.id,
+              label: coverSlot.alt,
+              path: coverSlot.src,
+              mood: coverSlot.mood,
+              caption: coverCaption,
+              imageSize: coverSlot.imageSize,
+            }]}
+            aspectRatio={coverSlot.imageSize ? 'auto' : '16/9'}
           />
+          <NewsPhotoCredit slot={coverSlot} />
         </Container>
       </header>
 
@@ -232,7 +260,7 @@ export function ArticleDetailPage() {
           2. READING COLUMN & OPTIONAL TABLE OF CONTENTS
          ===================================================================== */}
       <section className="bv-article-body-section">
-        <Container>
+        <Container className="bv-article-reading">
           <div className="bv-article-column">
             {headings.length >= 3 && (
               <nav aria-label="Mục lục bài viết" className="bv-article-toc">
@@ -255,8 +283,8 @@ export function ArticleDetailPage() {
             )}
 
             <div className="bv-article-prose">
-              {article.blocks && article.blocks.length > 0
-                ? article.blocks.map((block, index) => renderBlock(block, index))
+              {visibleBlocks && visibleBlocks.length > 0
+                ? visibleBlocks.map((block, index) => renderBlock(block, index))
                 : article.body.map((paragraph, index) => (
                     <p key={index} className="bv-article-paragraph">
                       {paragraph}
@@ -343,6 +371,8 @@ export function ArticleDetailPage() {
                     category={item.category}
                     to={buildArticleDetailRoute(item.slug)}
                     imagePath={slot.src}
+                    imageAlt={slot.attribution ? slot.alt : undefined}
+                    imageCaption={<NewsPhotoCredit slot={slot} compact />}
                     mood={slot.mood}
                   />
                 );

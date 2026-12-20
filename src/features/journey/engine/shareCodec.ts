@@ -367,7 +367,7 @@ export function validateConsultationDraftInput(
 
   const contact = input.phoneOrEmailDemo.trim().replace(/\s+/g, '');
   if (!contact) {
-    errors.push({ field: 'phoneOrEmailDemo', message: 'Vui lòng nhập số điện thoại hoặc email minh họa.' });
+    errors.push({ field: 'phoneOrEmailDemo', message: 'Vui lòng nhập số điện thoại hoặc email liên hệ.' });
   } else if (!VN_PHONE_PATTERN.test(contact) && !EMAIL_PATTERN.test(contact)) {
     errors.push({
       field: 'phoneOrEmailDemo',

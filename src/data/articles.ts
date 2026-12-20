@@ -1,3 +1,4 @@
+import { BAI_3_LIBRARY_PHOTO, BAI_4_SUNSET_PHOTO } from '../config/assets';
 import type { Article, ArticleBlock, ArticleCategory } from '../types';
 import { normalizeVietnameseText } from './destinations';
 
@@ -53,8 +54,8 @@ const BAI_1_BLOCKS: ArticleBlock[] = [
   {
     type: 'figure',
     slotId: 'news.bai-1.img-2',
-    alt: 'Du khách ghi lại khoảnh khắc bình minh trên đỉnh núi',
-    caption: 'Khoảnh khắc mặt trời ló dạng giữa biển mây là trải nghiệm được nhiều du khách mong đợi.',
+    alt: 'Du khách ghi hình khung cảnh thung lũng mờ sương',
+    caption: 'Du khách ghi hình thung lũng mờ sương. Nguồn ảnh: VTV Times.',
     mood: 'forest',
   },
   { type: 'heading', id: 'hang-nghin-du-khach-len-nui', text: 'Hàng nghìn du khách lên núi từ tờ mờ sáng' },
@@ -172,7 +173,7 @@ const BAI_2_BLOCKS: ArticleBlock[] = [
     type: 'figure',
     slotId: 'news.bai-2.img-2',
     alt: 'Du khách trải nghiệm hái chè cùng người dân địa phương',
-    caption: 'Du lịch gắn với hoạt động sản xuất nông nghiệp góp phần tạo nên những trải nghiệm đặc trưng của Ba Vì.',
+    caption: 'Du lịch gắn với hoạt động sản xuất nông nghiệp góp phần tạo nên những trải nghiệm đặc trưng của Ba Vì. Nguồn ảnh: Znews.',
     mood: 'tea',
   },
   { type: 'heading', id: 'huong-toi-du-lich-xanh-ben-vung', text: 'Hướng tới điểm đến du lịch xanh và bền vững' },
@@ -199,7 +200,7 @@ const BAI_3_BLOCKS: ArticleBlock[] = [
     type: 'figure',
     slotId: 'news.bai-3.img-1',
     alt: 'Toàn cảnh Trường THCS Tản Đà nhìn từ trên cao',
-    caption: 'Ngôi trường mang dáng hình một chiếc du thuyền giữa những cánh đồng lúa dưới chân núi Ba Vì.',
+    caption: 'Ngôi trường mang dáng hình một chiếc du thuyền giữa những cánh đồng lúa dưới chân núi Ba Vì. Nguồn ảnh: VnExpress.',
     mood: 'lake',
   },
   { type: 'heading', id: 'diem-nhan-kien-truc-nui-tan', text: 'Điểm nhấn kiến trúc giữa miền quê núi Tản' },
@@ -219,7 +220,7 @@ const BAI_3_BLOCKS: ArticleBlock[] = [
     type: 'figure',
     slotId: 'news.bai-3.img-2',
     alt: 'Hệ thống cầu thang ngoài trời kết nối các khối nhà',
-    caption: 'Những lối đi đan xen cùng khoảng xanh tạo nên nét kiến trúc đặc trưng của ngôi trường.',
+    caption: 'Những lối đi đan xen cùng khoảng xanh tạo nên nét kiến trúc đặc trưng của ngôi trường. Nguồn ảnh: VnExpress.',
     mood: 'craft',
   },
   { type: 'heading', id: 'khong-gian-hoc-tap-hien-dai', text: 'Không gian học tập hiện đại, gần gũi với thiên nhiên' },
@@ -238,8 +239,8 @@ const BAI_3_BLOCKS: ArticleBlock[] = [
   {
     type: 'figure',
     slotId: 'news.bai-3.img-3',
-    alt: 'Không gian thư viện và phòng học chức năng của nhà trường',
-    caption: 'Các không gian học tập và sáng tạo góp phần mang đến những trải nghiệm giáo dục đa dạng cho học sinh địa phương.',
+    alt: BAI_3_LIBRARY_PHOTO.alt,
+    caption: BAI_3_LIBRARY_PHOTO.caption,
     mood: 'craft',
   },
   { type: 'heading', id: 'dien-mao-moi-duoi-chan-nui-ba-vi', text: 'Một diện mạo mới dưới chân núi Ba Vì' },
@@ -267,8 +268,8 @@ const BAI_4_BLOCKS: ArticleBlock[] = [
   {
     type: 'figure',
     slotId: 'news.bai-4.img-1',
-    alt: 'Toàn cảnh dãy núi Ba Vì nhìn từ trên cao',
-    caption: 'Không gian thiên nhiên đặc trưng của Ba Vì tạo nên dấu ấn riêng trong bức tranh phát triển phía Tây Thủ đô.',
+    alt: BAI_4_SUNSET_PHOTO.alt,
+    caption: BAI_4_SUNSET_PHOTO.caption,
     mood: 'forest',
   },
   { type: 'heading', id: 'la-phoi-xanh-phia-tay-ha-noi', text: 'Lá phổi xanh phía Tây Hà Nội' },
@@ -348,8 +349,8 @@ const BAI_5_BLOCKS: ArticleBlock[] = [
   {
     type: 'figure',
     slotId: 'news.bai-5.img-1',
-    alt: 'Toàn cảnh lễ dâng hương tại di tích đền Thượng',
-    caption: 'Đông đảo đại biểu, người dân và du khách tham dự lễ tưởng niệm Đức Thánh Tản Viên Sơn năm 2026.',
+    alt: 'Cổng đền Thượng với cờ lễ và băng rôn ghi ngày 25/01/2015',
+    caption: 'Ảnh tư liệu năm 2015 tại cổng đền Thượng, minh họa cho bài viết về lễ dâng hương năm 2026.',
     mood: 'heritage',
   },
   { type: 'heading', id: 'hanh-trinh-ve-mien-dat-thieng', text: 'Hành trình về miền đất thiêng núi Tản' },
@@ -389,7 +390,7 @@ const BAI_5_BLOCKS: ArticleBlock[] = [
     type: 'figure',
     slotId: 'news.bai-5.img-3',
     alt: 'Người dân và du khách thành kính dâng hương tại đền Thượng',
-    caption: 'Tín ngưỡng thờ Tản Viên Sơn Thánh được gìn giữ và trao truyền qua nhiều thế hệ.',
+    caption: 'Ảnh tư liệu lễ dâng hương tưởng niệm Tản Viên Sơn Thánh. Nguồn ảnh: VOV.',
     mood: 'heritage',
   },
   { type: 'heading', id: 'ket-noi-di-san-du-lich-dia-phuong', text: 'Kết nối di sản và du lịch địa phương' },

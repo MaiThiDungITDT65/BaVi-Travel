@@ -28,7 +28,53 @@
   - CLI: `lint`, `typecheck`, `test` (`111/111`), `build`, `git diff --check` **PASS**.
   - **Live Chrome verification (`fbe1671`, `ignoreCache: true`, zoom 100%, full Header state: `Khách Demo B`, `40 Xu`, `1/12` dấu mộc, yêu thích `2`, giỏ `1`):** **PASS 7/7 viewport** (`320×700`, `375×812`, `1024×768`, `1280×800`, `1366×768`, `1440×900`, `1920×1080`) — toàn bộ Brand, nav links và icon actions không bị cắt/tràn ngang; sticky `DauChanSubNav` áp sát đáy Header tại `1024×768` & `1440×900` (không còn khe hở 12px); hero cân đối; **`0` console error**, **`0` network error** (`31/31`). Đã sửa thêm `min-width: 0; flex-wrap: wrap` cho `.bv-passport-identity` / `.bv-passport-identity-copy` trong `Passport.css` khắc phục lỗi cắt chữ bên trong thẻ hộ chiếu ở `320×700`. *(Ghi nhận: `evaluate_script` bị chặn bởi policy; WebKit/Safari thực tế chưa kiểm thử).*
 
+- **Phase 08.6.1 + 08.6.2 Media, Logo, Clean Stamps & Public UI Polish (`feature/bavi-media` — `tests/assets.test.ts` + Chrome preview `/BaVi-Travel/`):**
+  - Asset registry & filesystem tests: **17/17 test files, 116/116 tests PASS** (verifying 4 branding WebPs, 12 clean SVG stamps `p01.svg`–`p12.svg` with zero `DEMO` labels, 71 integrated photos = 63 initial + 8 supplementary, `20/20` destinations ready, `30/30` journey covers ready, `5/5` Game 02 landmarks ready, `formatPublicCode()` strips `DEMO-` prefix).
+  - Live Chrome QA at **7/7 viewports** (`320×700`, `375×812`, `390×844`, `768×1024`, `1024×768`, `1440×900`, `1920×1080`):
+    - Logo & favicon: `bavi-icon.webp` HTTP `200`; `bavi-logo-header-dark-bg.webp` on transparent hero Header & Footer; `bavi-logo-header-light-bg.webp` on scrolled light Header; original colors/gradient unclipped.
+    - `20/20` destinations (`D01`–`D20`), Journey `BV14` (`nong-trai-trai-nghiem.webp`), Game 02 `5/5` real photos (including `D02` `rung-thong-cot-400m.jpg`), Shop `sp-02`/`sp-04` synced copy (fixed `ProductDetailView.tsx` to prefer `product.producer` over generic `supplier.name`), `con-bo-vang-ba-vi-ocop.jpg` gallery tile, watermarks & credits preserved: **PASS**.
+    - Passport 12 clean SVG stamps (`P01`–`P12`): HTTP `200`, `object-fit: contain`, zero `DEMO` text, unlocked full color vs muted locked preview, check-in `BAVI-P02` (+30 Xu): **PASS**.
+    - Public UI polish: redeemed voucher code displays as **`BV-V01-001`** (no `DEMO-`); zero hardcoded UI hits for `LocalStorage`, `DEMO-*`, `SKU mẫu`, `Phase 03`, `B03`–`B07`, `mô phỏng`, or `Đang phát triển`.
+    - `0` HTTP `404`s, `0` app JS console errors, `0` page-level horizontal overflow; `ShopSubNav` fits cleanly on one line at `375px` (`GIAN HÀNG TINH HOA | GIỎ HÀNG (1)`). *(Minor non-blocking notes: slight translucency on scrolled header, `ShopSubNav` internal horizontal scroll at `320px`, 1 Chrome built-in Summarizer API warning, WebKit/Safari not yet tested).*
+
+- **Phase 08.7 Responsive, Mobile UX & Shop Real Product Media (`feature/bavi-media` — `tests/assets.test.ts`, `tests/b06-b07-shop.test.ts` + single-batch Chrome QA):**
+  - Asset & Shop tests: **17/17 test files, 118/118 tests PASS** (`87` files under `public/assets/images/` = `75` photos + `12` clean SVG stamps, zero Trâm An images, `12/12` real product photos, `7` purchasable + `5` `contact`/`showcase` with `price: null`, dynamic `4/6/2` group counts, safe migration of both raw and `StorageEnvelope` v1 persisted carts/favorites stripping retired `sp-07/08/10/11/12` while preserving `sp-01` & old order history).
+  - Single-batch Chrome QA across **14 viewports** (`320 / 375 / 390 / 414 / 600 / 768 / 900 / 1024 / 1100 / 1200 / 1280 / 1366 / 1440 / 1920px`):
+    - Passport critical fix (`#/dau-chan/ho-chieu` with existing profile): CSS Grid layout prevents narrow column collapse across all 14 widths; KPI strip adapts `4` (`≥1024px`) → `2×2` (`375–900px`) → `1` (`320px`). **PASS**.
+    - Shop `12/12` real photos (zero `shop-demo` SVG requests), `be-nui-ba-vi-green-su-kien.avif` HTTP `200` framed with `center bottom`, dynamic `4/6/2` counts, detail pages hide stepper/checkout for `contact`/`showcase`. **PASS**.
+    - Fixed `StorageEnvelope` v1 unwrapping inside `useShopStore.hydrate()` after live QA caught `validation-failed` banner on pre-08.7 browser storage, and fixed `320px` News hero CTA wrapping.
+    - Mobile `390×844` compact heroes + collapsible `"Bộ lọc"` toggles on Explore & Shop, `0` HTTP `404`s, `0` JS console errors. **PASS**. *(Pending: videos `home.hero.videoSrc` & `news.bai-4.video`, WebKit/Safari real device).*
+
+- **Phase 08.7.1 Final Mobile UI Polish (`feature/bavi-media`):** Dấu chân subnav uses five fixed equal tabs at `≤767px` (icon above normal-case label, no internal horizontal scroll/fade); Shop subnav uses two equal tabs at the same breakpoint. Passport retains the local-storage notice, has a full-width primary check-in action, balanced edit/share controls, a keyboard-accessible native overflow action for reset that continues to open the existing confirmation modal, and compact mobile hero/KPI/profile-detail styling. `npm run typecheck`, `npm run lint`, `npm run test` (**17/17 files, 118/118 tests**) and `npm run build` pass; `git diff --check` passes. News mobile CTA rule remains full width with normal wrapping; Shop StorageEnvelope v1 migration coverage remains passing in `tests/b06-b07-shop.test.ts`. Chrome production-preview screenshot capture was attempted after the final CSS, but this environment’s headless Chrome DPI mapping did not expose reliable CSS-pixel viewport dimensions for all requested breakpoints; **WebKit and real Safari remain unverified.**
+
+- **Detail images and responsive follow-up (baseline `ab1adfe`):**
+  - Chrome production preview at `/BaVi-Travel/` decoded real detail images on all 67 routes (12 Shop, 20 Explore, 30 Journey, 5 News). Opened a sample lightbox in each module, verified image decode and uncropped fit, and closed it with Escape. No HTTP errors or uncaught JavaScript exceptions were recorded.
+  - Captured 18 final screenshots for Passport, Shop detail, and the News CTA at `320/390/768/1024/1440/1920px`. Verified Chrome DevTools CSS emulation with `innerWidth` matching each target, page scale 1 and DPR 1. All five Dấu chân tabs fit. The checked subnavs, identity, actions, KPIs, product image, and CTA stayed within their available width. WebKit and real Safari were not tested.
+  - `typecheck`, `test` (118/118), `build`, and `git diff --check` passed. Workspace lint reported 21 `no-undef` errors in the untracked `tools/bavi-bridge/bridge.mjs`. Lint excluding that folder passed.
+
+## Phase 08.7.2 Final Fix
+
+- **CLI:** `lint`, `typecheck` and `build` passed on the first run. Vite reported a chunk over 500 kB. The full test run passed the existing 118 tests, but the new suite failed to collect because its Shop fixture omitted the default availability mode. The corrected `tests/detail-media.test.tsx` passed 6/6 in a targeted run. The full suite was run once. The final News card selector was tightened after the build to override zoom on hover.
+- **Hash entry coverage:** Node renders the real app with an initial hash and Vite base path. The six cases cover Explore D01, Journey BV01, News list/detail and archival photo, and Shop list/detail for one real cover and the pending Minh Hồng image. Network loading, browser reload, and CSS rendering require manual verification.
+- **Manual pending:** Resize Home, Explore, Journey, News, Shop and Dấu chân from 1920 to 320 CSS px, including 1024 and 768 with a vertical scrollbar. Compare document `scrollWidth` to `clientWidth`. Verify header, footer, drawers, toast placement, sticky subnavs, five Dấu chân tabs, and two Shop tabs. At 320 px check both CTA icons in Explore and the signed-in Passport.
+- **Manual pending:** Check all five News articles at 320, 390, 768, 1024 and 1440 CSS px. Check paragraph alignment, Bài 3 headline spacing, centered captions, native aspect ratios, intact watermarks on detail views and cards, Bài 5's 2015 archival caption, and Bài 4's pending video. Reload one detail per module under `/BaVi-Travel/`. Verify Minh Hồng shows the pending image in both Shop views while keeping contact-only behavior.
+- **Browser status:** The supplied Chrome report covers baseline `3b32487`. Chrome, WebKit and real Safari were not run for this fix.
+
+## Phase 08.8 Journey Recommendation Fallback
+
+- **CLI:** `lint`, `typecheck` và `build` đạt. `test` đạt 131/131 trên 19 file, gồm 7 test mới. Vite cảnh báo chunk lớn hơn 500 kB.
+- **Tự động:** `tests/journey-engine.test.ts` kiểm tra tối đa ba kết quả qua lọc, danh sách tham khảo đủ 30 ID theo điểm giảm dần, thứ tự ổn định khi đổi thứ tự đầu vào, khử ID lặp, giữ câu trả lời và consent Hộ chiếu, chênh ngân sách/thời lượng, và loại các vi phạm bắt buộc khỏi nhãn tương đối phù hợp. `tests/journey-fallback-ui.test.tsx` kiểm tra HTML của danh sách và hai nội dung hiển thị.
+- **Nghiệm thu thủ công chờ thực hiện:** So sánh một bộ câu trả lời có kết quả với hai bộ không khớp, lần lượt có và không có mẫu tương đối phù hợp. Thử bật sẵn bộ lọc thời lượng trước khi gửi, kiểm tra danh sách mở lại đủ 30 mẫu. Mở chi tiết rồi quay lại, hoặc chọn **Điều chỉnh tiêu chí**, và đối chiếu câu trả lời đã nhập.
+- **Nghiệm thu responsive chờ thực hiện:** Kiểm tra ở 320, 390, 768, 1024 và 1440 CSS px. Cuộn phải dừng ở tiêu đề danh sách dưới header. Bật giảm chuyển động để kiểm tra cuộn tức thời. Kiểm tra disclaimer chi phí, nhãn trên thẻ và điều hướng bàn phím. Chrome, WebKit và Safari thực tế chưa chạy cho Phase 08.8.
+
+## Phase 08.8.1 Journey UI Polish
+
+- **CLI:** `lint`, `typecheck`, `test` (133/133 trên 19 file) và `build` đạt. Vite cảnh báo chunk lớn hơn 500 kB.
+- **Tự động:** `tests/detail-media.test.tsx` render trực tiếp đủ BV01–BV30, đối chiếu phần tổng quan và lịch trình ngày đầu, kiểm tra chip địa điểm, sơ đồ và thông báo GPS đã biến mất, xác nhận vẫn có nút lưu và chia sẻ. Kiểm tra giới thiệu Journey chỉ nhắc lịch trình và dự toán. Test hợp đồng vẫn kiểm tra điểm dừng nội bộ và tham chiếu Explore.
+- **Nghiệm thu thủ công chờ thực hiện:** Kiểm tra bố cục và chuyển tab ngày trên hành trình nhiều ngày, các nhãn vé/cần xác nhận và luồng lưu/chia sẻ. Chrome, WebKit và Safari thực tế chưa chạy cho Phase 08.8.1.
+
 ## Module QA (Pending — do not mark PASS until implemented and executed)
+
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.
 - **Games & Nhiệm vụ du lịch xanh (B03–B04):**
   - Exactly 3 games exist (`Bạn hiểu Ba Vì đến đâu`, `Nhìn hình đoán địa danh`, `Nông trại Ba Vì`); no 4th game exists.

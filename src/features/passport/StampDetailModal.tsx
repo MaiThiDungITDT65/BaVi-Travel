@@ -4,10 +4,8 @@ import {
   CheckCircle2,
   Compass,
   Edit3,
-  Lock,
   MessageSquareHeart,
   QrCode,
-  Stamp as StampIcon,
   Star,
   Trash2,
 } from 'lucide-react';
@@ -18,6 +16,7 @@ import { usePassportStore } from '../../stores/usePassportStore';
 import type { StampId, TravelMemory } from '../../types';
 import { formatDateVi } from '../../utils';
 import { resizeMemoryPhotoToDataUrl } from './avatarUtils';
+import { StampSeal } from './StampSeal';
 
 interface StampDetailModalProps {
   open: boolean;
@@ -119,7 +118,7 @@ export function StampDetailModal({
       memoryId: editingMemoryId ?? undefined,
     });
     if (!res.ok) {
-      setMemoryError('Không thể lưu kỷ niệm vào LocalStorage.');
+      setMemoryError('Không thể lưu kỷ niệm trên thiết bị này.');
       return;
     }
 
@@ -182,9 +181,12 @@ export function StampDetailModal({
       {!checkIn ? (
         <div className="bv-stamp-detail-locked">
           <div className="bv-stamp-detail-hero is-locked">
-            <div className="bv-stamp-seal-circle is-locked">
-              <Lock size={26} aria-hidden="true" />
-            </div>
+            <StampSeal
+              stampId={stampId}
+              name={detail.stampName}
+              unlocked={false}
+              size="modal"
+            />
             <div>
               <Badge variant="outline">Chưa nhận dấu mộc</Badge>
               <h4>{detail.destinationName}</h4>
@@ -221,9 +223,12 @@ export function StampDetailModal({
       ) : (
         <div className="bv-stamp-detail-unlocked">
           <div className="bv-stamp-detail-hero is-unlocked">
-            <div className="bv-stamp-seal-circle is-unlocked">
-              <StampIcon size={28} strokeWidth={1.45} aria-hidden="true" />
-            </div>
+            <StampSeal
+              stampId={stampId}
+              name={detail.stampName}
+              unlocked
+              size="modal"
+            />
             <div>
               <div className="bv-passport-badges">
                 <Badge variant="sunflower">Đã đóng dấu</Badge>

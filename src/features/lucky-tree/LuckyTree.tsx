@@ -175,7 +175,7 @@ export function LuckyTree() {
     } else {
       showToast({
         variant: 'warning',
-        title: 'Không thể lưu phần thưởng nhiệm vụ vào LocalStorage.',
+        title: 'Không thể lưu phần thưởng nhiệm vụ trên thiết bị này.',
       });
     }
   };
@@ -266,8 +266,7 @@ export function LuckyTree() {
               <strong>
                 +{GREEN_TRAVEL_MISSION_REWARD.LUCKY_TURNS} lượt Hái lộc + Huy hiệu{' '}
                 {GREEN_TRAVEL_MISSION_REWARD.BADGE_TITLE}
-              </strong>{' '}
-              (mô phỏng).
+              </strong>.
             </p>
             {missionsState.greenBadgeUnlocked ? (
               <Badge variant="sunflower" size="md">
@@ -443,7 +442,7 @@ export function LuckyTree() {
       <PageHero
         eyebrow="HÁI LỘC BA VÌ"
         title="Hái lộc miền xanh"
-        description="Chinh phục thử thách, sưu tầm dấu mộc và mở khóa cơ hội hái lộc may mắn trên cây cổ thụ Ba Vì (mô phỏng LocalStorage)."
+        description="Chinh phục thử thách, sưu tầm dấu mộc và mở khóa cơ hội hái lộc may mắn trên cây cổ thụ Ba Vì."
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },
           { label: 'Dấu chân Ba Vì', to: ROUTES.PASSPORT },
@@ -461,8 +460,8 @@ export function LuckyTree() {
               <div className="bv-inline-alert-content">
                 <ShieldAlert size={18} aria-hidden="true" />
                 <span>
-                  Lỗi lưu trữ LocalStorage ({storageError}). Trạng thái Xu và lượt của bạn đã được
-                  giữ nguyên an toàn.
+                  Không thể lưu thay đổi trên thiết bị ({storageError}). Số dư Xu và lượt của bạn
+                  vẫn được giữ nguyên an toàn.
                 </span>
               </div>
               <Button

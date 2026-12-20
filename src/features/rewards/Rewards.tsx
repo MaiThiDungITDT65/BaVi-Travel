@@ -34,7 +34,7 @@ import {
   useRewardStore,
 } from '../../stores/useRewardStore';
 import type { UserVoucher, Voucher, VoucherCategory, VoucherId } from '../../types';
-import { formatDateVi } from '../../utils';
+import { formatDateVi, formatPublicCode } from '../../utils';
 import { DauChanSubNav } from '../passport/DauChanSubNav';
 import {
   InsufficientXuModal,
@@ -141,7 +141,7 @@ export function Rewards() {
       showToast({
         variant: 'warning',
         title: 'Chưa có Hộ chiếu Ba Vì',
-        description: 'Mở Hộ chiếu để tích Xu xanh và đổi voucher mô phỏng.',
+        description: 'Mở Hộ chiếu để tích Xu xanh và đổi voucher ưu đãi.',
       });
       return;
     }
@@ -185,12 +185,12 @@ export function Rewards() {
       } else if (res.error === 'already-redeemed') {
         showToast({ variant: 'info', title: 'Bạn đã đổi voucher này trong đợt hiện tại rồi.' });
       } else if (res.error === 'out-of-stock') {
-        showToast({ variant: 'warning', title: 'Voucher này đã hết số lượng mô phỏng.' });
+        showToast({ variant: 'warning', title: 'Voucher này tạm hết số lượng.' });
       } else {
         showToast({
           variant: 'warning',
           title: 'Không thể đổi thưởng',
-          description: 'Lỗi lưu trữ LocalStorage; số dư Xu của bạn vẫn được giữ nguyên.',
+          description: 'Không thể lưu thay đổi trên thiết bị; số dư Xu của bạn vẫn được giữ nguyên.',
         });
       }
       return;
@@ -201,7 +201,7 @@ export function Rewards() {
       showToast({
         variant: 'success',
         title: `Đổi thành công ${res.userVoucher.title}`,
-        description: `Mã voucher: ${res.userVoucher.code}`,
+        description: `Mã voucher: ${formatPublicCode(res.userVoucher.code)}`,
       });
     }
   };
@@ -214,8 +214,8 @@ export function Rewards() {
       }
       showToast({
         variant: 'success',
-        title: 'Đã xác nhận sử dụng voucher (mô phỏng)',
-        description: `${res.userVoucher.code} đã chuyển sang trạng thái Đã sử dụng.`,
+        title: 'Đã xác nhận sử dụng voucher',
+        description: `${formatPublicCode(res.userVoucher.code)} đã chuyển sang trạng thái Đã sử dụng.`,
       });
     } else if (res.error === 'expired') {
       showToast({ variant: 'warning', title: 'Voucher đã hết hạn sử dụng.' });
@@ -238,9 +238,8 @@ export function Rewards() {
       content: (
         <div>
           <p className="bv-rewards-disclaimer">
-            Danh sách bên dưới là cơ chế voucher đề xuất cho website demo. Các voucher chỉ được sử
-            dụng thực tế sau khi có thỏa thuận với đối tác. Mỗi tài khoản đổi tối đa 1 voucher cùng
-            loại trong đợt.
+            Danh sách bên dưới là các ưu đãi đề xuất trong chương trình Dấu chân Ba Vì. Mỗi tài
+            khoản đổi tối đa 1 voucher cùng loại trong đợt và áp dụng khi đối tác tham gia xác nhận.
           </p>
 
           <div className="bv-ledger-toolbar">
@@ -380,7 +379,7 @@ export function Rewards() {
                 Đã hết hạn ({walletCounts.expired})
               </button>
             </div>
-            <Badge variant="simulation">Ví voucher cục bộ · DEMO-*</Badge>
+            <Badge variant="ivory">Ví voucher cá nhân</Badge>
           </div>
 
           {filteredWallet.length === 0 ? (
@@ -393,8 +392,8 @@ export function Rewards() {
                 </Button>
               }
             >
-              Sử dụng Xu xanh tích lũy từ Hộ chiếu, Trò chơi và Hái lộc để đổi những ưu đãi mô
-              phỏng dành cho chuyến đi Ba Vì của bạn.
+              Sử dụng Xu xanh tích lũy từ Hộ chiếu, Trò chơi và Hái lộc để đổi những ưu đãi dành
+              cho chuyến đi Ba Vì của bạn.
             </EmptyState>
           ) : (
             <div className="bv-wallet-grid">
@@ -421,11 +420,11 @@ export function Rewards() {
                   )}
 
                   <div>
-                    <span className="bv-wallet-code">{voucher.code}</span>
+                    <span className="bv-wallet-code">{formatPublicCode(voucher.code)}</span>
                   </div>
 
                   <p className="bv-voucher-cond">
-                    {voucher.conditionText || 'Áp dụng theo điều kiện đối tác (mô phỏng).'}
+                    {voucher.conditionText || 'Áp dụng theo điều kiện của đối tác tham gia.'}
                   </p>
 
                   <div className="bv-wallet-dates">
@@ -453,7 +452,7 @@ export function Rewards() {
                         leftIcon={<CheckCircle2 size={15} aria-hidden="true" />}
                         onClick={() => handleMarkUsed(voucher.id)}
                       >
-                        Đánh dấu đã sử dụng (Demo)
+                        Đánh dấu đã sử dụng
                       </Button>
                     )}
                   </div>
@@ -471,13 +470,13 @@ export function Rewards() {
       <PageHero
         eyebrow="XU XANH & ĐỔI THƯỞNG"
         title="Khám phá càng nhiều, nhận quà càng lớn"
-        description="Quy đổi Xu xanh lấy ưu đãi trải nghiệm, ẩm thực, lưu trú và quà lưu niệm Ba Vì (chế độ mô phỏng LocalStorage)."
+        description="Quy đổi Xu xanh lấy ưu đãi trải nghiệm, ẩm thực, lưu trú và quà lưu niệm Ba Vì."
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },
           { label: 'Dấu chân Ba Vì', to: ROUTES.PASSPORT },
           { label: 'Đổi thưởng & Voucher' },
         ]}
-        actions={<Badge variant="simulation">20 mẫu đề xuất V01–V20 · Mô phỏng</Badge>}
+        actions={<Badge variant="sunflower">20 ưu đãi trải nghiệm</Badge>}
       />
 
       <DauChanSubNav />
@@ -489,8 +488,8 @@ export function Rewards() {
               <div className="bv-inline-alert-content">
                 <ShieldAlert size={18} aria-hidden="true" />
                 <span>
-                  Lỗi lưu trữ LocalStorage ({rewardError}). Số dư Xu và ví voucher vẫn được giữ
-                  nguyên.
+                  Không thể lưu thay đổi trên thiết bị ({rewardError}). Số dư Xu và ví voucher vẫn
+                  được giữ nguyên.
                 </span>
               </div>
               <Button variant="ghost" size="sm" onClick={clearRewardError}>
@@ -504,8 +503,8 @@ export function Rewards() {
               <div className="bv-games-summary-copy">
                 <Badge variant="simulation">Chưa có Hộ chiếu Ba Vì</Badge>
                 <p>
-                  Bạn có thể xem trước toàn bộ 20 phần quà đề xuất, hoặc mở Hộ chiếu để tích Xu xanh
-                  và đổi mã voucher mô phỏng.
+                  Bạn có thể xem trước toàn bộ 20 phần quà ưu đãi, hoặc mở Hộ chiếu để tích Xu xanh
+                  và đổi mã voucher.
                 </p>
               </div>
               <ButtonLink to={ROUTES.PASSPORT} variant="primary" size="sm">

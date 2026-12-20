@@ -74,13 +74,13 @@ describe('Phase 07.1 — Ba Vì Journey data contracts & 30-itinerary dataset', 
     }
   });
 
-  it('references only valid D01–D20 destinations, pending GPS waypoints, and pending asset slots', () => {
+  it('references only valid D01–D20 destinations, pending GPS waypoints, and valid asset slots', () => {
     for (const template of ITINERARY_TEMPLATES) {
       expect(template.coverSlotId).toBeTruthy();
       const coverSlot = getJourneyAssetSlot(template.coverSlotId);
       expect(ASSET_REGISTRY[coverSlot.id]).toBeDefined();
-      expect(coverSlot.status).toBe('pending');
-      expect(coverSlot.src).toBeNull();
+      expect(coverSlot.status).toBe('ready');
+      expect(coverSlot.src).toBeTruthy();
 
       expect(template.destinationIds.length).toBeGreaterThan(0);
       for (const destId of template.destinationIds) {
@@ -113,7 +113,8 @@ describe('Phase 07.1 — Ba Vì Journey data contracts & 30-itinerary dataset', 
       }
     }
 
-    expect(ASSET_REGISTRY['journey.hero'].status).toBe('pending');
+    expect(ASSET_REGISTRY['journey.hero'].status).toBe('ready');
+    expect(ASSET_REGISTRY['journey.hero'].src).toBeTruthy();
     expect(ASSET_REGISTRY['journey.map.placeholder'].status).toBe('pending');
   });
 

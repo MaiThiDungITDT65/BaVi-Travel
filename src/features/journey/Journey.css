@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BA VÌ JOURNEY — EDITORIAL PLANNER, SCHEMATIC MAP & ITINERARY DETAILS
+   BA VÌ JOURNEY — EDITORIAL PLANNER & ITINERARY DETAILS
    Aligned with tokens.css (Deep Forest, Natural Green, Warm Ivory, Sunflower)
    ========================================================================== */
 
@@ -451,6 +451,7 @@
 
 .journey-catalog-card {
   display: grid;
+  align-content: start;
   gap: 0.55rem;
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--border-hairline);
@@ -458,6 +459,15 @@
   text-decoration: none;
   color: inherit;
   transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.journey-catalog-comparison {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.journey-catalog-comparison p {
+  margin: 0;
 }
 
 .journey-catalog-card:hover {
@@ -534,7 +544,7 @@
 
 .journey-detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: clamp(1.5rem, 3.5vw, 2.75rem);
   align-items: start;
 }
@@ -555,6 +565,15 @@
 }
 
 /* Timeline schedule */
+.journey-schedule-day {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.bv-tabpanel > .journey-schedule-day {
+  padding-top: var(--space-4);
+}
+
 .journey-timeline {
   list-style: none;
   margin: 0;
@@ -603,92 +622,6 @@
   flex-wrap: wrap;
   gap: 0.45rem;
   align-items: center;
-}
-
-.journey-dest-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--border-strong);
-  background: var(--color-ivory);
-  color: var(--color-forest);
-  font-size: var(--text-caption);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.journey-dest-chip:hover {
-  background: var(--color-forest);
-  color: var(--color-white);
-}
-
-/* Schematic Route Map */
-.journey-map-shell {
-  position: relative;
-  border: 1px solid var(--border-hairline);
-  background: #edf1e9;
-  overflow: hidden;
-  padding: 1.25rem;
-  display: grid;
-  gap: 1rem;
-}
-
-.journey-map-canvas {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.journey-map-canvas svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.journey-map-list {
-  position: relative;
-  z-index: 1;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.65rem;
-}
-
-.journey-map-item {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 0.7rem;
-  align-items: start;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--border-hairline);
-  padding: 0.65rem 0.8rem;
-}
-
-.journey-map-pin {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  background: var(--color-forest);
-  color: var(--color-sunflower);
-  font-size: var(--text-caption);
-  font-weight: 700;
-}
-
-.journey-map-item-copy {
-  display: grid;
-  gap: 0.2rem;
-  font-size: var(--text-body-sm);
-  min-width: 0;
-}
-
-.journey-map-item-meta {
-  font-size: var(--text-caption);
-  color: var(--color-ink-muted);
 }
 
 /* Cost breakdown */
@@ -918,8 +851,7 @@
   .journey-step-btn,
   .journey-pill,
   .journey-rec-card,
-  .journey-catalog-card,
-  .journey-dest-chip {
+  .journey-catalog-card {
     transition: none;
   }
 }

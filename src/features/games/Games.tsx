@@ -91,7 +91,7 @@ function GamesHub() {
             <div className="bv-inline-alert-content">
               <ShieldAlert size={18} aria-hidden="true" />
               <span>
-                Phát hiện sự cố LocalStorage ({storageError}). Dữ liệu gốc vẫn được giữ nguyên.
+                Không thể lưu tiến trình trên thiết bị ({storageError}). Dữ liệu cũ vẫn được giữ nguyên.
               </span>
             </div>
             <Button
@@ -147,7 +147,7 @@ function GamesHub() {
         </div>
 
         <SectionHeading
-          eyebrow="TRÒ CHƠI TƯƠNG TÁC (CHÍNH THỨC)"
+          eyebrow="TRÒ CHƠI TƯƠNG TÁC"
           title="3 Thử thách khám phá Ba Vì"
           description="Thử tài am hiểu thiên nhiên, di sản và nông sản Ba Vì. Khi chơi lại đạt thành tích cao hơn, hệ thống chỉ cộng phần Xu chênh lệch và tặng +1 lượt Hái lộc khi hoàn thành lần đầu mỗi trò."
         />
@@ -207,11 +207,10 @@ function GamesHub() {
                 <Trophy size={20} aria-hidden="true" /> Lịch sử thành tích cá nhân
               </h3>
               <p>
-                Dữ liệu lưu cục bộ trên trình duyệt này (chế độ mô phỏng — chưa hỗ trợ bảng xếp
-                hạng toàn hệ thống).
+                Thành tích được lưu trực tiếp trên thiết bị này của bạn.
               </p>
             </div>
-            <Badge variant="simulation">Cục bộ · LocalStorage</Badge>
+            <Badge variant="ivory">Trên thiết bị</Badge>
           </div>
 
           <div className="bv-history-rows">
@@ -267,13 +266,13 @@ export function Games() {
       <PageHero
         eyebrow="TRÒ CHƠI BA VÌ"
         title="Thử tài am hiểu miền đất núi Tản"
-        description="Tham gia 3 trò chơi khám phá Ba Vì để tích lũy Xu xanh và mở khóa lượt Hái lộc may mắn (mô phỏng LocalStorage)."
+        description="Tham gia 3 trò chơi khám phá Ba Vì để tích lũy Xu xanh và mở khóa lượt Hái lộc may mắn."
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },
           { label: 'Dấu chân Ba Vì', to: ROUTES.PASSPORT },
           { label: 'Trò chơi' },
         ]}
-        actions={<Badge variant="simulation">Đúng 3 trò chơi chính thức</Badge>}
+        actions={<Badge variant="sunflower">3 trò chơi khám phá Ba Vì</Badge>}
       />
 
       <DauChanSubNav />

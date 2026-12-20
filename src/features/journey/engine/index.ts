@@ -40,6 +40,7 @@ export {
   type EnhancedJourneyRecommendation,
   type HardFilterResult,
   type HardFilterStatus,
+  type JourneyFallback,
   type JourneyRecommendationResult,
   type MandatoryRequirementsInput,
   type RecommendJourneysOptions,

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Compass, Heart, RotateCcw, Search, Stamp, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Compass, Heart, RotateCcw, Search, SlidersHorizontal, Stamp, X } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { TextReveal } from '../../components/motion';
 import {
@@ -53,6 +53,7 @@ export function ExplorePage() {
 
   const urlQuery = searchParams.get('q') ?? '';
   const [searchInput, setSearchInput] = useState(urlQuery);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const lastSyncedUrlQuery = useRef(urlQuery);
   const category = parseCategoryParam(searchParams.get('category'));
   const kind = parseKindParam(searchParams.get('kind'));
@@ -145,6 +146,7 @@ export function ExplorePage() {
   };
 
   const heroSlot = ASSET_REGISTRY['explore.hero'];
+  const muongSlot = ASSET_REGISTRY['explore.muong-culture'];
 
   // Curated chapter groupings matching DRAFT WEBSITE.docx without losing any IDs D01–D20
   const natureLead = EXPLORE_DESTINATION_BY_ID.D01;
@@ -295,7 +297,7 @@ export function ExplorePage() {
       <section id="explore-filters" className="bv-explore-filter-band" aria-label="Tìm kiếm và lọc điểm đến">
         <Container>
           <div className="bv-explore-filter-panel">
-            <div className="bv-explore-filter-top">
+            <div className="bv-explore-filter-mobile-row">
               <div className="bv-explore-search-field">
                 <Input
                   label="Tìm địa điểm hoặc trải nghiệm"
@@ -303,30 +305,52 @@ export function ExplorePage() {
                   type="search"
                   autoComplete="off"
                   spellCheck={false}
-                  placeholder="Ví dụ: Vườn quốc gia, Đền Thượng, dã quỳ, Bản Miền, tắm lá thuốc…"
+                  placeholder="Ví dụ: Vườn quốc gia, Đền Thượng, dã quỳ, Bản Miền…"
                   leftIcon={<Search size={16} aria-hidden />}
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                 />
               </div>
 
-              <div className="bv-explore-kind-field">
-                <Select
-                  label="Loại hình"
-                  name="explore-kind"
-                  value={kind}
-                  onChange={(e) => updateFilterParam({ kind: e.target.value })}
-                  options={[
-                    { value: 'all', label: 'Tất cả (20 mục D01–D20)' },
-                    { value: 'place', label: 'Điểm tham quan chính (D01, D05–D14)' },
-                    { value: 'sub-place', label: 'Điểm trong Vườn quốc gia (D02–D04)' },
-                    { value: 'service-group', label: 'Nhóm dịch vụ địa phương (D15–D20)' },
-                  ]}
-                />
-              </div>
+              <button
+                type="button"
+                className={`bv-mobile-filter-toggle ${mobileFiltersOpen ? 'is-open' : ''}`}
+                aria-expanded={mobileFiltersOpen}
+                aria-controls="explore-filter-collapsible"
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
+              >
+                <SlidersHorizontal size={16} aria-hidden />
+                <span>Bộ lọc</span>
+                {(category !== 'all' || kind !== 'all' || stampOnly || savedOnly) && (
+                  <span className="bv-mobile-filter-count">
+                    {[category !== 'all', kind !== 'all', stampOnly, savedOnly].filter(Boolean).length}
+                  </span>
+                )}
+              </button>
             </div>
 
-            <div className="bv-explore-filter-chips">
+            <div
+              id="explore-filter-collapsible"
+              className={`bv-explore-filter-collapsible ${mobileFiltersOpen ? 'is-open' : ''}`}
+            >
+              <div className="bv-explore-filter-top">
+                <div className="bv-explore-kind-field">
+                  <Select
+                    label="Loại hình"
+                    name="explore-kind"
+                    value={kind}
+                    onChange={(e) => updateFilterParam({ kind: e.target.value })}
+                    options={[
+                      { value: 'all', label: 'Tất cả (20 mục)' },
+                      { value: 'place', label: 'Điểm tham quan chính' },
+                      { value: 'sub-place', label: 'Điểm trong Vườn quốc gia' },
+                      { value: 'service-group', label: 'Nhóm dịch vụ địa phương' },
+                    ]}
+                  />
+                </div>
+              </div>
+
+              <div className="bv-explore-filter-chips">
               <div className="bv-chip-group" role="group" aria-label="Lọc theo nhóm khám phá">
                 <button
                   type="button"
@@ -369,6 +393,7 @@ export function ExplorePage() {
                   <span>Đã lưu ({favoriteIds.length})</span>
                 </button>
               </div>
+            </div>
             </div>
 
             <div className="bv-explore-filter-status">
@@ -563,9 +588,11 @@ export function ExplorePage() {
               <div className="bv-muong-highlight">
                 <div className="bv-muong-media">
                   <Media
-                    label={MUONG_CULTURAL_HIGHLIGHT.title}
+                    label={muongSlot.alt}
+                    path={muongSlot.src}
                     variant={MUONG_CULTURAL_HIGHLIGHT.mood}
                     aspectRatio="4/3"
+                    caption="Dệt thổ cẩm của người Mường · Ảnh tư liệu TTXVN"
                   />
                 </div>
                 <div className="bv-muong-copy">

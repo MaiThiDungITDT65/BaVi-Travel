@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowUpRight, Heart, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { MediaMood } from '../../config/assets';
@@ -99,6 +100,8 @@ export interface ArticleCardProps {
   category?: string;
   to: string;
   imagePath?: string | null;
+  imageAlt?: string;
+  imageCaption?: ReactNode;
   mood?: MediaMood;
   layout?: 'vertical' | 'featured' | 'compact';
   className?: string;
@@ -111,6 +114,8 @@ export function ArticleCard({
   category = 'Ba Vì News',
   to,
   imagePath,
+  imageAlt = title,
+  imageCaption,
   mood = 'news',
   layout = 'vertical',
   className = '',
@@ -118,15 +123,16 @@ export function ArticleCard({
   return (
     <article className={`bv-card bv-article-card bv-article-${layout} ${className}`.trim()}>
       {layout !== 'compact' && (
-        <Link to={to} className="bv-card-media-link" aria-label={title}>
-          <Media
-            label={title}
-            path={imagePath}
-            variant={mood}
-            aspectRatio={layout === 'featured' ? '16/9' : '16/10'}
-            hoverZoom
-          />
-        </Link>
+        <div className="bv-card-media-wrap">
+          <Link to={to} className="bv-card-media-link" aria-label={title}>
+            <Media
+              label={imageAlt}
+              path={imagePath}
+              variant={mood}
+              aspectRatio={layout === 'featured' ? '16/9' : '16/10'}
+            />
+          </Link>
+        </div>
       )}
       <div className="bv-card-body">
         <div className="bv-card-meta-row">
@@ -137,6 +143,7 @@ export function ArticleCard({
           <Link to={to}>{title}</Link>
         </h3>
         <p className="bv-card-desc">{excerpt}</p>
+        {imageCaption}
         <div className="bv-card-footer">
           <Link to={to} className="text-link">
             <span>Đọc bài viết</span>
@@ -154,12 +161,14 @@ export function ArticleCard({
 export interface ProductCardProps {
   name: string;
   producer: string;
-  price?: number;
+  price?: number | null;
   priceLabel?: string;
   category: string;
   inStock?: boolean;
+  availabilityMode?: 'purchasable' | 'contact' | 'showcase';
   to: string;
   imagePath?: string | null;
+  objectPosition?: string;
   mood?: MediaMood;
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
@@ -176,11 +185,13 @@ export function ProductCard({
   name,
   producer,
   price,
-  priceLabel = 'Giá tham khảo · Chờ đối tác xác nhận',
+  priceLabel = 'Liên hệ',
   category,
   inStock = true,
+  availabilityMode = 'purchasable',
   to,
   imagePath,
+  objectPosition,
   mood = 'craft',
   isFavorite = false,
   onToggleFavorite,
@@ -188,17 +199,40 @@ export function ProductCard({
   isSimulation = true,
   className = '',
 }: ProductCardProps) {
+  const isPurchasable = availabilityMode === 'purchasable';
+  const badgeLabel =
+    availabilityMode === 'showcase'
+      ? 'Trưng bày'
+      : availabilityMode === 'contact'
+        ? 'Liên hệ'
+        : inStock
+          ? 'Còn hàng'
+          : 'Hết hàng';
+  const badgeVariant =
+    availabilityMode === 'showcase'
+      ? 'ivory'
+      : availabilityMode === 'contact'
+        ? 'sunflower'
+        : inStock
+          ? 'forest'
+          : 'outline';
+
   return (
     <article className={`bv-card bv-product-card ${className}`.trim()}>
       <div className="bv-card-media-wrap">
         <Link to={to} className="bv-card-media-link" aria-label={name}>
-          <Media label={name} path={imagePath} variant={mood} aspectRatio="1/1" hoverZoom />
+          <Media
+            label={name}
+            path={imagePath}
+            objectPosition={objectPosition}
+            variant={mood}
+            aspectRatio="1/1"
+            hoverZoom
+          />
         </Link>
         <div className="bv-card-badges">
-          <Badge variant={inStock ? 'forest' : 'outline'}>
-            {inStock ? 'Còn hàng' : 'Hết hàng'}
-          </Badge>
-          {isSimulation && <Badge variant="simulation">Mô phỏng</Badge>}
+          <Badge variant={badgeVariant}>{badgeLabel}</Badge>
+          {isSimulation && isPurchasable && <Badge variant="ivory">Tham khảo</Badge>}
         </div>
         {onToggleFavorite && (
           <div className="bv-card-fav">
@@ -230,11 +264,11 @@ export function ProductCard({
         <p className="bv-product-price">
           {typeof price === 'number' ? formatVnd(price) : priceLabel}
         </p>
-        <div className="bv-product-actions">
+        <div className={`bv-product-actions ${!isPurchasable || !onAddToCart ? 'is-single' : ''}`}>
           <Link to={to} className="button button-secondary button-sm bv-product-detail-btn">
             <span>Xem chi tiết</span>
           </Link>
-          {onAddToCart && (
+          {isPurchasable && onAddToCart && (
             <Button
               variant="primary"
               size="sm"

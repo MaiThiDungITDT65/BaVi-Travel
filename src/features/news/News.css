@@ -239,6 +239,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 2.25rem);
+  align-items: stretch;
 }
 
 /* --------------------------------------------------------------------------
@@ -251,8 +252,13 @@
   border-bottom: 1px solid var(--border-hairline);
 }
 
-.bv-article-header-inner {
-  max-width: 780px;
+:is(.bv-article-page, body:has(.bv-article-page) > .bv-overlay-root) {
+  --bv-article-reading-width: 820px;
+}
+
+.bv-article-reading {
+  max-width: var(--bv-article-reading-width);
+  text-align: left;
 }
 
 .bv-article-breadcrumb {
@@ -280,6 +286,7 @@
   font-weight: 500;
   font-size: clamp(1.95rem, 4vw, 3.15rem);
   line-height: 1.14;
+  text-align: left;
   letter-spacing: var(--tracking-editorial);
   color: var(--color-forest-deep);
   margin-bottom: var(--space-5);
@@ -299,18 +306,13 @@
   margin: 0;
 }
 
-.bv-article-cover-wrap {
-  max-width: 1120px;
-}
-
 .bv-article-body-section {
   padding: clamp(2.5rem, 5vw, 4.25rem) 0;
 }
 
 .bv-article-column {
-  max-width: 740px;
-  margin-inline: auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
 }
 
@@ -397,16 +399,59 @@
 }
 
 .bv-article-figure {
-  margin: var(--space-2) 0;
+  width: 100%;
+  margin: var(--space-2) auto;
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr);
 }
 
+.bv-article-cover {
+  gap: 0;
+}
+
+body:has(.bv-article-page) > .bv-overlay-root .bv-modal-body > .bv-media-frame {
+  max-width: var(--bv-article-reading-width);
+  margin-inline: auto;
+}
+
+body:has(.bv-article-page) > .bv-overlay-root .bv-modal-body > .bv-media-frame > img.media {
+  /* The shared lightbox sets contain inline. Scale down also preserves small originals. */
+  object-fit: scale-down !important;
+}
+
+.bv-article-cover .bv-gallery-title {
+  display: none;
+}
+
+.bv-article-cover .bv-gallery-bar,
+.bv-article-figure figcaption {
+  justify-content: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  border-top: 0;
+  text-align: center;
+}
+
+.bv-article-cover .bv-gallery-caption,
 .bv-article-figure figcaption {
   font-size: var(--text-body-sm);
   color: var(--color-ink-muted);
-  border-left: 2px solid var(--color-sunflower);
-  padding-left: var(--space-3);
+}
+
+.bv-news-photo-credit:not(.bv-news-photo-credit-compact) {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.bv-news-photo-credit:not(.bv-news-photo-credit-compact) a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .bv-article-video-box {
@@ -564,6 +609,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.25rem, 2.4vw, 2rem);
+  align-items: stretch;
 }
 
 .bv-article-empty-actions {
@@ -576,6 +622,14 @@
 /* --------------------------------------------------------------------------
    5. RESPONSIVE BREAKPOINTS (320px–1920px)
    -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .bv-article-lead-group p,
+  .bv-article-prose :is(p, .bv-article-list),
+  .bv-article-source {
+    text-align: justify;
+  }
+}
+
 @media (max-width: 1023px) {
   .bv-news-featured,
   .bv-article-related-grid {
@@ -584,6 +638,16 @@
 }
 
 @media (max-width: 767px) {
+  .bv-article-headline {
+    line-height: 1.28;
+  }
+
+  .bv-news-hero-cta {
+    flex: 0 1 100%;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
   .bv-news-hero,
   .bv-article-header {
     padding-top: calc(var(--header-height-mobile) + var(--space-6));
@@ -597,15 +661,10 @@
   .bv-news-hero-cta .button,
   .bv-article-back-bar .button {
     width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding-inline: 0.9rem;
     justify-content: center;
   }
-}
-
-
-/* Listing cards show full editorial titles (no 3-line clamp) */
-.bv-news-collection-grid .bv-article-title,
-.bv-article-related-grid .bv-article-title {
-  display: block;
-  -webkit-line-clamp: unset;
-  overflow: visible;
 }

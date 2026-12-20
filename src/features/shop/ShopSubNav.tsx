@@ -35,7 +35,7 @@ export function ShopSubNav() {
               aria-current={isCartRoute ? 'page' : undefined}
             >
               <ShoppingBag size={15} aria-hidden="true" />
-              <span>Giỏ hàng mô phỏng ({summary.itemCount})</span>
+              <span>Giỏ hàng ({summary.itemCount})</span>
             </Link>
           </div>
 

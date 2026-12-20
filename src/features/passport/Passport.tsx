@@ -8,6 +8,7 @@ import {
   Edit3,
   Gift,
   Lock,
+  MoreHorizontal,
   QrCode,
   RotateCcw,
   Share2,
@@ -59,6 +60,7 @@ import { PassportRegistration } from './PassportRegistration';
 import { EditProfileModal, ResetProfileModal, SharePassportModal } from './ProfileModals';
 import { RulesView } from './RulesView';
 import { StampDetailModal } from './StampDetailModal';
+import { StampSeal } from './StampSeal';
 import './Passport.css';
 
 type LedgerFilter = 'all' | 'credit' | 'debit';
@@ -84,9 +86,9 @@ function describeStorageError(code: string): string {
     case 'validation-failed':
       return 'Phát hiện dữ liệu lưu trữ cục bộ cũ bị lỗi định dạng. Hệ thống đang dùng bản tạm an toàn và giữ nguyên dữ liệu gốc chưa ghi đè.';
     case 'unsupported-version':
-      return 'Dữ liệu LocalStorage thuộc phiên bản mới hơn ứng dụng hiện tại và chưa bị ghi đè.';
+      return 'Dữ liệu đã lưu thuộc phiên bản mới hơn ứng dụng hiện tại và chưa bị ghi đè.';
     default:
-      return 'Không thể truy cập đầy đủ LocalStorage trên trình duyệt này. Trải nghiệm đang chạy ở chế độ tạm.';
+      return 'Không thể truy cập đầy đủ bộ nhớ trình duyệt. Trải nghiệm đang chạy tạm thời.';
   }
 }
 
@@ -287,9 +289,12 @@ function PassportOverviewView() {
                   </div>
 
                   <div className="bv-stamp-seal-row">
-                    <span className={`bv-mini-seal ${unlocked ? 'is-unlocked' : ''}`} aria-hidden="true">
-                      {unlocked ? <StampIcon size={20} strokeWidth={1.5} /> : <Lock size={16} />}
-                    </span>
+                    <StampSeal
+                      stampId={sid}
+                      name={detail.stampName}
+                      unlocked={unlocked}
+                      size="grid"
+                    />
                     <div>
                       <h4>{detail.stampName}</h4>
                       <p className="bv-stamp-place">{detail.destinationName}</p>
@@ -423,7 +428,7 @@ function PassportOverviewView() {
                 <dd>{profile.passportCode ?? 'BV-000001'}</dd>
               </div>
               <div>
-                <dt>Email mô phỏng</dt>
+                <dt>Email liên hệ</dt>
                 <dd>{profile.demoEmail || 'Chưa cung cấp'}</dd>
               </div>
               <div>
@@ -496,7 +501,7 @@ function PassportOverviewView() {
                 <p>3 trò chơi chính thức tích Xu xanh và lượt Hái lộc khi hoàn thành.</p>
               </div>
               <ButtonLink to={ROUTES.GAMES} variant="secondary" size="sm">
-                Tới Trò chơi (B03)
+                Tới Trò chơi
               </ButtonLink>
             </div>
             <div className="bv-module-card">
@@ -508,16 +513,16 @@ function PassportOverviewView() {
                 </p>
               </div>
               <ButtonLink to={ROUTES.LUCKY_TREE} variant="secondary" size="sm">
-                Tới Hái lộc (B04)
+                Tới Hái lộc
               </ButtonLink>
             </div>
             <div className="bv-module-card">
               <div>
                 <h4>Đổi thưởng &amp; Voucher</h4>
-                <p>Dùng Xu xanh từ sổ cái duy nhất để đổi 20 mẫu voucher mô phỏng.</p>
+                <p>Dùng Xu xanh từ ví cá nhân để đổi ưu đãi và quà tặng từ chương trình.</p>
               </div>
               <ButtonLink to={ROUTES.REWARDS} variant="secondary" size="sm">
-                Tới Đổi thưởng (B05)
+                Tới Đổi thưởng
               </ButtonLink>
             </div>
           </div>
@@ -625,8 +630,6 @@ function PassportOverviewView() {
                   <Badge variant="sunflower">
                     Cấp {currentMilestone.level} · {currentMilestone.title}
                   </Badge>
-                  {isGoldEdition && <Badge variant="ivory">Phiên bản Vàng</Badge>}
-                  <Badge variant="simulation">Mô phỏng cục bộ</Badge>
                 </div>
                 <h2 className="bv-passport-name">{profile.displayName}</h2>
                 <p className="bv-passport-meta-line">
@@ -654,13 +657,14 @@ function PassportOverviewView() {
                     />
                   </div>
                 </div>
+                <p className="bv-passport-storage-note">Lưu trên thiết bị này</p>
               </div>
             </div>
 
             <div className="bv-passport-actions">
               <Button
                 variant="accent"
-                size="sm"
+                size="md"
                 leftIcon={<QrCode size={15} aria-hidden="true" />}
                 onClick={() => openCheckInForStamp(null)}
               >
@@ -670,10 +674,11 @@ function PassportOverviewView() {
                 <Button
                   variant="light"
                   size="sm"
+                  className="bv-passport-certificate-action"
                   leftIcon={<Award size={15} aria-hidden="true" />}
                   onClick={() => setCertificateOpen(true)}
                 >
-                  Xem chứng nhận Đại sứ
+                  Chứng nhận Đại sứ
                 </Button>
               )}
               <Button
@@ -682,7 +687,7 @@ function PassportOverviewView() {
                 leftIcon={<Edit3 size={15} aria-hidden="true" />}
                 onClick={() => setEditOpen(true)}
               >
-                Chỉnh sửa hồ sơ
+                Sửa hồ sơ
               </Button>
               <Button
                 variant="light"
@@ -690,16 +695,24 @@ function PassportOverviewView() {
                 leftIcon={<Share2 size={15} aria-hidden="true" />}
                 onClick={() => setShareOpen(true)}
               >
-                Chia sẻ hộ chiếu
+                Chia sẻ
               </Button>
-              <Button
-                variant="light"
-                size="sm"
-                leftIcon={<RotateCcw size={15} aria-hidden="true" />}
-                onClick={() => setResetOpen(true)}
-              >
-                Đặt lại mô phỏng
-              </Button>
+              <details className="bv-passport-overflow">
+                <summary aria-label="Mở thêm tùy chọn hồ sơ">
+                  <MoreHorizontal size={18} aria-hidden="true" />
+                  <span>Thêm</span>
+                </summary>
+                <div className="bv-passport-overflow-menu">
+                  <Button
+                    variant="light"
+                    size="sm"
+                    leftIcon={<RotateCcw size={15} aria-hidden="true" />}
+                    onClick={() => setResetOpen(true)}
+                  >
+                    Đặt lại hồ sơ
+                  </Button>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -740,7 +753,7 @@ function PassportOverviewView() {
               <span>Voucher còn hiệu lực</span>
             </p>
             <p className="bv-kpi-value">{activeVouchers} mã</p>
-            <p className="bv-kpi-sub">Mã DEMO cục bộ (B05)</p>
+            <p className="bv-kpi-sub">Lưu trong ví cá nhân</p>
           </div>
         </div>
 
@@ -798,12 +811,12 @@ export function Passport() {
       <PageHero
         eyebrow="DẤU CHÂN BA VÌ"
         title="Một cuốn hộ chiếu, trăm miền ký ức"
-        description="Hộ chiếu điện tử 12 dấu mộc, lưu giữ khoảnh khắc, phản hồi điểm đến và ví Xu xanh minh bạch (chế độ mô phỏng LocalStorage)."
+        description="Hộ chiếu điện tử 12 dấu mộc, lưu giữ khoảnh khắc, phản hồi điểm đến và ví Xu xanh minh bạch."
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },
           { label: 'Dấu chân Ba Vì' },
         ]}
-        actions={<Badge variant="simulation">Mô phỏng cục bộ · LocalStorage</Badge>}
+        actions={<Badge variant="sunflower">12 dấu mộc Ba Vì</Badge>}
       />
 
       <DauChanSubNav />

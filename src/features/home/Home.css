@@ -192,6 +192,9 @@
   font-size: var(--text-body-lg);
   color: var(--color-ink);
   margin-bottom: var(--space-6);
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
 }
 
 .bv-fact-plate {
@@ -270,10 +273,19 @@
   color: var(--color-forest);
 }
 
+.bv-intro-beat-two p {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+}
+
 .bv-intro-close {
   font-weight: 600;
   color: var(--color-forest);
   margin-bottom: var(--space-6);
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
 }
 
 /* 3. KHÁM PHÁ BA VÌ — ASYMMETRIC 1 + 2 MAGAZINE GRID */

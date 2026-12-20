@@ -8,6 +8,7 @@ import {
   Edit3,
   Gift,
   Lock,
+  MoreHorizontal,
   QrCode,
   RotateCcw,
   Share2,
@@ -629,8 +630,6 @@ function PassportOverviewView() {
                   <Badge variant="sunflower">
                     Cấp {currentMilestone.level} · {currentMilestone.title}
                   </Badge>
-                  {isGoldEdition && <Badge variant="ivory">Phiên bản Vàng</Badge>}
-                  <Badge variant="ivory">Lưu trên thiết bị</Badge>
                 </div>
                 <h2 className="bv-passport-name">{profile.displayName}</h2>
                 <p className="bv-passport-meta-line">
@@ -658,6 +657,7 @@ function PassportOverviewView() {
                     />
                   </div>
                 </div>
+                <p className="bv-passport-storage-note">Lưu trên thiết bị này</p>
               </div>
             </div>
 
@@ -674,6 +674,7 @@ function PassportOverviewView() {
                 <Button
                   variant="light"
                   size="sm"
+                  className="bv-passport-certificate-action"
                   leftIcon={<Award size={15} aria-hidden="true" />}
                   onClick={() => setCertificateOpen(true)}
                 >
@@ -696,14 +697,22 @@ function PassportOverviewView() {
               >
                 Chia sẻ
               </Button>
-              <Button
-                variant="light"
-                size="sm"
-                leftIcon={<RotateCcw size={15} aria-hidden="true" />}
-                onClick={() => setResetOpen(true)}
-              >
-                Đặt lại
-              </Button>
+              <details className="bv-passport-overflow">
+                <summary aria-label="Mở thêm tùy chọn hồ sơ">
+                  <MoreHorizontal size={18} aria-hidden="true" />
+                  <span>Thêm</span>
+                </summary>
+                <div className="bv-passport-overflow-menu">
+                  <Button
+                    variant="light"
+                    size="sm"
+                    leftIcon={<RotateCcw size={15} aria-hidden="true" />}
+                    onClick={() => setResetOpen(true)}
+                  >
+                    Đặt lại hồ sơ
+                  </Button>
+                </div>
+              </details>
             </div>
           </div>
         </div>

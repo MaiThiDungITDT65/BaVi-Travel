@@ -466,6 +466,12 @@
   color: rgba(248, 245, 237, 0.84);
 }
 
+.bv-passport-storage-note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-caption);
+  color: rgba(248, 245, 237, 0.76);
+}
+
 .bv-passport-progress-wrap {
   max-width: 420px;
 }
@@ -517,6 +523,54 @@
 .bv-passport-actions .button-light:hover {
   background: rgba(248, 245, 237, 0.24);
   color: var(--color-white);
+}
+
+.bv-passport-overflow {
+  position: relative;
+}
+
+.bv-passport-overflow summary {
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(248, 245, 237, 0.28);
+  border-radius: var(--radius-xs);
+  background: rgba(248, 245, 237, 0.14);
+  color: var(--color-ivory);
+  cursor: pointer;
+  font-size: var(--text-caption);
+  font-weight: 650;
+  list-style: none;
+}
+
+.bv-passport-overflow summary::-webkit-details-marker {
+  display: none;
+}
+
+.bv-passport-overflow summary:hover,
+.bv-passport-overflow[open] summary {
+  background: rgba(248, 245, 237, 0.24);
+  color: var(--color-white);
+}
+
+.bv-passport-overflow summary:focus-visible {
+  outline: 3px solid var(--focus-ring-light);
+  outline-offset: 3px;
+}
+
+.bv-passport-overflow-menu {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: calc(100% + var(--space-2));
+  min-width: max-content;
+  padding: var(--space-2);
+  border: 1px solid rgba(248, 245, 237, 0.3);
+  background: var(--color-forest-deep);
+  box-shadow: var(--shadow-md);
 }
 
 /* KPI Strip */
@@ -1687,11 +1741,92 @@
     flex-direction: column;
     align-items: flex-start;
   }
-}
 
-@media (max-width: 359px) {
-  .bv-kpi-strip {
-    grid-template-columns: 1fr;
+  .bv-passport-hero-card {
+    padding: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .bv-passport-identity {
+    flex-direction: row;
+    gap: var(--space-3);
+  }
+
+  .bv-passport-avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 1.3rem;
+  }
+
+  .bv-passport-badges {
+    margin-bottom: var(--space-1);
+  }
+
+  .bv-passport-meta-line {
+    margin-bottom: var(--space-3);
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .bv-passport-progress-wrap {
+    max-width: none;
+  }
+
+  .bv-passport-progress-track {
+    height: 6px;
+  }
+
+  .bv-passport-storage-note {
+    margin-top: var(--space-2);
+  }
+
+  .bv-passport-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .bv-passport-actions > .button,
+  .bv-passport-actions > .bv-passport-overflow {
+    width: 100%;
+  }
+
+  .bv-passport-actions > .button:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .bv-passport-actions > .bv-passport-certificate-action {
+    grid-column: 1 / -1;
+  }
+
+  .bv-passport-actions > .bv-passport-overflow {
+    grid-column: 1 / -1;
+  }
+
+  .bv-passport-actions .button {
+    justify-content: center;
+  }
+
+  .bv-passport-overflow summary {
+    width: 100%;
+  }
+
+  .bv-passport-overflow-menu {
+    width: 100%;
+  }
+
+  .bv-passport-overflow-menu .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bv-profile-dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .bv-profile-dl dd {
+    overflow-wrap: anywhere;
   }
 }
 

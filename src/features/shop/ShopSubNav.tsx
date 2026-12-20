@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { Heart, ShoppingBag, Store } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { Container } from '../../components/ui';
@@ -9,7 +8,6 @@ import './ShopSubNav.css';
 
 export function ShopSubNav() {
   const location = useLocation();
-  const navRef = useRef<HTMLElement>(null);
   const cart = useShopStore((state) => state.cart);
   const productFavorites = useShopStore((state) => state.productFavorites);
 
@@ -18,25 +16,10 @@ export function ShopSubNav() {
     location.pathname === ROUTES.CART || location.pathname.startsWith(`${ROUTES.CART}/`);
   const isCatalogRoute = !isCartRoute;
 
-  useEffect(() => {
-    const navEl = navRef.current;
-    if (!navEl || navEl.scrollWidth <= navEl.clientWidth) return;
-    const activeEl = navEl.querySelector<HTMLElement>('.bv-shop-subnav-link.is-active');
-    if (!activeEl) return;
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    activeEl.scrollIntoView({
-      behavior: prefersReduced ? 'auto' : 'smooth',
-      inline: 'center',
-      block: 'nearest',
-    });
-  }, [location.pathname]);
-
   return (
     <div className="bv-shop-subnav-wrap">
       <Container>
-        <nav ref={navRef} className="bv-shop-subnav" aria-label="Điều hướng Tinh hoa Ba Vì">
+        <nav className="bv-shop-subnav" aria-label="Điều hướng Tinh hoa Ba Vì">
           <div className="bv-shop-subnav-links">
             <Link
               to={ROUTES.SHOP}

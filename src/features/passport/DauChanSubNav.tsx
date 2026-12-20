@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BookOpen, Compass, Gift, ScrollText, Sparkles } from 'lucide-react';
 import { Container } from '../../components/ui';
@@ -47,27 +46,11 @@ const DAU_CHAN_LINKS = [
 
 export function DauChanSubNav() {
   const { pathname } = useLocation();
-  const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const navEl = navRef.current;
-    if (!navEl || navEl.scrollWidth <= navEl.clientWidth) return;
-    const activeEl = navEl.querySelector<HTMLElement>('.bv-dc-subnav-link.is-active');
-    if (!activeEl) return;
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    activeEl.scrollIntoView({
-      behavior: prefersReduced ? 'auto' : 'smooth',
-      inline: 'center',
-      block: 'nearest',
-    });
-  }, [pathname]);
 
   return (
     <div className="bv-dc-subnav-wrap">
       <Container>
-        <nav ref={navRef} aria-label="Điều hướng phân hệ Dấu chân Ba Vì" className="bv-dc-subnav">
+        <nav aria-label="Điều hướng phân hệ Dấu chân Ba Vì" className="bv-dc-subnav">
           {DAU_CHAN_LINKS.map((item) => {
             const active = item.matches(pathname);
             const Icon = item.icon;
@@ -79,7 +62,14 @@ export function DauChanSubNav() {
                 className={`bv-dc-subnav-link ${active ? 'is-active' : ''}`}
               >
                 <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>{item.label}</span>
+                <span className="bv-dc-subnav-label bv-dc-subnav-label-desktop">{item.label}</span>
+                <span className="bv-dc-subnav-label bv-dc-subnav-label-mobile">
+                  {item.id === 'passport'
+                    ? 'Hộ chiếu'
+                    : item.id === 'lucky-tree'
+                      ? 'Hái lộc'
+                      : item.label}
+                </span>
               </Link>
             );
           })}

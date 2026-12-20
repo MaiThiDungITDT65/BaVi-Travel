@@ -45,7 +45,10 @@
     - Fixed `StorageEnvelope` v1 unwrapping inside `useShopStore.hydrate()` after live QA caught `validation-failed` banner on pre-08.7 browser storage, and fixed `320px` News hero CTA wrapping.
     - Mobile `390×844` compact heroes + collapsible `"Bộ lọc"` toggles on Explore & Shop, `0` HTTP `404`s, `0` JS console errors. **PASS**. *(Pending: videos `home.hero.videoSrc` & `news.bai-4.video`, WebKit/Safari real device).*
 
+- **Phase 08.7.1 Final Mobile UI Polish (`feature/bavi-media`):** Dấu chân subnav uses five fixed equal tabs at `≤767px` (icon above normal-case label, no internal horizontal scroll/fade); Shop subnav uses two equal tabs at the same breakpoint. Passport retains the local-storage notice, has a full-width primary check-in action, balanced edit/share controls, a keyboard-accessible native overflow action for reset that continues to open the existing confirmation modal, and compact mobile hero/KPI/profile-detail styling. `npm run typecheck`, `npm run lint`, `npm run test` (**17/17 files, 118/118 tests**) and `npm run build` pass; `git diff --check` passes. News mobile CTA rule remains full width with normal wrapping; Shop StorageEnvelope v1 migration coverage remains passing in `tests/b06-b07-shop.test.ts`. Chrome production-preview screenshot capture was attempted after the final CSS, but this environment’s headless Chrome DPI mapping did not expose reliable CSS-pixel viewport dimensions for all requested breakpoints; **WebKit and real Safari remain unverified.**
+
 ## Module QA (Pending — do not mark PASS until implemented and executed)
+
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.
 - **Games & Nhiệm vụ du lịch xanh (B03–B04):**
   - Exactly 3 games exist (`Bạn hiểu Ba Vì đến đâu`, `Nhìn hình đoán địa danh`, `Nông trại Ba Vì`); no 4th game exists.

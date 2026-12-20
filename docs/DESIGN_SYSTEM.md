@@ -1,7 +1,6 @@
 # Design System — Ba Vi Travel
 
 > **Approved visual direction:** Cinematic Tourism × Premium Experience  
-> **Excluded reference:** Do NOT use `langnho.com` as a visual or layout reference.  
 > **Architecture:** CSS Custom Properties in [tokens.css](../src/styles/tokens.css), layered base resets in [global.css](../src/styles/global.css), shared UI styles in [ui.css](../src/components/ui/ui.css), layout chrome in [layout.css](../src/components/layout/layout.css).  
 > **Dev Showcase:** Available in development mode at `/#/dev/components`.
 
@@ -69,4 +68,4 @@ Backward-compatible aliases (`--forest`, `--green`, `--ivory`, `--gold`, `--ink`
 - **Navigation & Overlays:** `Tabs`, `Carousel`, `Modal`, `Drawer`, `ToastProvider`, `useToast`, `ToastItem`
 - **Forms & Feedback:** `Input`, `Select`, `EmptyState`, `Skeleton`, `LoadingState`
 
-**CSS Ownership:** Developer A owns `src/styles/tokens.css`, `src/styles/global.css`, `src/components/ui/ui.css`, and `src/components/layout/layout.css`. Developer B reuses the shared components above and scopes feature-specific CSS inside their own `src/features/<module>/` folders.
+**CSS Scoping:** Shared tokens and base layers live in `src/styles/tokens.css`, `src/styles/global.css`, `src/components/ui/ui.css`, and `src/components/layout/layout.css`. Feature-specific styles are scoped inside their own `src/features/<module>/` folders.

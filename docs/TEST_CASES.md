@@ -47,6 +47,11 @@
 
 - **Phase 08.7.1 Final Mobile UI Polish (`feature/bavi-media`):** Dấu chân subnav uses five fixed equal tabs at `≤767px` (icon above normal-case label, no internal horizontal scroll/fade); Shop subnav uses two equal tabs at the same breakpoint. Passport retains the local-storage notice, has a full-width primary check-in action, balanced edit/share controls, a keyboard-accessible native overflow action for reset that continues to open the existing confirmation modal, and compact mobile hero/KPI/profile-detail styling. `npm run typecheck`, `npm run lint`, `npm run test` (**17/17 files, 118/118 tests**) and `npm run build` pass; `git diff --check` passes. News mobile CTA rule remains full width with normal wrapping; Shop StorageEnvelope v1 migration coverage remains passing in `tests/b06-b07-shop.test.ts`. Chrome production-preview screenshot capture was attempted after the final CSS, but this environment’s headless Chrome DPI mapping did not expose reliable CSS-pixel viewport dimensions for all requested breakpoints; **WebKit and real Safari remain unverified.**
 
+- **Detail images and responsive follow-up (baseline `ab1adfe`):**
+  - Chrome production preview at `/BaVi-Travel/` decoded real detail images on all 67 routes (12 Shop, 20 Explore, 30 Journey, 5 News). Opened a sample lightbox in each module, verified image decode and uncropped fit, and closed it with Escape. No HTTP errors or uncaught JavaScript exceptions were recorded.
+  - Captured 18 final screenshots for Passport, Shop detail, and the News CTA at `320/390/768/1024/1440/1920px`. Verified Chrome DevTools CSS emulation with `innerWidth` matching each target, page scale 1 and DPR 1. All five Dấu chân tabs fit. The checked subnavs, identity, actions, KPIs, product image, and CTA stayed within their available width. WebKit and real Safari were not tested.
+  - `typecheck`, `test` (118/118), `build`, and `git diff --check` passed. Workspace lint reported 21 `no-undef` errors in the untracked `tools/bavi-bridge/bridge.mjs`. Lint excluding that folder passed.
+
 ## Module QA (Pending — do not mark PASS until implemented and executed)
 
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.

@@ -126,7 +126,11 @@ describe('B06 + B07: Tinh hoa Ba Vì, Giỏ hàng & Đặt đơn mô phỏng', (
       expect(Number.isInteger(product.price)).toBe(true);
       expect(product.price).toBeGreaterThan(0);
       expect(product.isSimulation).toBe(true);
-      expect(product.galleryItems.length).toBeGreaterThanOrEqual(3);
+    }
+    for (const product of PRODUCTS_CATALOG) {
+      expect(product.galleryItems[0]?.path).toBe(product.image_url);
+      expect(product.galleryItems.every((item) => item.path?.startsWith('assets/images/'))).toBe(true);
+      expect(new Set(product.galleryItems.map((item) => item.path)).size).toBe(product.galleryItems.length);
     }
 
     for (const product of nonPurchasable) {

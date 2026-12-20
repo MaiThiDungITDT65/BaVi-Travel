@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Expand, Mountain, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { resolveAssetUrl, type MediaMood } from '../../config/assets';
@@ -18,6 +19,7 @@ export interface MediaProps {
   variant?: MediaMood;
   aspectRatio?: MediaAspectRatio;
   objectPosition?: string;
+  objectFit?: 'cover' | 'contain';
   caption?: string;
   hoverZoom?: boolean;
   showPlaceholderBadge?: boolean;
@@ -127,6 +129,7 @@ export function Media({
   variant = 'forest',
   aspectRatio = 'auto',
   objectPosition,
+  objectFit,
   caption,
   hoverZoom = false,
   showPlaceholderBadge = true,
@@ -190,7 +193,7 @@ export function Media({
           src={resolvedImg}
           alt={label}
           loading="lazy"
-          style={objectPosition ? { objectPosition } : undefined}
+          style={objectPosition || objectFit ? { objectPosition, objectFit } : undefined}
           onError={() => setFailedPath(path ?? null)}
         />
       ) : (
@@ -259,8 +262,10 @@ export function ImageGallery({
     <div
       className={`bv-gallery ${className}`.trim()}
       onKeyDown={(e) => {
+        if (items.length < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+        e.preventDefault();
         if (e.key === 'ArrowLeft') goPrev();
-        if (e.key === 'ArrowRight') goNext();
+        else goNext();
       }}
     >
       <div className="bv-gallery-stage">
@@ -271,7 +276,7 @@ export function ImageGallery({
           variant={current.mood ?? 'forest'}
           aspectRatio={aspectRatio}
         />
-        {allowLightbox && (
+        {allowLightbox && resolveAssetUrl(current.path) && (
           <div className="bv-gallery-expand">
             <IconButton
               aria-label={`Phóng to: ${current.label}`}
@@ -326,6 +331,7 @@ export function ImageGallery({
                 <Media
                   label={item.label}
                   path={item.path}
+                  objectPosition={item.objectPosition}
                   variant={item.mood ?? 'forest'}
                   aspectRatio="4/3"
                   showPlaceholderBadge={false}
@@ -336,7 +342,7 @@ export function ImageGallery({
         </div>
       )}
 
-      {allowLightbox && (
+      {allowLightbox && typeof document !== 'undefined' && createPortal(
         <Modal
           open={lightboxOpen}
           onClose={() => setLightboxOpen(false)}
@@ -347,11 +353,12 @@ export function ImageGallery({
           <Media
             label={current.label}
             path={current.path}
-            objectPosition={current.objectPosition}
+            objectFit="contain"
             variant={current.mood ?? 'forest'}
             aspectRatio="16/9"
           />
-        </Modal>
+        </Modal>,
+        document.body,
       )}
     </div>
   );

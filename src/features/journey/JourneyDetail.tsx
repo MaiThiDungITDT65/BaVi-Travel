@@ -16,7 +16,7 @@ import {
   ButtonLink,
   Container,
   EmptyState,
-  Media,
+  ImageGallery,
   PageHero,
   Tabs,
   useToast,
@@ -338,12 +338,10 @@ export function JourneyDetail() {
             )}
 
             <div className="journey-detail-cover">
-              <Media
-                label={template.title}
-                path={coverSlot.src}
-                variant={coverSlot.mood}
+              <ImageGallery
+                key={template.id}
+                items={[{ id: coverSlot.id, label: coverSlot.alt, path: coverSlot.src, mood: coverSlot.mood }]}
                 aspectRatio="21/9"
-                placeholderText={coverSlot.recommendedSize}
               />
             </div>
 

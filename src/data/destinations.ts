@@ -1128,15 +1128,23 @@ export const EXPLORE_DESTINATIONS: readonly ExploreDestination[] = DESTINATION_R
       assetSlotId: slot.id,
       galleryItems: (() => {
         const mediaEntries = DESTINATION_GALLERY_MEDIA[identity.id];
-        if (mediaEntries && mediaEntries.length > 0) {
-          return mediaEntries.map((entry, idx) => ({
-            id: `${identity.id}-gallery-${idx + 1}`,
-            label: entry.label ?? `${identity.name} — Ảnh 0${idx + 1}`,
-            caption: entry.caption ?? seed.galleryCaptions[idx] ?? seed.shortIntro,
-            path: entry.path,
+        const photos = (mediaEntries ?? []).map((entry, idx) => ({
+          id: `${identity.id}-gallery-${idx + 1}`,
+          label: entry.label ?? `${identity.name} — Ảnh 0${idx + 1}`,
+          caption: entry.caption ?? seed.galleryCaptions[idx] ?? seed.shortIntro,
+          path: entry.path,
+          mood: seed.mood,
+        }));
+        if (slot.src && !photos.some((photo) => photo.path === slot.src)) {
+          photos.unshift({
+            id: `${identity.id}-cover`,
+            label: slot.alt,
+            caption: seed.shortIntro,
+            path: slot.src,
             mood: seed.mood,
-          }));
+          });
         }
+        if (photos.length) return photos;
         return seed.galleryCaptions.map((caption, idx) => ({
           id: `${identity.id}-gallery-${idx + 1}`,
           label: `${identity.name} — Ảnh minh họa 0${idx + 1}`,

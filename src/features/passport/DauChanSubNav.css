@@ -64,6 +64,10 @@
 }
 
 @media (max-width: 767px) {
+  .bv-dc-subnav-wrap > .container {
+    padding-inline: var(--space-2);
+  }
+
   .bv-dc-subnav {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -107,6 +111,12 @@
 @media (min-width: 768px) {
   .bv-dc-subnav-label-mobile {
     display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .bv-dc-subnav-link {
+    padding-inline: 0.6rem;
   }
 }
 

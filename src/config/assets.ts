@@ -777,8 +777,9 @@ export function resolveAssetUrl(path?: string | null): string | undefined {
   if (!path) return undefined;
   const trimmed = path.trim();
   if (!trimmed) return undefined;
-  if (/^(https?:)?\/\//i.test(trimmed) || /^javascript:/i.test(trimmed)) {
+  if (/^(?:[a-z][a-z\d+.-]*:|\/\/|\\)/i.test(trimmed)) {
     return undefined;
   }
+  if (trimmed.startsWith(import.meta.env.BASE_URL)) return trimmed;
   return asset(trimmed);
 }

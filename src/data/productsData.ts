@@ -895,17 +895,17 @@ export const PRODUCTS_CATALOG: readonly ShopProduct[] = RAW_PRODUCTS_CATALOG.map
     caption: entry.caption,
   }));
 
-  const mergedGallery =
-    product.availabilityMode && product.availabilityMode !== 'purchasable'
-      ? realGallery
-      : realGallery.length >= 3
-        ? realGallery
-        : [...realGallery, ...product.galleryItems.slice(realGallery.length)];
+  const cover = realGallery.find((item) => item.path === clientMedia.cover) ?? {
+    id: `${product.slug}-cover`,
+    label: product.name,
+    path: clientMedia.cover,
+    objectPosition: product.imageObjectPosition,
+  };
 
   return {
-  ...product,
+    ...product,
     image_url: clientMedia.cover,
-    galleryItems: mergedGallery,
+    galleryItems: [cover, ...realGallery.filter((item) => item.path !== cover.path)],
   };
 });
 

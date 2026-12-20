@@ -8,6 +8,7 @@ import {
   ButtonLink,
   Container,
   EmptyState,
+  ImageGallery,
   Media,
   PageHero,
   SectionHeading,
@@ -129,6 +130,7 @@ export function ArticleDetailPage() {
 
       case 'figure': {
         const slot = getArticleAssetSlot(block.slotId);
+        if (!slot.src) return null;
         return (
           <figure key={`${block.slotId}-${index}`} className="bv-article-figure">
             <Media
@@ -228,12 +230,16 @@ export function ArticleDetailPage() {
         </Container>
 
         <Container size="wide" className="bv-article-cover-wrap">
-          <Media
-            label={coverSlot.alt}
-            path={coverSlot.src}
-            variant={coverSlot.mood}
+          <ImageGallery
+            key={article.id}
+            items={[{
+              id: coverSlot.id,
+              label: coverSlot.alt,
+              path: coverSlot.src,
+              mood: coverSlot.mood,
+              caption: coverCaption === coverSlot.alt ? undefined : coverCaption,
+            }]}
             aspectRatio="16/9"
-            caption={coverCaption}
           />
         </Container>
       </header>

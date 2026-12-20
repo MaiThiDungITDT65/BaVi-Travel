@@ -9,7 +9,24 @@ coverage/
 playwright-report/
 test-results/
 docs/client-private/
+docs/assets-pending/
 review/
+tools/
+*.docx
 README-media.md
 media-mapping.csv
 news-reuse.csv
+
+# Internal docs, roadmap, handover, and AI workspace rules (stored in private BaVi-Travel-Internal)
+AGENTS.md
+START_ANTIGRAVITY.md
+.agents/rules/
+.agents/skills/bavi-*/
+docs/ASSET_MANIFEST.md
+docs/DATA_CONTRACT.md
+docs/DEVELOPER_B_HANDOVER.md
+docs/OPEN_QUESTIONS.md
+docs/REQUIREMENTS.md
+docs/TASKS.md
+docs/TEAM_WORKFLOW.md
+docs/TEST_CASES.md

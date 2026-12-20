@@ -128,7 +128,7 @@ export function Media({
   caption,
   hoverZoom = false,
   showPlaceholderBadge = true,
-  placeholderText = 'ẢNH MINH HỌA TẠM · CHỜ TƯ LIỆU KHÁCH HÀNG',
+  placeholderText = 'HÌNH ẢNH ĐANG CẬP NHẬT',
   className = '',
 }: MediaProps) {
   const [failedPath, setFailedPath] = useState<string | null>(null);
@@ -194,7 +194,7 @@ export function Media({
         <div
           className={`media landscape landscape-${variant}`}
           role="img"
-          aria-label={`Minh họa tạm: ${label}`}
+          aria-label={`Hình ảnh đang cập nhật: ${label}`}
         >
           <EditorialArtwork mood={variant} />
           {showPlaceholderBadge && (

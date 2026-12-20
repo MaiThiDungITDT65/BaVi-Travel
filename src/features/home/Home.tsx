@@ -147,7 +147,7 @@ export function Home() {
             <span>Cuộn để khám phá</span>
           </a>
           <span className="bv-hero-credit">
-            {hasRealHeroMedia ? 'BA VÌ · HÀ NỘI' : 'MINH HỌA TẠM · CHỜ TVC KHÁCH HÀNG'}
+            {hasRealHeroMedia ? 'BA VÌ · HÀ NỘI' : 'BA VÌ · ĐIỂM ĐẾN DU LỊCH XANH'}
           </span>
         </div>
       </section>
@@ -343,7 +343,7 @@ export function Home() {
               </ButtonLink>
             </div>
             <p className="bv-section-status">
-              <Badge variant="sunflower">30 lịch trình BV01–BV30 · Đang phát triển</Badge>
+              <Badge variant="sunflower">30 lịch trình gợi ý · Cá nhân hóa theo nhu cầu</Badge>
             </p>
           </div>
 
@@ -492,7 +492,7 @@ export function Home() {
               <div className="bv-passport-cover">
                 <div className="bv-passport-head">
                   <span>BA VÌ TRAVEL PASSPORT</span>
-                  <Badge variant="simulation">Mô phỏng LocalStorage</Badge>
+                  <Badge variant="ivory">Hộ chiếu điện tử Ba Vì</Badge>
                 </div>
                 <div className="bv-passport-crest">
                   <Mountain size={34} strokeWidth={1.25} aria-hidden="true" />
@@ -571,7 +571,7 @@ export function Home() {
               <ButtonLink to="/tinh-hoa" variant="primary">
                 Khám phá sản vật
               </ButtonLink>
-              <Badge variant="simulation">Gian hàng mô phỏng</Badge>
+              <Badge variant="ivory">Đặc sản &amp; Thủ công bản địa</Badge>
             </div>
           </Reveal>
 

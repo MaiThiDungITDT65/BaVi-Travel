@@ -28,6 +28,15 @@
   - CLI: `lint`, `typecheck`, `test` (`111/111`), `build`, `git diff --check` **PASS**.
   - **Live Chrome verification (`fbe1671`, `ignoreCache: true`, zoom 100%, full Header state: `Khách Demo B`, `40 Xu`, `1/12` dấu mộc, yêu thích `2`, giỏ `1`):** **PASS 7/7 viewport** (`320×700`, `375×812`, `1024×768`, `1280×800`, `1366×768`, `1440×900`, `1920×1080`) — toàn bộ Brand, nav links và icon actions không bị cắt/tràn ngang; sticky `DauChanSubNav` áp sát đáy Header tại `1024×768` & `1440×900` (không còn khe hở 12px); hero cân đối; **`0` console error**, **`0` network error** (`31/31`). Đã sửa thêm `min-width: 0; flex-wrap: wrap` cho `.bv-passport-identity` / `.bv-passport-identity-copy` trong `Passport.css` khắc phục lỗi cắt chữ bên trong thẻ hộ chiếu ở `320×700`. *(Ghi nhận: `evaluate_script` bị chặn bởi policy; WebKit/Safari thực tế chưa kiểm thử).*
 
+- **Phase 08.6.1 + 08.6.2 Media, Logo, Clean Stamps & Public UI Polish (`feature/bavi-media` — `tests/assets.test.ts` + Chrome preview `/BaVi-Travel/`):**
+  - Asset registry & filesystem tests: **17/17 test files, 116/116 tests PASS** (verifying 4 branding WebPs, 12 clean SVG stamps `p01.svg`–`p12.svg` with zero `DEMO` labels, 71 integrated photos = 63 initial + 8 supplementary, `20/20` destinations ready, `30/30` journey covers ready, `5/5` Game 02 landmarks ready, `formatPublicCode()` strips `DEMO-` prefix).
+  - Live Chrome QA at **7/7 viewports** (`320×700`, `375×812`, `390×844`, `768×1024`, `1024×768`, `1440×900`, `1920×1080`):
+    - Logo & favicon: `bavi-icon.webp` HTTP `200`; `bavi-logo-header-dark-bg.webp` on transparent hero Header & Footer; `bavi-logo-header-light-bg.webp` on scrolled light Header; original colors/gradient unclipped.
+    - `20/20` destinations (`D01`–`D20`), Journey `BV14` (`nong-trai-trai-nghiem.webp`), Game 02 `5/5` real photos (including `D02` `rung-thong-cot-400m.jpg`), Shop `sp-02`/`sp-04` synced copy (fixed `ProductDetailView.tsx` to prefer `product.producer` over generic `supplier.name`), `con-bo-vang-ba-vi-ocop.jpg` gallery tile, watermarks & credits preserved: **PASS**.
+    - Passport 12 clean SVG stamps (`P01`–`P12`): HTTP `200`, `object-fit: contain`, zero `DEMO` text, unlocked full color vs muted locked preview, check-in `BAVI-P02` (+30 Xu): **PASS**.
+    - Public UI polish: redeemed voucher code displays as **`BV-V01-001`** (no `DEMO-`); zero hardcoded UI hits for `LocalStorage`, `DEMO-*`, `SKU mẫu`, `Phase 03`, `B03`–`B07`, `mô phỏng`, or `Đang phát triển`.
+    - `0` HTTP `404`s, `0` app JS console errors, `0` page-level horizontal overflow; `ShopSubNav` fits cleanly on one line at `375px` (`GIAN HÀNG TINH HOA | GIỎ HÀNG (1)`). *(Minor non-blocking notes: slight translucency on scrolled header, `ShopSubNav` internal horizontal scroll at `320px`, 1 Chrome built-in Summarizer API warning, WebKit/Safari not yet tested).*
+
 ## Module QA (Pending — do not mark PASS until implemented and executed)
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.
 - **Games & Nhiệm vụ du lịch xanh (B03–B04):**

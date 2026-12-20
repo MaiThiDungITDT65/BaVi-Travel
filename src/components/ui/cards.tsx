@@ -198,7 +198,7 @@ export function ProductCard({
           <Badge variant={inStock ? 'forest' : 'outline'}>
             {inStock ? 'Còn hàng' : 'Hết hàng'}
           </Badge>
-          {isSimulation && <Badge variant="simulation">Mô phỏng</Badge>}
+          {isSimulation && <Badge variant="ivory">Tham khảo</Badge>}
         </div>
         {onToggleFavorite && (
           <div className="bv-card-fav">

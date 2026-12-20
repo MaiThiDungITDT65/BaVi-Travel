@@ -33,7 +33,7 @@ export function AmbassadorCertificateModal({
           <Award size={32} className="bv-certificate-icon" aria-hidden="true" />
         </div>
 
-        <p className="eyebrow">CHỨNG NHẬN HOÀN THÀNH HÀNH TRÌNH (MÔ PHỎNG)</p>
+        <p className="eyebrow">CHỨNG NHẬN HOÀN THÀNH HÀNH TRÌNH</p>
         <h3 className="bv-certificate-name">{profile.displayName}</h3>
         <p className="bv-certificate-code">
           Mã hộ chiếu: {profile.passportCode ?? 'BV-000001'} · Ngày tham gia:{' '}
@@ -52,11 +52,11 @@ export function AmbassadorCertificateModal({
           <li>Mở khóa giao diện Hộ chiếu phiên bản màu vàng đặc biệt</li>
           <li>Huy hiệu điện tử Đại sứ xanh Ba Vì &amp; Chứng nhận hoàn thành</li>
           <li>Quyền in / lưu hộ chiếu kỷ niệm dưới dạng PDF qua trình duyệt</li>
-          <li>Quyền tiếp cận danh mục quà tặng đặc biệt (mô phỏng ở Đổi thưởng)</li>
+          <li>Quyền tiếp cận danh mục quà tặng đặc biệt trong mục Đổi thưởng</li>
         </ul>
 
         <p className="bv-certificate-disclaimer">
-          Lưu ý: Danh hiệu Đại sứ là danh hiệu trong chương trình trò chơi mô phỏng của website,
+          Lưu ý: Danh hiệu Đại sứ là danh hiệu ghi nhận hành trình trên Hộ chiếu Du lịch Ba Vì,
           không thay thế giấy tờ tùy thân hay chứng nhận pháp lý.
         </p>
       </div>

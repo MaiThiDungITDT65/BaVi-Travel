@@ -53,10 +53,20 @@
   flex-shrink: 0;
 }
 
-.bv-brand img {
-  max-width: 140px;
-  max-height: 50px;
+.bv-brand img,
+.bv-brand-logo {
+  display: block;
+  height: 46px;
+  max-height: 48px;
   width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  filter: none;
+}
+
+.bv-footer-statement .bv-brand-logo {
+  height: 48px;
+  max-width: 210px;
 }
 
 .bv-brand-emblem {
@@ -592,6 +602,12 @@
     gap: 0.5rem;
   }
 
+  .bv-brand img,
+  .bv-brand-logo {
+    height: 40px;
+    max-width: 160px;
+  }
+
   .bv-brand-emblem {
     width: 34px;
     height: 34px;
@@ -657,6 +673,12 @@
     display: none;
   }
 
+  .bv-brand img,
+  .bv-brand-logo {
+    height: 38px;
+    max-width: 148px;
+  }
+
   .bv-brand-emblem {
     width: 34px;
     height: 34px;
@@ -689,6 +711,12 @@
 
   .bv-brand {
     gap: 0.45rem;
+  }
+
+  .bv-brand img,
+  .bv-brand-logo {
+    height: 34px;
+    max-width: 132px;
   }
 
   .bv-brand-emblem {

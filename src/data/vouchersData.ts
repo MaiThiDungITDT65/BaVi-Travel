@@ -9,7 +9,7 @@ export const VOUCHER_CATEGORY_LABELS: Readonly<Record<VoucherCategory, string>> 
   souvenir: 'Quà lưu niệm',
 } as const;
 
-const DEFAULT_PARTNER_NOTE = 'Gian hàng / cơ sở đối tác tham gia chương trình (mô phỏng).';
+const DEFAULT_PARTNER_NOTE = 'Gian hàng / cơ sở đối tác tham gia chương trình (tham khảo).';
 const DEFAULT_COMING_SOON_NOTE = 'Sắp ra mắt - Dự kiến cuối năm 2029 đến đầu năm 2030';
 
 export const VOUCHER_CATALOG: readonly Voucher[] = [
@@ -192,33 +192,33 @@ export const VOUCHER_CATALOG: readonly Voucher[] = [
     id: 'V15',
     title: 'Bộ hình nền Ba Vì',
     category: 'souvenir',
-    discountLabel: 'Bộ ảnh số mô phỏng',
-    conditionText: 'Không yêu cầu dấu mộc. Quà tặng kỹ thuật số mô phỏng.',
+    discountLabel: 'Bộ ảnh số điện tử',
+    conditionText: 'Không yêu cầu dấu mộc. Quà tặng kỹ thuật số dành cho du khách.',
     requiredStamps: 0,
     cost: 30,
     remainingStock: 100,
     availabilityStatus: 'available',
     validityDays: VOUCHER_DEFAULT_VALIDITY_DAYS,
-    partnerNote: 'Tải/lưu trong ví điện tử mô phỏng Ba Vì Travel.',
+    partnerNote: 'Lưu trong ví voucher Ba Vì Travel.',
   },
   {
     id: 'V16',
     title: 'Bộ sticker điện tử',
     category: 'souvenir',
-    discountLabel: 'Bộ nhãn dán mô phỏng',
-    conditionText: 'Không yêu cầu dấu mộc. Quà tặng kỹ thuật số mô phỏng.',
+    discountLabel: 'Bộ nhãn dán điện tử',
+    conditionText: 'Không yêu cầu dấu mộc. Quà tặng kỹ thuật số dành cho du khách.',
     requiredStamps: 0,
     cost: 40,
     remainingStock: 100,
     availabilityStatus: 'available',
     validityDays: VOUCHER_DEFAULT_VALIDITY_DAYS,
-    partnerNote: 'Tải/lưu trong ví điện tử mô phỏng Ba Vì Travel.',
+    partnerNote: 'Lưu trong ví voucher Ba Vì Travel.',
   },
   {
     id: 'V17',
     title: 'Hộp bánh sữa Ba Vì',
     category: 'specialty',
-    discountLabel: 'Quà tặng đặc sản mô phỏng',
+    discountLabel: 'Quà tặng đặc sản Ba Vì',
     conditionText: 'Yêu cầu tối thiểu 3 dấu mộc. Đổi tại gian hàng đối tác tham gia.',
     requiredStamps: 3,
     cost: 200,
@@ -231,7 +231,7 @@ export const VOUCHER_CATALOG: readonly Voucher[] = [
     id: 'V18',
     title: 'Gói chè Ba Trại',
     category: 'specialty',
-    discountLabel: 'Quà tặng đặc sản mô phỏng',
+    discountLabel: 'Quà tặng đặc sản Ba Vì',
     conditionText: 'Yêu cầu tối thiểu 4 dấu mộc. Đổi tại gian hàng đối tác tham gia.',
     requiredStamps: 4,
     cost: 250,

@@ -1,67 +1,52 @@
 # Asset Handoff & Centralized Media Management
 
-All media slots are centrally registered in `src/config/assets.ts` and resolve under Vite's `BASE_URL` (`/BaVi-Travel/`). External hotlinks are blocked by `resolveAssetUrl()`. Missing or unconfirmed media gracefully fall back to curated mood-based editorial artwork labeled clearly as illustrative placeholders (`ẢNH MINH HỌA TẠM · CHỜ TƯ LIỆU KHÁCH HÀNG`).
+All media slots are centrally registered in `src/config/assets.ts` and resolve under Vite's `BASE_URL` (`/BaVi-Travel/`). External hotlinks are blocked by `resolveAssetUrl()`. Missing or pending media fall back to curated mood-based editorial artwork labeled cleanly (`HÌNH ẢNH ĐANG CẬP NHẬT`).
 
-## 1. Phase 08.6.1 Integration Status
+## 1. Phase 08.6.1 + 08.6.2 Integration Status
 
-- **63 client photographs integrated** under `public/assets/images/`:
-  - `destinations/`: 31 files (covering **16/20** canonical destinations `D01`–`D20` with multi-image galleries where supplied).
-  - `news/`: 13 files (covering Bài 1–5; first image reused as cover; Bài 2 & Bài 4 share `bai-2-img-1.jpg`; Bài 3 has 2 confirmed images).
-  - `shop/`: 19 files (mapped to 5 matching SKUs + 6 editorial specialty showcases; `che-ba-trai` shares `destinations/doi-che-ba-trai-02.jpg`).
-- **Original binary files preserved untouched** (no resizing, recompression, or format conversion).
-- **Local curatorial staging files excluded via `.gitignore`** (`review/`, `README-media.md`, `media-mapping.csv`, `news-reuse.csv`, and `docs/client-private/`).
-- **Videos remain pending** (not integrated in Phase 08.6.1).
+- **Official client brand logo & favicon (`public/assets/branding/`, 4 WebP files):**
+  - `bavi-logo-header-light-bg.webp` — solid warm-ivory Header (original colors & proportions preserved, `filter: none`, `object-fit: contain`).
+  - `bavi-logo-header-dark-bg.webp` — transparent hero Header & dark forest Footer.
+  - `bavi-logo-full.webp` — registered full logo & slogan asset.
+  - `bavi-icon.webp` — favicon (`index.html`).
+- **71 client & approved supplementary photographs** under `public/assets/images/`:
+  - `destinations/`: **36 files** (covering **20/20** canonical destinations `D01`–`D20`, including `D02`, `D03` ×2, `D16`, `D19`).
+  - `news/`: **13 files** (Bài 1–5; first image reused as cover; Bài 2 & Bài 4 share `bai-2-img-1.jpg`; Bài 3 keeps 2 confirmed images).
+  - `shop/`: **22 files** (7 matched SKUs `sp-01`–`sp-06`, `sp-09` + 7 editorial specialty showcases including `con-bo-vang-ba-vi-ocop.jpg`).
+- **12 clean SVG passport stamps** under `public/assets/images/passport/stamps/p01.svg`–`p12.svg` (byte-identical to `bavi-stamps-clean.zip`, zero `DEMO` labels, wired via `StampSeal.tsx`).
+- **Original binary files preserved untouched** (no resizing, recompression, format conversion, or watermark removal).
+- **Local staging/private files excluded via `.gitignore`**: `docs/client-private/`, `review/`, `README-media.md`, `media-mapping.csv`, `news-reuse.csv`.
+- **Videos remain pending** (`home.hero.videoSrc`, `news.bai-4.video`).
 
-## 2. Centralized Registry (`src/config/assets.ts`)
+## 2. Supplementary Assets Integrated in Phase 08.6.2 (8 Files, Credits Preserved)
 
-- `media`:
-  - `heroVideo`: `null` (pending)
-  - `heroPoster`: `'assets/images/news/bai-2-img-1.jpg'` (reused panoramic aerial view)
-  - `logo`: `null` (pending)
-- Helpers:
-  - `getDestinationAssetSlot(id)` — resolves `destination.D01`–`destination.D20`.
-  - `getArticleAssetSlot(slotId)` — resolves `news.bai-1`–`bai-5` cover, inline figures, and `news.bai-4.video`.
-  - `getJourneyAssetSlot(slotId)` — resolves `journey.hero`, `journey.map.placeholder`, or reused destination cover slots for `BV01`–`BV30` (`29/30` templates display real destination photos; `BV14` keeps fallback for `D16`).
-  - `asset(path)` / `resolveAssetUrl(path)` — resolves relative paths against `/BaVi-Travel/` and blocks external HTTP(S) URLs.
+| Slot / Target | Path under `public/` | Source / Credit | Notes |
+|---|---|---|---|
+| `destination.D02` + Game 02 (`lg3`) | `assets/images/destinations/rung-thong-cot-400m.jpg` | Cùng Phượt | Watermark preserved |
+| `destination.D03` | `assets/images/destinations/rung-hoa-da-quy.jpg` | Vườn quốc gia Ba Vì | Cover |
+| `destination.D03` gallery | `assets/images/destinations/rung-hoa-da-quy-02.jpg` | Vườn quốc gia Ba Vì | Second gallery photo |
+| `destination.D16` + Journey `BV14` | `assets/images/destinations/nong-trai-trai-nghiem.webp` | Kim Thoa / Người Đưa Tin | Fishing activity reference (no partner claim) |
+| `destination.D19` | `assets/images/destinations/co-so-gioi-thieu-dac-san.jpg` | COBOVAMILK / Cổng TTĐT xã Suối Hai | OCOP event display (explicitly NOT storefront) |
+| `sp-02` (`sua-chua-de-len-men-tu-nhien`) | `assets/images/shop/sua-chua-con-de-sua-chi-vang.png` | Công ty CP Sữa Chị Vàng Ba Vì / Bình chọn hàng Việt | Synced copy: cow + goat yogurt; reference price/stock |
+| `sp-04` (`caramen-sua-tuoi-cao-nguyen`) | `assets/images/shop/caramen-con-bo-vang.png` | COBOVAMILK | Synced packaging: **12 cốc / hộp**; reference price/stock |
+| `D19` gallery + Shop Specialty Showcase | `assets/images/shop/con-bo-vang-ba-vi-ocop.jpg` | COBOVAMILK / Cổng TTĐT xã Suối Hai | OCOP display reference (NOT website logo) |
 
-## 3. Integrated Client Assets (`status: 'ready'`)
+## 3. Centralized Registry (`src/config/assets.ts`)
 
-| Slot / Area | Path(s) under `public/` | Notes |
-|---|---|---|
-| Home Hero poster (`home.hero`) | `assets/images/news/bai-2-img-1.jpg` | Reused panorama; `videoSrc: null` (TVC pending) |
-| Home Intro (`home.intro`) | `assets/images/news/bai-1-img-1.jpg` | Sea of clouds & sunrise over Tản Viên |
-| Home Nature (`home.nature`) | `assets/images/destinations/thien-son-suoi-nga.webp` | Reused from `D05` |
-| Home Heritage (`home.heritage`) | `assets/images/destinations/den-thuong-02.jpg` | Reused from `D10` gallery |
-| Home Experience (`home.experience`) | `assets/images/destinations/ao-vua.webp` | Reused from `D07` |
-| Home Shop (`home.shop`) | `assets/images/shop/banh-sua-ba-vi.webp` | Reused from `shop.specialty.banh-sua` |
-| Home News (`home.news`) | `assets/images/news/bai-1-img-1.jpg` | Reused from Bài 1 cover |
-| Explore Hero (`explore.hero`) | `assets/images/destinations/vuon-quoc-gia-ba-vi.webp` | Reused from `D01` |
-| News Masthead (`news.hero`) | `assets/images/news/bai-1-img-4.png` | Distinct from Featured Article Bài 1 cover |
-| Journey Hero (`journey.hero`) | `assets/images/news/bai-4-img-2.jpg` | Forest pass road through Vườn quốc gia Ba Vì |
-| Shop Hero (`shop.hero`) | `assets/images/destinations/hai-che-thuong-tra.jpg` | Tea harvesting in Ba Vì |
-| Destinations (`16/20`) | `D01`, `D04`–`D15`, `D17`, `D18`, `D20` under `assets/images/destinations/` | Multi-image galleries wired for `D01`, `D04`, `D09`–`D14`, `D17`, `D18`, `D20` (all 31 destination files) |
-| Game 02 (*Nhìn hình đoán địa danh*) | Reuses `destination.D04`, `D13`, `D08`, `D14` | Zoomed photo clue before answer, full view after; `D02` keeps SVG fallback |
-| News Bài 1 | `assets/images/news/bai-1-img-1.jpg`, `bai-1-img-2.png`, `bai-1-img-3.jpg`, `bai-1-img-4.png` | `img-1` reused as cover; top cover deduplicates inline `img-1`; source note kept (`VTV Times` on `img-2`) |
-| News Bài 2 | `assets/images/news/bai-2-img-1.jpg`, `bai-2-img-2.jpg` | `bai-2-img-1.jpg` reused as cover |
-| News Bài 3 | `assets/images/news/bai-3-img-1.jpg`, `bai-3-img-2.jpg` | Only 2 confirmed images; `img-3` remains pending fallback |
-| News Bài 4 | `assets/images/news/bai-2-img-1.jpg` (shared cover & `img-1`), `bai-4-img-2.jpg`, `bai-4-img-3.jpg` | Shares panorama with Bài 2; documentary video remains pending |
-| News Bài 5 | `assets/images/news/bai-5-img-1.jpg`, `bai-5-img-2.jpg`, `bai-5-img-3.jpg` | `img-1` reused as cover; `sourceNote: Báo Hà Nội Mới` preserved |
-| Shop matching SKUs (`5/12`) | `sp-01` (`banh-sua-ba-vi.webp`), `sp-03` (`mat-ong-ba-vi.webp`), `sp-05` (`che-ba-trai-02.webp` + `destinations/doi-che-ba-trai-02.jpg`), `sp-06` (`duoc-lieu-ba-vi-01..03.jpg`), `sp-09` (`tho-cam-nguoi-muong-02.jpg`, `01.jpg`) | Multi-image detail galleries; no photo misassigned to unrelated SKUs |
-| Shop Editorial Specialty Showcase | `sua-tuoi-ba-vi.jpg`, `ga-doi-ba-vi-01..03`, `da-dieu-ba-vi.jpg`, `khoai-lang-dong-thai.jpg`, `mien-dong-minh-hong-01..02.jpg`, `trang-phuc-nguoi-dao-01..03.jpg` | Displayed in *"Khám phá sản vật bản địa"* strip with `ImageGallery` modal |
+- `BRAND_LOGOS`: `{ headerLight, headerDark, full, icon }`.
+- `media`: `heroVideo: null`, `heroPoster: 'assets/images/news/bai-2-img-1.jpg'`, `logo: BRAND_LOGOS.headerLight`.
+- Helpers: `getDestinationAssetSlot(id)`, `getArticleAssetSlot(slotId)`, `getJourneyAssetSlot(slotId)`, `getPassportStampAssetSlot(stampId)`, `asset(path)`, `resolveAssetUrl(path)`.
+- **Coverage:** `20/20` destinations ready · `30/30` journey covers ready · `5/5` Game 02 landmarks ready · `12/12` passport stamps ready · `7/12` shop SKUs with real product photography + `7` specialty showcase sets.
 
-## 4. Remaining Pending / Missing Slots (`status: 'pending'`)
+## 4. Remaining Pending / Fallback Slots
 
 | Slot / Category | Status | Notes |
 |---|---|---|
-| Logo (`brand.logo`) | Pending | Official SVG vector logo not yet delivered |
-| Hero TVC (`home.hero` `videoSrc`) | Pending | Official MP4 H.264 1920×1080 TVC (next media phase) |
-| News Bài 4 Documentary (`news.bai-4.video`) | Pending | Official MP4 + poster (next media phase) |
-| Destinations `D02`, `D03`, `D16`, `D19` | Pending | No confirmed photo supplied yet (Rừng thông cốt 400 m, Rừng hoa dã quỳ, Nông trại trải nghiệm, Cơ sở giới thiệu đặc sản) |
-| News Bài 3 `img-3` (`news.bai-3.img-3`) | Pending | Bài 3 only has 2 confirmed Drive links in source doc |
+| Hero TVC (`home.hero.videoSrc`) | Pending | Official MP4 H.264 1920×1080 TVC (to be added later) |
+| News Bài 4 Documentary (`news.bai-4.video`) | Pending | Official MP4 + poster (to be added later) |
+| News Bài 3 `img-3` (`news.bai-3.img-3`) | Pending | Source doc only confirms 2 images |
 | Journey Map Illustration (`journey.map.placeholder`) | Pending | Awaits verified GPS coordinates / official map |
-| Shop Demo SKUs (`7/12`) | Fallback SVG | `sp-02`, `sp-04`, `sp-07`, `sp-08`, `sp-10`, `sp-11`, `sp-12` keep `public/images/shop-demo/*.svg` until authentic SKU photos are delivered |
-| Passport Stamps (`P01`–`P12`) | Fallback SVG | Existing inline SVG stamps |
-| Voucher & Game 01/03 artwork | Fallback SVG | Existing UI artwork |
-| Public redistribution rights | Confirm before deploy | Verify copyright/attribution (e.g., watermarked agency/press images) prior to production deployment |
+| Shop Demo SKUs (`5/12`) | Fallback SVG | `sp-07`, `sp-08`, `sp-10`, `sp-11`, `sp-12` keep `public/images/shop-demo/*.svg` |
+| Public redistribution rights | Confirm before deploy | Verify copyright/attribution on watermarked press/source images before production deploy |
 
 Developer A owns `src/config/assets.ts` and updates `ASSET_REGISTRY` as additional client assets are approved.

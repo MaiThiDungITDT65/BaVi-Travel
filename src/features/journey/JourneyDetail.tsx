@@ -180,7 +180,7 @@ export function JourneyDetail() {
         description:
           res.error === 'quota-exceeded'
             ? 'Bộ nhớ trình duyệt đã đầy.'
-            : 'Có lỗi khi ghi dữ liệu xuống LocalStorage.',
+            : 'Có lỗi khi lưu dữ liệu trên thiết bị này.',
       });
     }
   };
@@ -315,7 +315,7 @@ export function JourneyDetail() {
                   leftIcon={<MessageSquare size={15} aria-hidden />}
                   onClick={() => setConsultOpen(true)}
                 >
-                  Yêu cầu tư vấn (Mô phỏng)
+                  Yêu cầu tư vấn chuyến đi
                 </Button>
               </div>
               <Badge variant="simulation">Không gửi dữ liệu ra ngoài</Badge>

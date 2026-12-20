@@ -211,14 +211,14 @@ export function validateDemoCustomerInput(
   if (digitsOnly.length < 8 || digitsOnly.length > 15) {
     return {
       ok: false,
-      message: 'Vui lòng nhập số điện thoại mô phỏng từ 8 đến 15 chữ số.',
+      message: 'Vui lòng nhập số điện thoại hợp lệ từ 8 đến 15 chữ số.',
     };
   }
   if (address.length < 5) {
-    return { ok: false, message: 'Vui lòng nhập địa chỉ nhận hàng mô phỏng chi tiết hơn.' };
+    return { ok: false, message: 'Vui lòng nhập địa chỉ nhận hàng chi tiết hơn.' };
   }
   if (email && !/^\S+@\S+\.\S+$/.test(email)) {
-    return { ok: false, message: 'Email mô phỏng chưa đúng định dạng.' };
+    return { ok: false, message: 'Email chưa đúng định dạng.' };
   }
 
   return {

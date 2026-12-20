@@ -79,18 +79,8 @@ describe('Phase 07.1 — Ba Vì Journey data contracts & 30-itinerary dataset', 
       expect(template.coverSlotId).toBeTruthy();
       const coverSlot = getJourneyAssetSlot(template.coverSlotId);
       expect(ASSET_REGISTRY[coverSlot.id]).toBeDefined();
-      if (
-        coverSlot.id === 'destination.D02' ||
-        coverSlot.id === 'destination.D03' ||
-        coverSlot.id === 'destination.D16' ||
-        coverSlot.id === 'destination.D19'
-      ) {
-        expect(coverSlot.status).toBe('pending');
-        expect(coverSlot.src).toBeNull();
-      } else {
-        expect(coverSlot.status).toBe('ready');
-        expect(coverSlot.src).toBeTruthy();
-      }
+      expect(coverSlot.status).toBe('ready');
+      expect(coverSlot.src).toBeTruthy();
 
       expect(template.destinationIds.length).toBeGreaterThan(0);
       for (const destId of template.destinationIds) {

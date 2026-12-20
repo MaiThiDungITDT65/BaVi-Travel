@@ -138,7 +138,7 @@ export function LandmarkSceneSvg({
         <span>
           {showRealPhoto
             ? 'ẢNH TƯ LIỆU ĐỊA DANH BA VÌ'
-            : 'ẢNH MINH HỌA TẠM · CHỜ TƯ LIỆU KHÁCH HÀNG'}
+            : 'HÌNH MINH HỌA ĐỊA DANH'}
         </span>
         <span>{revealed ? `Toàn cảnh: ${clueText}` : `Gợi ý: ${clueText}`}</span>
       </figcaption>

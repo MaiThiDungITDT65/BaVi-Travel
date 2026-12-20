@@ -18,7 +18,7 @@ import { buildProductDetailRoute, ROUTES } from '../../constants';
 import { DEMO_PAYMENT_METHODS, PRODUCT_CATEGORY_LABELS } from '../../data/productsData';
 import { calculateCartSummary, useShopStore } from '../../stores/useShopStore';
 import type { DemoOrder } from '../../types';
-import { formatDateVi, formatVnd } from '../../utils';
+import { formatDateVi, formatPublicCode, formatVnd } from '../../utils';
 import { ShopSubNav } from './ShopSubNav';
 
 const PAYMENT_OPTIONS = DEMO_PAYMENT_METHODS.map((item) => ({
@@ -56,7 +56,7 @@ export function CartCheckoutView() {
     if (res.error === 'exceeds-stock') {
       showToast({
         variant: 'warning',
-        title: 'Đã đạt giới hạn tồn kho mô phỏng',
+        title: 'Đã đạt số lượng tối đa',
         description: `"${productName}" tối đa ${res.maxStock} sản phẩm.`,
       });
       return;
@@ -65,7 +65,7 @@ export function CartCheckoutView() {
     showToast({
       variant: 'warning',
       title: 'Không thể cập nhật số lượng',
-      description: 'Lỗi lưu trữ LocalStorage.',
+      description: 'Không thể lưu thay đổi trên thiết bị này.',
     });
   };
 
@@ -79,7 +79,7 @@ export function CartCheckoutView() {
   const handleClearCart = () => {
     const res = clearCart();
     if (res.ok) {
-      showToast({ variant: 'info', title: 'Đã làm trống giỏ hàng mô phỏng.' });
+      showToast({ variant: 'info', title: 'Đã làm trống giỏ hàng.' });
     }
   };
 
@@ -100,12 +100,12 @@ export function CartCheckoutView() {
       const message =
         res.validationMessage ??
         (res.error === 'empty-cart'
-          ? 'Giỏ hàng đang trống. Hãy chọn ít nhất 1 sản vật trước khi đặt đơn mô phỏng.'
-          : 'Không thể tạo đơn hàng mô phỏng do lỗi kho hoặc LocalStorage.');
+          ? 'Giỏ hàng đang trống. Hãy chọn ít nhất 1 sản vật trước khi gửi đơn.'
+          : 'Không thể tạo đơn hàng lúc này. Vui lòng kiểm tra số lượng hoặc bộ nhớ trình duyệt.');
       setFormError(message);
       showToast({
         variant: 'warning',
-        title: 'Chưa thể hoàn tất đơn mô phỏng',
+        title: 'Chưa thể hoàn tất đơn hàng',
         description: message,
       });
       return;
@@ -116,7 +116,7 @@ export function CartCheckoutView() {
       setNote('');
       showToast({
         variant: 'success',
-        title: `Đã tạo đơn mô phỏng ${res.order.id}`,
+        title: `Đã ghi nhận đơn hàng ${formatPublicCode(res.order.id)}`,
         description: `Tổng tiền sản phẩm: ${formatVnd(res.order.total)}`,
       });
     }
@@ -125,9 +125,9 @@ export function CartCheckoutView() {
   return (
     <>
       <PageHero
-        eyebrow="GIỎ HÀNG & ĐẶT ĐƠN MÔ PHỎNG"
+        eyebrow="GIỎ HÀNG & ĐẶT HÀNG"
         title="Giỏ hàng Tinh hoa Ba Vì"
-        description="Kiểm tra sản phẩm đã chọn, điều chỉnh số lượng theo tồn kho mẫu và hoàn tất đơn hàng demo lưu cục bộ trên trình duyệt."
+        description="Kiểm tra sản vật đã chọn, điều chỉnh số lượng và gửi ghi nhận đơn hàng tham khảo."
         mood="craft"
       />
       <ShopSubNav />
@@ -158,14 +158,13 @@ export function CartCheckoutView() {
           {latestOrder ? (
             <div className="bv-shop-success-banner" role="status" aria-live="polite">
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-                <Badge variant="green">Đơn hàng mô phỏng thành công</Badge>
-                <strong>Mã đơn: {latestOrder.id}</strong>
+                <Badge variant="green">Đã ghi nhận đơn hàng</Badge>
+                <strong>Mã đơn: {formatPublicCode(latestOrder.id)}</strong>
               </div>
               <p style={{ margin: 0 }}>
-                Đã lưu cục bộ trong lịch sử đơn hàng của thiết bị với trạng thái{' '}
-                <strong>{latestOrder.status}</strong> và Tổng tiền sản phẩm{' '}
-                <strong>{formatVnd(latestOrder.total)}</strong>. Không có giao dịch thanh toán hoặc
-                vận chuyển thật nào được kích hoạt.
+                Đơn hàng đã được lưu trên thiết bị của bạn với tổng tiền sản phẩm{' '}
+                <strong>{formatVnd(latestOrder.total)}</strong>. Tính năng thanh toán và giao nhận
+                trực tuyến đang được hoàn thiện nên chưa phát sinh giao dịch thật.
               </p>
               <div>
                 <ButtonLink to={ROUTES.SHOP} variant="secondary" size="sm">
@@ -180,7 +179,7 @@ export function CartCheckoutView() {
               <section aria-label="Danh sách sản phẩm trong giỏ">
                 <SectionHeading
                   eyebrow="SẢN PHẨM ĐÃ CHỌN"
-                  title={`Giỏ hàng mô phỏng (${summary.itemCount} sản phẩm)`}
+                  title={`Giỏ hàng của bạn (${summary.itemCount} sản phẩm)`}
                   action={
                     summary.lines.length > 0 ? (
                       <Button variant="ghost" size="sm" onClick={handleClearCart}>
@@ -193,15 +192,15 @@ export function CartCheckoutView() {
                 {summary.lines.length === 0 ? (
                   <div style={{ marginTop: 'var(--space-4)' }}>
                     <EmptyState
-                      title="Giỏ hàng mô phỏng đang trống"
+                      title="Giỏ hàng đang trống"
                       action={
                         <ButtonLink to={ROUTES.SHOP} variant="primary">
                           Khám phá Tinh hoa Ba Vì
                         </ButtonLink>
                       }
                     >
-                      Chọn một vài đặc sản, nông sản hoặc đồ thủ công ở Gian hàng để thử tính năng
-                      giỏ hàng và đặt đơn demo.
+                      Hãy lựa chọn những đặc sản, nông sản hoặc sản phẩm thủ công yêu thích tại
+                      gian hàng Tinh hoa Ba Vì.
                     </EmptyState>
                   </div>
                 ) : (
@@ -230,7 +229,7 @@ export function CartCheckoutView() {
                             {formatVnd(product.price)}
                           </div>
                           <div className="bv-shop-cart-meta">
-                            Tồn kho mô phỏng: {product.stock}
+                            Số lượng tham khảo: {product.stock}
                           </div>
                         </div>
 
@@ -282,11 +281,11 @@ export function CartCheckoutView() {
                 )}
               </section>
 
-              <section aria-label="Lịch sử đơn hàng mô phỏng">
+              <section aria-label="Lịch sử đơn hàng đã ghi nhận">
                 <SectionHeading
-                  eyebrow="LƯU TRỮ TRÊN THIẾT BỊ"
-                  title={`Lịch sử đơn hàng mô phỏng (${orders.length})`}
-                  description="Các đơn đặt thử nghiệm được lưu cục bộ trên trình duyệt và giữ nguyên sau khi tải lại trang."
+                  eyebrow="LỊCH SỬ ĐƠN HÀNG"
+                  title={`Đơn hàng đã ghi nhận (${orders.length})`}
+                  description="Các đơn đặt hàng được lưu trực tiếp trên thiết bị của bạn."
                 />
 
                 {orders.length === 0 ? (
@@ -295,8 +294,8 @@ export function CartCheckoutView() {
                     style={{ marginTop: 'var(--space-3)' }}
                   >
                     <p style={{ margin: 0, color: 'var(--color-ink-muted)', fontSize: 'var(--text-caption)' }}>
-                      Chưa có đơn hàng mô phỏng nào. Sau khi gửi biểu mẫu bên cạnh, mã đơn demo sẽ
-                      hiển thị tại đây.
+                      Chưa có đơn hàng nào được ghi nhận. Sau khi hoàn tất biểu mẫu bên cạnh, mã đơn
+                      sẽ hiển thị tại đây.
                     </p>
                   </div>
                 ) : (
@@ -305,8 +304,8 @@ export function CartCheckoutView() {
                       <div key={order.id} className="bv-shop-panel">
                         <div className="bv-shop-order-header">
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-                            <strong>{order.id}</strong>
-                            <Badge variant="sunflower">Đơn mô phỏng (Demo)</Badge>
+                            <strong>{formatPublicCode(order.id)}</strong>
+                            <Badge variant="ivory">Đã ghi nhận trên thiết bị</Badge>
                           </div>
                           <span style={{ fontSize: 'var(--text-caption)', color: 'var(--color-ink-muted)' }}>
                             {formatDateVi(order.createdAt)}
@@ -328,7 +327,7 @@ export function CartCheckoutView() {
                           <span>
                             {order.customer
                               ? `${order.customer.recipientName} · ${order.customer.paymentMethod}`
-                              : 'Khách mô phỏng'}
+                              : 'Khách đặt hàng'}
                           </span>
                           <strong style={{ color: 'var(--color-forest)' }}>
                             Tổng tiền sản phẩm: {formatVnd(order.total)}
@@ -343,7 +342,7 @@ export function CartCheckoutView() {
 
             <div className="bv-shop-panel bv-shop-panel--lg bv-shop-summary-box">
               <div>
-                <Badge variant="sunflower">Chế độ đặt đơn mô phỏng</Badge>
+                <Badge variant="ivory">Ghi nhận trên thiết bị</Badge>
                 <h2
                   style={{
                     marginTop: '0.6rem',
@@ -353,11 +352,11 @@ export function CartCheckoutView() {
                     fontSize: '1.35rem',
                   }}
                 >
-                  Tóm tắt & Đặt hàng demo
+                  Tóm tắt &amp; Đặt hàng
                 </h2>
                 <p style={{ margin: 0, fontSize: 'var(--text-caption)', color: 'var(--color-ink-muted)', lineHeight: 1.55 }}>
-                  Vui lòng nhập thông tin mẫu để thử nghiệm. Không thu tiền thật, không gửi dữ liệu
-                  ra ngoài và chưa áp dụng phí vận chuyển hay thuế phát sinh.
+                  Đơn hàng hiện được lưu trên thiết bị để bạn tham khảo. Hệ thống chưa thu tiền trực
+                  tuyến và chưa bao gồm phí vận chuyển phát sinh.
                 </p>
               </div>
 
@@ -374,44 +373,42 @@ export function CartCheckoutView() {
 
               <form className="bv-shop-checkout-form" onSubmit={handleSubmitOrder} noValidate>
                 <Input
-                  label="Tên người nhận (mô phỏng) *"
-                  placeholder="Ví dụ: Nguyễn Văn Demo"
-                  hint="Có thể dùng tên gợi nhớ mẫu, không cần thông tin định danh thật."
+                  label="Tên người nhận *"
+                  placeholder="Ví dụ: Nguyễn Minh An"
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
                   required
                 />
                 <Input
-                  label="Số điện thoại liên hệ (mô phỏng) *"
-                  placeholder="Ví dụ: 0900000000"
-                  hint="Nhập 8–15 chữ số mẫu để kiểm thử hợp lệ."
+                  label="Số điện thoại liên hệ *"
+                  placeholder="Ví dụ: 0912345678"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required
                 />
                 <Input
-                  label="Địa chỉ nhận hàng (mô phỏng) *"
-                  placeholder="Ví dụ: Khu vực Tản Lĩnh, Ba Vì (mẫu)"
+                  label="Địa chỉ nhận hàng *"
+                  placeholder="Ví dụ: Xã Tản Lĩnh, Ba Vì, Hà Nội"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   required
                 />
                 <Input
-                  label="Email nhận thông báo (mô phỏng)"
+                  label="Email nhận thông báo (không bắt buộc)"
                   type="email"
-                  placeholder="demo@example.com (không bắt buộc)"
+                  placeholder="ten@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
                 <Select
-                  label="Phương thức thanh toán mô phỏng"
+                  label="Phương thức thanh toán dự kiến"
                   options={PAYMENT_OPTIONS}
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
                 />
                 <Input
-                  label="Ghi chú đơn mô phỏng"
-                  placeholder="Ví dụ: Giao thử khung giờ hành chính"
+                  label="Ghi chú đơn hàng"
+                  placeholder="Ví dụ: Giao trong giờ hành chính"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                 />
@@ -429,7 +426,7 @@ export function CartCheckoutView() {
                   fullWidth
                   disabled={summary.itemCount === 0}
                 >
-                  Hoàn tất đơn hàng mô phỏng
+                  Xác nhận ghi nhận đơn hàng
                 </Button>
               </form>
             </div>

@@ -147,7 +147,7 @@ export function ShopCatalogView() {
       showToast({
         variant: 'success',
         title: `Đã thêm "${product.name}" vào giỏ`,
-        description: 'Xem giỏ hàng mô phỏng để chỉnh số lượng hoặc đặt đơn demo.',
+        description: 'Vào giỏ hàng để chỉnh số lượng hoặc gửi yêu cầu đặt hàng tham khảo.',
       });
       return;
     }
@@ -156,7 +156,7 @@ export function ShopCatalogView() {
       showToast({
         variant: 'warning',
         title: 'Sản phẩm tạm hết hàng',
-        description: `"${product.name}" hiện có tồn kho mô phỏng bằng 0.`,
+        description: `"${product.name}" hiện tạm hết hàng.`,
       });
       return;
     }
@@ -164,8 +164,8 @@ export function ShopCatalogView() {
     if (res.error === 'exceeds-stock') {
       showToast({
         variant: 'warning',
-        title: 'Đã đạt giới hạn tồn kho mô phỏng',
-        description: `"${product.name}" chỉ còn tối đa ${res.maxStock ?? product.stock} sản phẩm trong kho mô phỏng.`,
+        title: 'Đã đạt số lượng tối đa',
+        description: `"${product.name}" hiện còn tối đa ${res.maxStock ?? product.stock} sản phẩm.`,
       });
       return;
     }
@@ -183,7 +183,7 @@ export function ShopCatalogView() {
       showToast({
         variant: 'warning',
         title: 'Không thể lưu yêu thích',
-        description: 'Vui lòng kiểm tra dung lượng LocalStorage của trình duyệt.',
+        description: 'Vui lòng kiểm tra dung lượng bộ nhớ trên thiết bị.',
       });
       return;
     }
@@ -197,7 +197,7 @@ export function ShopCatalogView() {
     <ProductCard
       key={product.id}
       name={product.name}
-      producer={product.producer ?? 'Đơn vị Ba Vì (mô phỏng)'}
+      producer={product.producer ?? 'Cơ sở sản xuất Ba Vì'}
       price={product.price}
       category={PRODUCT_CATEGORY_LABELS[product.category]}
       inStock={product.stock > 0}
@@ -216,7 +216,7 @@ export function ShopCatalogView() {
       <PageHero
         eyebrow="TINH HOA BA VÌ"
         title="Sản vật địa phương & Gian hàng xanh"
-        description="Khám phá đặc sản sữa Ba Vì, nông sản Ba Trại và tinh hoa thủ công bản địa. Giá bán, tồn kho và giỏ hàng trong bản này được mô phỏng hoàn toàn trên trình duyệt."
+        description="Khám phá đặc sản sữa Ba Vì, nông sản Ba Trại và tinh hoa thủ công bản địa. Giá bán hiển thị mang tính tham khảo."
         backgroundImage={ASSET_REGISTRY['shop.hero'].src}
         mood="craft"
       />
@@ -226,16 +226,15 @@ export function ShopCatalogView() {
         <div className="bv-shop-stack">
           <div className="bv-shop-panel bv-shop-panel--muted bv-shop-notice">
             <div className="bv-shop-notice-copy">
-              <strong>Danh mục trưng bày & đặt đơn mô phỏng (B06–B07)</strong>
+              <strong>Gian hàng trưng bày sản vật Ba Vì</strong>
               <p>
-                Các sản phẩm khớp trực tiếp đã hiển thị ảnh tư liệu khách hàng; các SKU mẫu chưa
-                có ảnh riêng giữ khung minh họa demo. Mức giá VNĐ, tồn kho, đơn vị cung cấp và giỏ
-                hàng chỉ lưu cục bộ trong trình duyệt, không phát sinh giao dịch thật.
+                Giá bán và số lượng hiển thị mang tính tham khảo. Tính năng thanh toán trực tuyến
+                đang được hoàn thiện; đơn đặt hàng hiện chỉ được ghi nhận trên thiết bị của bạn.
               </p>
             </div>
             <div className="bv-shop-detail-actions">
               <Badge variant="sunflower" size="md">
-                {PRODUCTS_CATALOG.length} sản phẩm mẫu
+                {PRODUCTS_CATALOG.length} sản vật giới thiệu
               </Badge>
               {cartSummary.itemCount > 0 ? (
                 <ButtonLink to={ROUTES.CART} variant="primary" size="sm">
@@ -248,7 +247,7 @@ export function ShopCatalogView() {
           {lastStorageError ? (
             <div className="bv-shop-error-banner" role="alert">
               <strong>Bộ nhớ trình duyệt đang bị giới hạn ({lastStorageError}).</strong> Một số thao
-              tác lưu giỏ hàng hoặc yêu thích không thể ghi xuống LocalStorage.{' '}
+              tác lưu giỏ hàng hoặc yêu thích chưa được ghi nhận.{' '}
               <button
                 type="button"
                 onClick={clearStorageError}
@@ -277,7 +276,7 @@ export function ShopCatalogView() {
                 <span className="bv-shop-group-tab-eyebrow">TOÀN BỘ GIAN HÀNG</span>
                 <span className="bv-shop-group-tab-title">Tất cả 3 nhóm sản vật</span>
                 <span className="bv-shop-group-tab-meta">
-                  {PRODUCTS_CATALOG.length} sản phẩm mô phỏng
+                  {PRODUCTS_CATALOG.length} sản vật
                 </span>
               </button>
 
@@ -348,7 +347,7 @@ export function ShopCatalogView() {
               }
             >
               Thử xóa bớt từ khóa tìm kiếm hoặc chuyển bộ lọc về Tất cả sản vật để xem đầy đủ 12 sản
-              phẩm mô phỏng.
+              vật Ba Vì.
             </EmptyState>
           ) : isDefaultBrowseView ? (
             SHOP_SHOWCASE_GROUPS.map((group) => {
@@ -369,7 +368,7 @@ export function ShopCatalogView() {
               <div className="bv-shop-results-bar">
                 <p className="bv-shop-results-count">
                   Đang hiển thị <strong>{filteredProducts.length}</strong> /{' '}
-                  {PRODUCTS_CATALOG.length} sản phẩm mô phỏng
+                  {PRODUCTS_CATALOG.length} sản vật
                 </p>
                 <Button variant="ghost" size="sm" onClick={handleResetFilters}>
                   Quay lại 3 nhóm trưng bày
@@ -383,7 +382,7 @@ export function ShopCatalogView() {
             <SectionHeading
               eyebrow="TƯ LIỆU SẢN VẬT ĐỊA PHƯƠNG"
               title="Khám phá sản vật bản địa"
-              description="Bộ ảnh tư liệu khách hàng giới thiệu thêm đặc sản, nông sản và văn hóa thủ công Ba Vì (chưa gán SKU bán hàng trực tuyến)."
+              description="Bộ ảnh tư liệu giới thiệu thêm đặc sản, nông sản và văn hóa thủ công truyền thống vùng núi Tản."
             />
             <div className="bv-specialty-showcase-grid">
               {SHOP_SPECIALTY_SHOWCASE.map((item) => {

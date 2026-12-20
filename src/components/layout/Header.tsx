@@ -5,13 +5,12 @@ import {
   Compass,
   Heart,
   Menu,
-  Mountain,
   Search,
   ShoppingBag,
   Trash2,
   UserRound,
 } from 'lucide-react';
-import { asset, media } from '../../config/assets';
+import { asset, BRAND_LOGOS } from '../../config/assets';
 import { buildDestinationDetailRoute } from '../../constants';
 import { CATEGORY_LABELS, EXPLORE_DESTINATION_BY_ID } from '../../data/destinations';
 import { PRODUCT_BY_ID, PRODUCT_CATEGORY_LABELS } from '../../data/productsData';
@@ -21,7 +20,7 @@ import {
   useDestinationFavoritesStore,
 } from '../../stores/destinationFavorites';
 import { useShopStore } from '../../stores/useShopStore';
-import { Badge, Button, Drawer, IconButton, Input, Modal } from '../ui';
+import { Button, Drawer, IconButton, Input, Modal } from '../ui';
 
 export const nav = [
   { to: '/', label: 'Trang chủ' },
@@ -31,22 +30,22 @@ export const nav = [
   { to: '/tinh-hoa', label: 'Tinh hoa Ba Vì' },
 ];
 
-export function BrandMark({ onClick }: { onClick?: () => void }) {
+export function BrandMark({
+  onClick,
+  variant = 'light-bg',
+}: {
+  onClick?: () => void;
+  variant?: 'light-bg' | 'dark-bg';
+}) {
+  const logoSrc = variant === 'dark-bg' ? BRAND_LOGOS.headerDark : BRAND_LOGOS.headerLight;
   return (
     <Link className="bv-brand" to="/" aria-label="Ba Vì — Trang chủ" onClick={onClick}>
-      {media.logo ? (
-        <img src={asset(media.logo)} alt="Ba Vì — Điểm đến du lịch xanh" />
-      ) : (
-        <>
-          <span className="bv-brand-emblem" aria-hidden="true">
-            <Mountain size={26} strokeWidth={1.35} />
-          </span>
-          <span className="bv-brand-text" translate="no">
-            <strong>BA VÌ</strong>
-            <small>HÀ NỘI · VIỆT NAM</small>
-          </span>
-        </>
-      )}
+      <img
+        src={asset(logoSrc)}
+        alt="Ba Vì — Điểm đến du lịch xanh"
+        className="bv-brand-logo"
+        loading="eager"
+      />
     </Link>
   );
 }
@@ -55,7 +54,7 @@ const QUICK_DESTINATIONS = [
   { label: 'Khám phá Ba Vì (Thiên nhiên · Di sản · Nghỉ dưỡng)', to: '/kham-pha' },
   { label: 'Ba Vì News — Câu chuyện từ miền núi Tản', to: '/tin-tuc' },
   { label: 'Thiết kế hành trình cá nhân hóa (6 câu hỏi)', to: '/hanh-trinh/thiet-ke' },
-  { label: 'Hộ chiếu & Dấu chân Ba Vì (Mô phỏng)', to: '/dau-chan/ho-chieu' },
+  { label: 'Hộ chiếu & Dấu chân Ba Vì', to: '/dau-chan/ho-chieu' },
   { label: 'Tinh hoa Ba Vì — Sản vật địa phương', to: '/tinh-hoa' },
 ];
 
@@ -106,7 +105,10 @@ export function Header() {
     <>
       <header className={`bv-header ${isTransparent ? 'header-transparent' : 'is-solid'}`}>
         <div className="bv-header-inner">
-          <BrandMark onClick={() => setDrawerOpen(false)} />
+          <BrandMark
+            variant={isTransparent ? 'dark-bg' : 'light-bg'}
+            onClick={() => setDrawerOpen(false)}
+          />
 
           <nav aria-label="Điều hướng chính" className="bv-nav">
             {nav.map((item) => (
@@ -176,7 +178,7 @@ export function Header() {
         side="right"
         footer={
           <p className="bv-drawer-note">
-            Phiên bản nền tảng: dữ liệu tương tác được lưu cục bộ (LocalStorage) và mô phỏng.
+            Dữ liệu hộ chiếu, hành trình và yêu thích được lưu trực tiếp trên thiết bị của bạn.
           </p>
         }
       >
@@ -231,18 +233,15 @@ export function Header() {
         </div>
       </Drawer>
 
-      {/* Search Integration Modal (Honest scope: no fake live index) */}
+      {/* Quick navigation search modal */}
       <Modal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         title="Tìm kiếm hành trình & điểm đến"
-        description="Cổng tìm kiếm toàn văn sẽ kết nối cùng dữ liệu điểm đến và sản vật ở giai đoạn phát triển tiếp theo."
+        description="Chọn nhanh chuyên mục bạn muốn khám phá tại Ba Vì."
         size="md"
       >
         <div className="bv-search-stack">
-          <div className="bv-search-status">
-            <Badge variant="simulation">Đang phát triển · Phase 03</Badge>
-          </div>
           <Input
             label="Lọc nhanh phân khu"
             name="section-filter"
@@ -285,7 +284,7 @@ export function Header() {
             <Compass size={20} aria-hidden />
             <div>
               <strong>{favoritesCount} mục đã lưu</strong>
-              <span>Lưu cục bộ trên trình duyệt (LocalStorage)</span>
+              <span>Lưu trực tiếp trên thiết bị của bạn</span>
             </div>
           </div>
 

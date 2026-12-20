@@ -315,7 +315,7 @@ export interface EmptyStateProps {
 export function EmptyState({
   title,
   children,
-  eyebrow = 'TRẠNG THÁI MÔ PHỎNG / ĐANG PHÁT TRIỂN',
+  eyebrow = 'THÔNG BÁO',
   icon,
   action,
   className = '',

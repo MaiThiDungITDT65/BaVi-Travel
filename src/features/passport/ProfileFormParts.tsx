@@ -65,7 +65,7 @@ export function AvatarField({ avatarUrl, error, onChange, onError }: AvatarField
             )}
           </div>
           <p className="bv-field-hint">
-            Tự động nén vuông 160×160 px để phù hợp giới hạn LocalStorage trình duyệt.
+            Tự động tối ưu ảnh vuông 160×160 px để lưu gọn trên thiết bị.
           </p>
         </div>
       </div>

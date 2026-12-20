@@ -287,7 +287,7 @@ export function DestinationDetailPage() {
               <h2>
                 {destination.galleryItems.some((item) => Boolean(item.path))
                   ? 'Không gian hình ảnh điểm đến'
-                  : 'Không gian minh họa (Chờ ảnh chính thức từ khách hàng)'}
+                  : 'Hình ảnh điểm đến (Đang cập nhật)'}
               </h2>
               <ImageGallery
                 key={destination.id}
@@ -357,7 +357,7 @@ export function DestinationDetailPage() {
                   <span>{stamp.id}</span>
                 </div>
                 <div className="bv-detail-stamp-copy">
-                  <span className="eyebrow">DẤU MỘC HỘ CHIẾU BA VÌ (MÔ PHỎNG)</span>
+                  <span className="eyebrow">DẤU MỘC HỘ CHIẾU BA VÌ</span>
                   <h3>
                     Dấu mộc {stamp.id}: {stamp.name}
                   </h3>

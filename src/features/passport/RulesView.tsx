@@ -31,8 +31,8 @@ export function RulesView() {
     setMessage('');
     showToast({
       variant: 'success',
-      title: 'Đã ghi nhận yêu cầu hỗ trợ (mô phỏng)',
-      description: 'Yêu cầu demo chỉ hiển thị xác nhận tại chỗ, không gửi dữ liệu ra máy chủ.',
+      title: 'Đã ghi nhận yêu cầu hỗ trợ',
+      description: 'Yêu cầu của bạn được lưu trên thiết bị này để tiện theo dõi (chưa kết nối tổng đài trực tuyến).',
     });
   };
 
@@ -43,8 +43,8 @@ export function RulesView() {
           <SectionHeading
             eyebrow="THỂ LỆ CHƯƠNG TRÌNH"
             title="Thể lệ Dấu chân Ba Vì & Hệ thống Xu xanh"
-            description="Đầy đủ 9 điều theo tài liệu đặc tả chương trình. Ở phiên bản hiện tại, toàn bộ dữ liệu check-in, Xu xanh, trò chơi và voucher chạy ở chế độ mô phỏng LocalStorage."
-            action={<Badge variant="simulation">9 Điều thể lệ · Mô phỏng LocalStorage</Badge>}
+            description="Đầy đủ 9 điều theo thể lệ chương trình Dấu chân Ba Vì. Dữ liệu check-in, Xu xanh, trò chơi và voucher hiện được lưu trực tiếp trên thiết bị của bạn."
+            action={<Badge variant="sunflower">9 Điều thể lệ</Badge>}
           />
 
           <div className="bv-rules-articles">
@@ -64,8 +64,8 @@ export function RulesView() {
             <div>
               <h4>Cần hỗ trợ hoặc giải đáp thêm?</h4>
               <p>
-                Gửi câu hỏi về trải nghiệm check-in, trò chơi, Hái lộc hoặc đổi thưởng (hiện ở chế
-                độ mô phỏng cục bộ).
+                Gửi câu hỏi về trải nghiệm check-in, trò chơi, Hái lộc hoặc đổi thưởng (hiện lưu
+                ghi nhận trên thiết bị của bạn).
               </p>
             </div>
             <Button
@@ -82,8 +82,8 @@ export function RulesView() {
       <Modal
         open={supportOpen}
         onClose={() => setSupportOpen(false)}
-        title="Gửi yêu cầu hỗ trợ (Mô phỏng)"
-        description="Form minh họa cho Điều 9 · Không gửi thông tin cá nhân thật ra máy chủ bên ngoài."
+        title="Gửi yêu cầu hỗ trợ"
+        description="Ghi nhận câu hỏi của bạn trên thiết bị này (chưa gửi ra máy chủ bên ngoài)."
         size="md"
       >
         <form className="bv-modal-form" onSubmit={handleSupportSubmit} noValidate>

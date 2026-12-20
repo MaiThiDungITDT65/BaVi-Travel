@@ -143,7 +143,7 @@ export const PASSPORT_PROGRAM_RULES: readonly PassportProgramRule[] = [
     title: 'Điều 1. Đối tượng tham gia',
     points: [
       'Chương trình dành cho du khách trong nước và quốc tế có nhu cầu tìm hiểu, khám phá và trải nghiệm du lịch Ba Vì.',
-      'Người dùng có thể tham gia các trò chơi trực tuyến miễn phí. Để lưu thành tích, tích lũy Xu xanh, sở hữu hộ chiếu điện tử và đổi thưởng, người tham gia cần tạo hồ sơ hộ chiếu trên website (hiện chạy ở chế độ mô phỏng LocalStorage).',
+      'Người dùng có thể tham gia các trò chơi trực tuyến miễn phí. Để lưu thành tích, tích lũy Xu xanh, sở hữu hộ chiếu điện tử và đổi thưởng, người tham gia cần tạo hồ sơ hộ chiếu ngay trên thiết bị này.',
     ],
   },
   {
@@ -174,7 +174,7 @@ export const PASSPORT_PROGRAM_RULES: readonly PassportProgramRule[] = [
     title: 'Điều 4. Quy định sử dụng hộ chiếu điện tử',
     points: [
       'Hộ chiếu Ba Vì là sản phẩm trải nghiệm du lịch điện tử, không có giá trị thay thế giấy tờ tùy thân.',
-      'Người dùng cần quét mã QR hợp lệ tại điểm đến (hoặc nhập mã mô phỏng trong bản demo) để nhận dấu mộc; mỗi địa điểm tương ứng với một dấu mộc trong bộ sưu tập.',
+      'Người dùng cần quét mã QR hợp lệ tại điểm đến (hoặc nhập mã điểm đến BAVI-P01..P12) để nhận dấu mộc; mỗi địa điểm tương ứng với một dấu mộc trong bộ sưu tập.',
       'Dấu mộc được lưu trong tài khoản kể cả khi người dùng đã sử dụng Xu để đổi thưởng.',
       'Hình ảnh và nhật ký cá nhân chỉ được công khai khi người dùng chủ động lựa chọn chia sẻ; người dùng có quyền chỉnh sửa hoặc xóa hình ảnh và nội dung kỷ niệm của mình.',
     ],
@@ -222,7 +222,7 @@ export const PASSPORT_PROGRAM_RULES: readonly PassportProgramRule[] = [
     articleNumber: 9,
     title: 'Điều 9. Hỗ trợ và giải đáp',
     points: [
-      'Trong trường hợp gặp khó khăn khi tham gia trò chơi, tích Xu, quét mã hoặc sử dụng voucher, người dùng có thể gửi yêu cầu tại mục Hỗ trợ trên website Du lịch Ba Vì (bản hiện tại lưu mô phỏng cục bộ trên trình duyệt).',
+      'Trong trường hợp gặp khó khăn khi tham gia trò chơi, tích Xu, quét mã hoặc sử dụng voucher, người dùng có thể gửi yêu cầu tại mục Hỗ trợ trên website Du lịch Ba Vì (hiện lưu ghi nhận trên thiết bị này).',
     ],
   },
 ] as const;

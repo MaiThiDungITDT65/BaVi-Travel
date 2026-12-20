@@ -1,10 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { ASSET_REGISTRY, asset, resolveAssetUrl } from '../src/config/assets';
+import {
+  ASSET_REGISTRY,
+  asset,
+  BRAND_LOGOS,
+  getPassportStampAssetSlot,
+  resolveAssetUrl,
+} from '../src/config/assets';
+import { STAMP_IDS } from '../src/constants';
 import { EXPLORE_DESTINATIONS } from '../src/data/destinations';
 import { PRODUCTS_CATALOG, SHOP_SPECIALTY_SHOWCASE } from '../src/data/productsData';
+import { formatPublicCode } from '../src/utils';
 
 const PUBLIC_CLIENT_IMAGES = new Set(
   Object.keys(import.meta.glob('../public/assets/images/**/*')).map((key) =>
+    key.replace('../public/', ''),
+  ),
+);
+
+const PUBLIC_BRANDING_FILES = new Set(
+  Object.keys(import.meta.glob('../public/assets/branding/*.webp')).map((key) =>
     key.replace('../public/', ''),
   ),
 );
@@ -15,10 +29,19 @@ const PUBLIC_DEMO_SVGS = new Set(
   ),
 );
 
+const STAMP_SVG_RAW = import.meta.glob('../public/assets/images/passport/stamps/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
 function expectLocalAssetExists(relPath: string): void {
   expect(resolveAssetUrl(relPath)).toBeDefined();
   expect(/^(https?:)?\/\//i.test(relPath)).toBe(false);
-  const exists = PUBLIC_CLIENT_IMAGES.has(relPath) || PUBLIC_DEMO_SVGS.has(relPath);
+  const exists =
+    PUBLIC_CLIENT_IMAGES.has(relPath) ||
+    PUBLIC_BRANDING_FILES.has(relPath) ||
+    PUBLIC_DEMO_SVGS.has(relPath);
   expect(exists, `Missing public asset: ${relPath}`).toBe(true);
 }
 
@@ -38,13 +61,37 @@ describe('assets', () => {
     expect(resolveAssetUrl(null)).toBeUndefined();
   });
 
+  it('verifies approved client branding logos and favicon exist locally', () => {
+    const logoPaths = Object.values(BRAND_LOGOS);
+    expect(logoPaths).toHaveLength(4);
+    expect(PUBLIC_BRANDING_FILES.size).toBe(4);
+    for (const rel of logoPaths) {
+      expectLocalAssetExists(rel);
+    }
+    expect(ASSET_REGISTRY['brand.logo']?.status).toBe('ready');
+    expect(ASSET_REGISTRY['brand.logo']?.src).toBe(BRAND_LOGOS.headerLight);
+    expect(ASSET_REGISTRY['brand.logo.dark']?.src).toBe(BRAND_LOGOS.headerDark);
+    expect(ASSET_REGISTRY['brand.icon']?.src).toBe(BRAND_LOGOS.icon);
+  });
+
+  it('verifies all 12 clean passport stamp SVGs P01–P12 exist and contain zero DEMO labels', () => {
+    expect(STAMP_IDS).toHaveLength(12);
+    expect(Object.keys(STAMP_SVG_RAW)).toHaveLength(12);
+
+    for (const stampId of STAMP_IDS) {
+      const slot = getPassportStampAssetSlot(stampId);
+      expect(slot?.status).toBe('ready');
+      expect(slot?.src).toBe(`assets/images/passport/stamps/${stampId.toLowerCase()}.svg`);
+      expectLocalAssetExists(slot!.src!);
+
+      const rawSvg = STAMP_SVG_RAW[`../public/${slot!.src!}`];
+      expect(rawSvg).toBeTruthy();
+      expect(rawSvg.toUpperCase()).not.toContain('DEMO');
+    }
+  });
+
   it('keeps unconfirmed media pending while verifying every ready registry slot exists locally', () => {
     const pendingIds = [
-      'brand.logo',
-      'destination.D02',
-      'destination.D03',
-      'destination.D16',
-      'destination.D19',
       'news.bai-3.img-3',
       'news.bai-4.video',
       'journey.map.placeholder',
@@ -55,7 +102,13 @@ describe('assets', () => {
       expect(ASSET_REGISTRY[id]?.src).toBeNull();
     }
 
-    // Videos must remain unintegrated in Phase 08.6.1
+    // All 20 canonical destinations D01–D20 are now ready
+    for (const dest of EXPLORE_DESTINATIONS) {
+      expect(ASSET_REGISTRY[`destination.${dest.id}`]?.status).toBe('ready');
+      expect(ASSET_REGISTRY[`destination.${dest.id}`]?.src).toBeTruthy();
+    }
+
+    // Videos must remain unintegrated in Phase 08.6.1 + 08.6.2
     expect(ASSET_REGISTRY['home.hero'].videoSrc).toBeNull();
     expect(ASSET_REGISTRY['news.bai-4.video'].videoSrc).toBeNull();
 
@@ -65,7 +118,7 @@ describe('assets', () => {
     expect(ASSET_REGISTRY['news.bai-4.cover'].src).toBe(ASSET_REGISTRY['news.bai-2.img-1'].src);
 
     const readySlots = Object.values(ASSET_REGISTRY).filter((slot) => slot.status === 'ready');
-    expect(readySlots.length).toBeGreaterThanOrEqual(45);
+    expect(readySlots.length).toBeGreaterThanOrEqual(60);
     for (const slot of readySlots) {
       expect(slot.src, `Ready slot ${slot.id} must define src`).toBeTruthy();
       expectLocalAssetExists(slot.src!);
@@ -101,7 +154,7 @@ describe('assets', () => {
     }
   });
 
-  it('ensures every client image file under public/assets/images is referenced in code', () => {
+  it('ensures every client image & clean stamp file under public/assets/images is referenced in code', () => {
     const referenced = new Set<string>();
     for (const slot of Object.values(ASSET_REGISTRY)) {
       if (slot.src) referenced.add(slot.src);
@@ -123,9 +176,16 @@ describe('assets', () => {
       }
     }
 
-    expect(PUBLIC_CLIENT_IMAGES.size).toBe(63);
+    // 71 photos (63 initial + 8 supplementary) + 12 clean stamp SVGs = 83
+    expect(PUBLIC_CLIENT_IMAGES.size).toBe(83);
     for (const rel of PUBLIC_CLIENT_IMAGES) {
-      expect(referenced.has(rel), `Unreferenced client image: ${rel}`).toBe(true);
+      expect(referenced.has(rel), `Unreferenced public asset: ${rel}`).toBe(true);
     }
+  });
+
+  it('strips internal DEMO- prefix from guest-facing voucher and order codes', () => {
+    expect(formatPublicCode('DEMO-BV-V02-001')).toBe('BV-V02-001');
+    expect(formatPublicCode('DEMO-ORD-20261220-1234')).toBe('ORD-20261220-1234');
+    expect(formatPublicCode('BV-V01-001')).toBe('BV-V01-001');
   });
 });

@@ -345,7 +345,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Cảnh quan thác nước, suối tự nhiên và cây xanh rợp bóng.',
       'Điểm dừng tích hợp dấu mộc Hộ chiếu P04 (Sơn thủy hữu tình).',
     ],
-    experiences: ['Tản bộ ngắm thác nước và suối rừng', 'Nghỉ ngơi thư giãn giữa thiên nhiên', 'Check-in mô phỏng nhận dấu mộc P04'],
+    experiences: ['Tản bộ ngắm thác nước và suối rừng', 'Nghỉ ngơi thư giãn giữa thiên nhiên', 'Check-in nhận dấu mộc P04'],
     facilities: ['Khuôn viên cảnh quan sinh thái suối thác'],
     suitableFor: ['Gia đình', 'Cặp đôi', 'Nhóm bạn thích không gian sinh thái'],
     needsConfirmation: ['Khu vực hoạt động khi trời mưa', 'Giá vé và giờ mở cửa cập nhật theo mùa'],
@@ -886,6 +886,22 @@ const DESTINATION_GALLERY_MEDIA: Partial<
       caption: 'Những tầng mây trắng đan xen cùng sắc xanh núi rừng Ba Vì.',
     },
   ],
+  D02: [
+    {
+      path: 'assets/images/destinations/rung-thong-cot-400m.jpg',
+      caption: 'Rừng thông tại khu vực cốt 400 m thuộc Vườn quốc gia Ba Vì (Nguồn ảnh: Cùng Phượt).',
+    },
+  ],
+  D03: [
+    {
+      path: 'assets/images/destinations/rung-hoa-da-quy.jpg',
+      caption: 'Đường hoa dã quỳ nở rộ vào mùa thu tại Vườn quốc gia Ba Vì (Nguồn ảnh: Vườn quốc gia Ba Vì).',
+    },
+    {
+      path: 'assets/images/destinations/rung-hoa-da-quy-02.jpg',
+      caption: 'Du khách tham quan và chụp ảnh mùa hoa dã quỳ (Nguồn ảnh: Vườn quốc gia Ba Vì).',
+    },
+  ],
   D04: [
     {
       path: 'assets/images/destinations/nha-tho-co.jpg',
@@ -990,6 +1006,12 @@ const DESTINATION_GALLERY_MEDIA: Partial<
       caption: 'Hoạt động tham quan tại nhóm trang trại bò sữa Ba Vì (cần xác nhận cơ sở cụ thể).',
     },
   ],
+  D16: [
+    {
+      path: 'assets/images/destinations/nong-trai-trai-nghiem.webp',
+      caption: 'Hoạt động trải nghiệm bắt cá tại nông trại tham khảo ở Ba Vì (không phải xác nhận đối tác · Nguồn ảnh: Kim Thoa / Người Đưa Tin).',
+    },
+  ],
   D17: [
     {
       path: 'assets/images/destinations/cam-trai-da-ngoai.jpg',
@@ -1012,6 +1034,16 @@ const DESTINATION_GALLERY_MEDIA: Partial<
     {
       path: 'assets/images/shop/duoc-lieu-ba-vi-02.jpg',
       caption: 'Công đoạn sơ chế thảo dược truyền thống của đồng bào Dao.',
+    },
+  ],
+  D19: [
+    {
+      path: 'assets/images/destinations/co-so-gioi-thieu-dac-san.jpg',
+      caption: 'Ảnh trưng bày đặc sản Ba Vì tại sự kiện OCOP (không phải ảnh mặt tiền cơ sở · Nguồn ảnh: COBOVAMILK / Cổng TTĐT xã Suối Hai).',
+    },
+    {
+      path: 'assets/images/shop/con-bo-vang-ba-vi-ocop.jpg',
+      caption: 'Gian trưng bày sản phẩm sữa OCOP Ba Vì tham khảo tại sự kiện (Nguồn ảnh: COBOVAMILK / Cổng TTĐT xã Suối Hai).',
     },
   ],
   D20: [

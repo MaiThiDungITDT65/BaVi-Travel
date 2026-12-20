@@ -89,7 +89,7 @@ export async function resizeAvatarFileToDataUrl(file: File): Promise<ImageProces
   return processImageFile(file, {
     maxLength: MAX_AVATAR_DATA_URL_LENGTH,
     qualities: [0.82, 0.72, 0.6],
-    sizeErrorMessage: 'Ảnh sau khi nén vẫn vượt giới hạn lưu trữ LocalStorage.',
+    sizeErrorMessage: 'Ảnh sau khi tối ưu vẫn vượt giới hạn lưu trữ trên thiết bị.',
     draw: (ctx, img, canvas) => {
       canvas.width = AVATAR_SIZE_PX;
       canvas.height = AVATAR_SIZE_PX;

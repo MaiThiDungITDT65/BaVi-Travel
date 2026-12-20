@@ -128,3 +128,8 @@ export function formatTripDuration(spec: TripDurationSpec): string {
   if (spec.nights > 0) return `${spec.days} ngày ${spec.nights} đêm`;
   return `${spec.days} ngày`;
 }
+
+/** Strips internal `DEMO-` prefixes from voucher or order codes shown on guest-facing UI. */
+export function formatPublicCode(code: string): string {
+  return code.replace(/^DEMO-/i, '');
+}

@@ -21,5 +21,5 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | B05 | B | Voucher and wallet, expiry, terms | Done (T01 verified on `integration/bavi-ab`) |
 | B06 | B | Shop catalog, details, favorites | Done (T01 verified; 12/12 SVG loaded) |
 | B07 | B | Cart and demo order | Done (T01 verified on `integration/bavi-ab`) |
-| T01 | A+B | Cross-module tests and asset replacement | Done (Chrome preview QA + 111/111 unit tests; official client assets pending) |
+| T01 | A+B | Cross-module tests and asset replacement | Done (Phase 08.6.1+08.6.2: 71 photos, 4 logo WebPs, 12 clean SVG stamps, public UI polish; 116/116 tests + 7-viewport Chrome QA PASS; videos pending) |
 | T02 | A | Production deploy after approval | Pending |

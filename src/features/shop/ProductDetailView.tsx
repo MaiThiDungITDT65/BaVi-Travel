@@ -47,7 +47,7 @@ export function ProductDetailView() {
         <PageHero
           eyebrow="TINH HOA BA VÌ"
           title="Không tìm thấy sản vật"
-          description="Liên kết sản phẩm không khớp với danh mục mô phỏng hiện có."
+          description="Liên kết sản phẩm không khớp với danh mục sản vật hiện có."
           mood="craft"
         />
         <ShopSubNav />
@@ -60,7 +60,7 @@ export function ProductDetailView() {
               </ButtonLink>
             }
           >
-            Vui lòng trở về danh mục Tinh hoa Ba Vì để chọn sản phẩm mô phỏng khác.
+            Vui lòng trở về danh mục Tinh hoa Ba Vì để chọn sản vật khác.
           </EmptyState>
         </Container>
       </>
@@ -81,7 +81,7 @@ export function ProductDetailView() {
       showToast({
         variant: 'warning',
         title: 'Sản phẩm tạm hết hàng',
-        description: 'Tồn kho mô phỏng của mặt hàng này đang bằng 0.',
+        description: 'Sản phẩm này hiện tạm hết hàng.',
       });
       return;
     }
@@ -100,11 +100,11 @@ export function ProductDetailView() {
     if (res.error === 'exceeds-stock') {
       showToast({
         variant: 'warning',
-        title: 'Vượt quá tồn kho mô phỏng',
+        title: 'Đã đạt số lượng tối đa',
         description:
           inCartQuantity > 0
             ? `Giỏ hàng đã có ${inCartQuantity}/${product.stock} sản phẩm.`
-            : `Kho mô phỏng chỉ còn ${product.stock} sản phẩm.`,
+            : `Hiện chỉ còn ${product.stock} sản phẩm.`,
       });
       return;
     }
@@ -112,7 +112,7 @@ export function ProductDetailView() {
     showToast({
       variant: 'warning',
       title: 'Không thể thêm vào giỏ hàng',
-      description: 'Vui lòng kiểm tra bộ nhớ LocalStorage.',
+      description: 'Vui lòng kiểm tra bộ nhớ trên thiết bị.',
     });
   };
 
@@ -121,7 +121,7 @@ export function ProductDetailView() {
       showToast({
         variant: 'warning',
         title: 'Sản phẩm tạm hết hàng',
-        description: 'Không thể đặt đơn mô phỏng với mặt hàng có tồn kho bằng 0.',
+        description: 'Sản phẩm tạm hết hàng, chưa thể đặt mua.',
       });
       return;
     }
@@ -140,7 +140,7 @@ export function ProductDetailView() {
     showToast({
       variant: 'warning',
       title: 'Không thể chuyển tới giỏ hàng',
-      description: 'Vui lòng kiểm tra lại số lượng tồn kho mô phỏng.',
+      description: 'Vui lòng kiểm tra lại số lượng sản phẩm.',
     });
   };
 
@@ -150,7 +150,7 @@ export function ProductDetailView() {
       showToast({
         variant: 'warning',
         title: 'Không thể lưu yêu thích',
-        description: 'Lỗi ghi nhận LocalStorage.',
+        description: 'Không thể lưu yêu thích trên thiết bị này.',
       });
       return;
     }
@@ -194,11 +194,11 @@ export function ProductDetailView() {
               <div className="bv-shop-badges">
                 <Badge variant="forest">{PRODUCT_CATEGORY_LABELS[product.category]}</Badge>
                 {product.stock > 0 ? (
-                  <Badge variant="green">{`Còn ${product.stock} (mô phỏng)`}</Badge>
+                  <Badge variant="green">{`Còn ${product.stock} sản phẩm`}</Badge>
                 ) : (
-                  <Badge variant="outline">Hết hàng tạm thời</Badge>
+                  <Badge variant="outline">Tạm hết hàng</Badge>
                 )}
-                <Badge variant="sunflower">Dữ liệu mô phỏng</Badge>
+                <Badge variant="ivory">Giá tham khảo</Badge>
               </div>
 
               <div className="bv-shop-detail-price">{formatVnd(product.price)}</div>
@@ -207,8 +207,8 @@ export function ProductDetailView() {
               <p className="bv-shop-detail-origin">{product.originNote}</p>
 
               <div className="bv-shop-panel bv-shop-panel--sm bv-shop-panel--muted bv-shop-supplier-box">
-                <strong>{supplier?.name ?? product.producer ?? 'Đơn vị cung cấp mô phỏng'}</strong>
-                <p>{supplier?.address ?? 'Huyện Ba Vì (dữ liệu mô phỏng)'}</p>
+                <strong>{product.producer ?? supplier?.name ?? 'Cơ sở sản xuất Ba Vì'}</strong>
+                <p>{supplier?.address ?? 'Khu vực Ba Vì, Hà Nội'}</p>
                 {supplier?.contactNote ? <p>{supplier.contactNote}</p> : null}
               </div>
 
@@ -239,10 +239,10 @@ export function ProductDetailView() {
 
                 <span style={{ fontSize: 'var(--text-caption)', color: 'var(--color-ink-muted)' }}>
                   {product.stock <= 0
-                    ? 'Sản phẩm tạm hết trong kho mô phỏng.'
+                    ? 'Sản phẩm tạm hết hàng.'
                     : inCartQuantity > 0
                       ? `Trong giỏ đã có ${inCartQuantity} · Có thể thêm tối đa ${remainingStock}`
-                      : `Tồn kho mô phỏng: ${product.stock}`}
+                      : `Số lượng tham khảo: ${product.stock}`}
                 </span>
               </div>
 
@@ -253,7 +253,7 @@ export function ProductDetailView() {
                   disabled={product.stock <= 0}
                   onClick={handleBuyNow}
                 >
-                  Mua ngay (mô phỏng)
+                  Đặt mua ngay
                 </Button>
                 <Button
                   variant="accent"
@@ -283,9 +283,9 @@ export function ProductDetailView() {
 
           <div className="bv-shop-panel bv-shop-panel--lg bv-shop-panel--muted">
             <SectionHeading
-              eyebrow="THÔNG TIN CHI TIẾT MÔ PHỎNG"
+              eyebrow="THÔNG TIN CHI TIẾT"
               title="Quy cách & gợi ý bảo quản"
-              description="Thông số bên dưới dùng cho mục đích trình diễn; dữ liệu chính thức sẽ được cập nhật khi khách hàng cung cấp."
+              description="Thông số tham khảo dành cho du khách; thông tin chính thức sẽ được cập nhật khi đối tác xác nhận."
             />
             <dl className="bv-shop-specs-grid" style={{ marginTop: 'var(--space-4)' }}>
               <div className="bv-shop-spec-item">
@@ -306,11 +306,11 @@ export function ProductDetailView() {
               </div>
               <div className="bv-shop-spec-item">
                 <dt>Ghi chú chứng nhận</dt>
-                <dd>{product.certification ?? 'Dữ liệu mô phỏng demo.'}</dd>
+                <dd>{product.certification ?? 'Đang cập nhật thông tin từ đơn vị cung cấp.'}</dd>
               </div>
               <div className="bv-shop-spec-item">
-                <dt>Trạng thái giao dịch</dt>
-                <dd>Chỉ hỗ trợ giỏ hàng và đặt đơn mô phỏng trên trình duyệt (status: demo).</dd>
+                <dt>Hình thức đặt hàng</dt>
+                <dd>Ghi nhận đơn đặt hàng trên thiết bị (chưa kết nối thanh toán trực tuyến).</dd>
               </div>
             </dl>
           </div>
@@ -327,7 +327,7 @@ export function ProductDetailView() {
                   <ProductCard
                     key={item.id}
                     name={item.name}
-                    producer={item.producer ?? 'Đơn vị Ba Vì (mô phỏng)'}
+                    producer={item.producer ?? 'Cơ sở sản xuất Ba Vì'}
                     price={item.price}
                     category={PRODUCT_CATEGORY_LABELS[item.category]}
                     inStock={item.stock > 0}
@@ -359,7 +359,7 @@ export function ProductDetailView() {
                           title:
                             res.error === 'out-of-stock'
                               ? 'Sản phẩm tạm hết hàng'
-                              : 'Đã đạt giới hạn tồn kho mô phỏng',
+                              : 'Đã đạt số lượng tối đa',
                         });
                       }
                     }}

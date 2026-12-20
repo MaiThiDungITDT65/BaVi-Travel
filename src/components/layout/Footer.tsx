@@ -22,7 +22,7 @@ export function Footer() {
 
       <div className="container bv-footer-top">
         <div className="bv-footer-statement">
-          <BrandMark />
+          <BrandMark variant="dark-bg" />
           <p className="bv-footer-tagline">
             BA VÌ – ĐIỂM ĐẾN DU LỊCH XANH · Kết nối di sản và cộng đồng
           </p>
@@ -73,15 +73,15 @@ export function Footer() {
         <section aria-label="Thông tin liên hệ chính thức">
           <h3 className="bv-footer-heading">Liên hệ chính thức</h3>
           <div className="bv-footer-slot">
-            <span className="bv-footer-slot-label">Đầu mối Ban Quản lý & Tư vấn</span>
+            <span className="bv-footer-slot-label">Đầu mối Ban Quản lý &amp; Tư vấn</span>
             <p>
-              Vị trí dành cho địa chỉ, đường dây nóng và email chính thức (cập nhật khi khách hàng
-              xác nhận thông tin).
+              Địa chỉ, đường dây nóng và email chính thức sẽ được cập nhật khi hoàn tất thông tin
+              công bố.
             </p>
           </div>
           <div className="bv-footer-slot">
             <span className="bv-footer-slot-label">Hợp tác đối tác địa phương</span>
-            <p>Danh sách cơ sở lưu trú, ẩm thực và điểm check-in QR sẽ công bố sau khi ký kết.</p>
+            <p>Danh sách cơ sở lưu trú, ẩm thực và điểm check-in QR sẽ sớm được công bố.</p>
           </div>
         </section>
 
@@ -115,8 +115,9 @@ export function Footer() {
         <div className="bv-footer-sim">
           <ShieldCheck size={16} aria-hidden />
           <span>
-            Bản phát triển giao diện & mô phỏng trải nghiệm: dữ liệu hộ chiếu, Xu xanh, voucher và
-            giỏ hàng chỉ lưu cục bộ (LocalStorage), không phát sinh giao dịch thực tế.
+            Thông tin giá vé, lịch trình và sản vật mang tính tham khảo. Dữ liệu hộ chiếu, Xu xanh,
+            voucher và giỏ hàng được lưu trên thiết bị của bạn và chưa phát sinh giao dịch thanh
+            toán trực tuyến.
           </span>
         </div>
 

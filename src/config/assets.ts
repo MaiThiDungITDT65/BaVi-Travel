@@ -1,4 +1,4 @@
-import type { DestinationId } from '../types';
+import type { DestinationId, StampId } from '../types';
 
 export type MediaMood = 'forest' | 'heritage' | 'tea' | 'lake' | 'craft' | 'news';
 
@@ -13,6 +13,14 @@ export interface AssetSlot {
   status: 'pending' | 'ready';
 }
 
+/** Approved client brand logo assets (original colors & proportions preserved). */
+export const BRAND_LOGOS = {
+  headerLight: 'assets/branding/bavi-logo-header-light-bg.webp',
+  headerDark: 'assets/branding/bavi-logo-header-dark-bg.webp',
+  full: 'assets/branding/bavi-logo-full.webp',
+  icon: 'assets/branding/bavi-icon.webp',
+} as const;
+
 /**
  * Legacy compatibility surface used by Foundation layout & Home Hero.
  * Relative paths resolve against Vite `BASE_URL` (`/BaVi-Travel/`).
@@ -21,7 +29,7 @@ export interface AssetSlot {
 export const media = {
   heroVideo: null as string | null,
   heroPoster: 'assets/images/news/bai-2-img-1.jpg' as string | null,
-  logo: null as string | null,
+  logo: BRAND_LOGOS.headerLight as string | null,
 };
 
 /**
@@ -33,11 +41,131 @@ export const media = {
 export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'brand.logo': {
     id: 'brand.logo',
-    src: media.logo,
-    alt: 'Logo chính thức Ba Vì Travel',
-    recommendedSize: 'SVG vector (chiều cao đề xuất 44–56px)',
+    src: BRAND_LOGOS.headerLight,
+    alt: 'Logo chính thức Ba Vì — Điểm đến du lịch xanh',
+    recommendedSize: 'WebP trong suốt (cao 44–48px desktop, 36–40px mobile)',
     mood: 'forest',
-    status: 'pending',
+    status: 'ready',
+  },
+  'brand.logo.dark': {
+    id: 'brand.logo.dark',
+    src: BRAND_LOGOS.headerDark,
+    alt: 'Logo Ba Vì phiên bản dành cho nền tối',
+    recommendedSize: 'WebP trong suốt viền kem mảnh',
+    mood: 'forest',
+    status: 'ready',
+  },
+  'brand.logo.full': {
+    id: 'brand.logo.full',
+    src: BRAND_LOGOS.full,
+    alt: 'Logo Ba Vì đầy đủ bố cục và slogan',
+    recommendedSize: 'WebP nền sáng',
+    mood: 'forest',
+    status: 'ready',
+  },
+  'brand.icon': {
+    id: 'brand.icon',
+    src: BRAND_LOGOS.icon,
+    alt: 'Biểu tượng Ba Vì Travel (favicon)',
+    recommendedSize: 'WebP vuông',
+    mood: 'forest',
+    status: 'ready',
+  },
+  'passport.stamp.P01': {
+    id: 'passport.stamp.P01',
+    src: 'assets/images/passport/stamps/p01.svg',
+    alt: 'Dấu mộc P01 — Đại ngàn xanh (Vườn quốc gia Ba Vì)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'forest',
+    status: 'ready',
+  },
+  'passport.stamp.P02': {
+    id: 'passport.stamp.P02',
+    src: 'assets/images/passport/stamps/p02.svg',
+    alt: 'Dấu mộc P02 — Dòng suối xanh (Khoang Xanh – Suối Tiên)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'lake',
+    status: 'ready',
+  },
+  'passport.stamp.P03': {
+    id: 'passport.stamp.P03',
+    src: 'assets/images/passport/stamps/p03.svg',
+    alt: 'Dấu mộc P03 — Huyền tích Ao Vua (Khu du lịch Ao Vua)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'lake',
+    status: 'ready',
+  },
+  'passport.stamp.P04': {
+    id: 'passport.stamp.P04',
+    src: 'assets/images/passport/stamps/p04.svg',
+    alt: 'Dấu mộc P04 — Sơn thủy hữu tình (Thiên Sơn – Suối Ngà)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'forest',
+    status: 'ready',
+  },
+  'passport.stamp.P05': {
+    id: 'passport.stamp.P05',
+    src: 'assets/images/passport/stamps/p05.svg',
+    alt: 'Dấu mộc P05 — Dấu ấn lịch sử (Khu di tích K9 – Đá Chông)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'heritage',
+    status: 'ready',
+  },
+  'passport.stamp.P06': {
+    id: 'passport.stamp.P06',
+    src: 'assets/images/passport/stamps/p06.svg',
+    alt: 'Dấu mộc P06 — Đỉnh thiêng Tản Viên (Đền Thượng)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'heritage',
+    status: 'ready',
+  },
+  'passport.stamp.P07': {
+    id: 'passport.stamp.P07',
+    src: 'assets/images/passport/stamps/p07.svg',
+    alt: 'Dấu mộc P07 — Linh thiêng núi Tản (Đền Trung)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'heritage',
+    status: 'ready',
+  },
+  'passport.stamp.P08': {
+    id: 'passport.stamp.P08',
+    src: 'assets/images/passport/stamps/p08.svg',
+    alt: 'Dấu mộc P08 — Về miền huyền tích (Đền Hạ)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'heritage',
+    status: 'ready',
+  },
+  'passport.stamp.P09': {
+    id: 'passport.stamp.P09',
+    src: 'assets/images/passport/stamps/p09.svg',
+    alt: 'Dấu mộc P09 — Bình yên mặt hồ (Hồ Suối Hai)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'lake',
+    status: 'ready',
+  },
+  'passport.stamp.P10': {
+    id: 'passport.stamp.P10',
+    src: 'assets/images/passport/stamps/p10.svg',
+    alt: 'Dấu mộc P10 — Hương chè xứ Đoài (Đồi chè Ba Trại)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'tea',
+    status: 'ready',
+  },
+  'passport.stamp.P11': {
+    id: 'passport.stamp.P11',
+    src: 'assets/images/passport/stamps/p11.svg',
+    alt: 'Dấu mộc P11 — Vị ngọt Ba Vì (Trang trại bò sữa)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'craft',
+    status: 'ready',
+  },
+  'passport.stamp.P12': {
+    id: 'passport.stamp.P12',
+    src: 'assets/images/passport/stamps/p12.svg',
+    alt: 'Dấu mộc P12 — Tri thức đại ngàn (Bản Miền)',
+    recommendedSize: 'SVG 400x400',
+    mood: 'craft',
+    status: 'ready',
   },
   'home.hero': {
     id: 'home.hero',
@@ -115,19 +243,19 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   },
   'destination.D02': {
     id: 'destination.D02',
-    src: null,
-    alt: 'Rừng thông cốt 400 m — Không gian rừng thông xanh mát và khu vực dã ngoại',
+    src: 'assets/images/destinations/rung-thong-cot-400m.jpg',
+    alt: 'Rừng thông cốt 400 m — Không gian rừng thông xanh mát tại Vườn quốc gia Ba Vì (Nguồn: Cùng Phượt)',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'forest',
-    status: 'pending',
+    status: 'ready',
   },
   'destination.D03': {
     id: 'destination.D03',
-    src: null,
-    alt: 'Rừng hoa dã quỳ Ba Vì — Sắc vàng mùa thu rực rỡ dưới tán rừng đại ngàn',
+    src: 'assets/images/destinations/rung-hoa-da-quy.jpg',
+    alt: 'Rừng hoa dã quỳ Ba Vì — Sắc vàng mùa thu rực rỡ dọc lối đi (Nguồn: Vườn quốc gia Ba Vì)',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'forest',
-    status: 'pending',
+    status: 'ready',
   },
   'destination.D04': {
     id: 'destination.D04',
@@ -227,11 +355,11 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   },
   'destination.D16': {
     id: 'destination.D16',
-    src: null,
-    alt: 'Nông trại trải nghiệm Ba Vì — Hoạt động giáo dục ngoài trời và nông nghiệp sinh thái',
+    src: 'assets/images/destinations/nong-trai-trai-nghiem.webp',
+    alt: 'Hoạt động trải nghiệm bắt cá tại nông trại tham khảo ở Ba Vì (Nguồn: Kim Thoa / Người Đưa Tin)',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'tea',
-    status: 'pending',
+    status: 'ready',
   },
   'destination.D17': {
     id: 'destination.D17',
@@ -251,11 +379,11 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   },
   'destination.D19': {
     id: 'destination.D19',
-    src: null,
-    alt: 'Cơ sở giới thiệu đặc sản Ba Vì — Không gian trải nghiệm và giới thiệu sản vật địa phương',
+    src: 'assets/images/destinations/co-so-gioi-thieu-dac-san.jpg',
+    alt: 'Trưng bày sản phẩm đặc sản Ba Vì tại sự kiện OCOP (Nguồn: COBOVAMILK / Cổng TTĐT xã Suối Hai)',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'craft',
-    status: 'pending',
+    status: 'ready',
   },
   'destination.D20': {
     id: 'destination.D20',
@@ -555,6 +683,30 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     mood: 'heritage',
     status: 'ready',
   },
+  'shop.specialty.sua-chua-con-de-sua': {
+    id: 'shop.specialty.sua-chua-con-de-sua',
+    src: 'assets/images/shop/sua-chua-con-de-sua-chi-vang.png',
+    alt: 'Sữa chua hiệu Con Dê Sữa — Công ty CP Sữa Chị Vàng Ba Vì (Nguồn: Bình chọn hàng Việt)',
+    recommendedSize: '1200x1200 WebP (1:1)',
+    mood: 'lake',
+    status: 'ready',
+  },
+  'shop.specialty.caramen-con-bo-vang': {
+    id: 'shop.specialty.caramen-con-bo-vang',
+    src: 'assets/images/shop/caramen-con-bo-vang.png',
+    alt: 'Sữa Caramen Con Bò Vàng Ba Vì hộp 12 cốc (Nguồn: COBOVAMILK)',
+    recommendedSize: '1200x1200 WebP (1:1)',
+    mood: 'craft',
+    status: 'ready',
+  },
+  'shop.specialty.con-bo-vang-ocop': {
+    id: 'shop.specialty.con-bo-vang-ocop',
+    src: 'assets/images/shop/con-bo-vang-ba-vi-ocop.jpg',
+    alt: 'Trưng bày đặc sản sữa OCOP Con Bò Vàng Ba Vì tại sự kiện (Nguồn: COBOVAMILK / Cổng TTĐT xã Suối Hai)',
+    recommendedSize: '1200x1200 WebP (1:1)',
+    mood: 'craft',
+    status: 'ready',
+  },
 };
 
 /** Returns the centralized asset slot for a canonical destination ID D01–D20. */
@@ -566,6 +718,11 @@ export function getDestinationAssetSlot(id: DestinationId): AssetSlot {
 export function getArticleAssetSlot(slotId?: string): AssetSlot {
   if (!slotId) return ASSET_REGISTRY['home.news'];
   return ASSET_REGISTRY[slotId] ?? ASSET_REGISTRY['home.news'];
+}
+
+/** Returns the centralized asset slot for a canonical passport stamp ID P01–P12. */
+export function getPassportStampAssetSlot(stampId: StampId): AssetSlot | undefined {
+  return ASSET_REGISTRY[`passport.stamp.${stampId}`];
 }
 
 /** Returns the centralized asset slot for Journey hero, map placeholder, or reused destination cover. */

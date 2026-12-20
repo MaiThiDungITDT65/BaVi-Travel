@@ -67,6 +67,8 @@ export function ProductDetailView() {
     );
   }
 
+  const isPurchasable = (product.availabilityMode ?? 'purchasable') === 'purchasable';
+  const isShowcase = product.availabilityMode === 'showcase';
   const supplier = product.supplierId ? SUPPLIER_BY_ID[product.supplierId] : undefined;
   const inCartQuantity =
     cart.items.find((item) => item.productId === product.id)?.quantity ?? 0;
@@ -193,15 +195,21 @@ export function ProductDetailView() {
             <div className="bv-shop-panel bv-shop-panel--lg bv-shop-detail-panel">
               <div className="bv-shop-badges">
                 <Badge variant="forest">{PRODUCT_CATEGORY_LABELS[product.category]}</Badge>
-                {product.stock > 0 ? (
+                {isShowcase ? (
+                  <Badge variant="ivory">Trưng bày giới thiệu</Badge>
+                ) : !isPurchasable ? (
+                  <Badge variant="sunflower">Liên hệ xác nhận</Badge>
+                ) : product.stock > 0 ? (
                   <Badge variant="green">{`Còn ${product.stock} sản phẩm`}</Badge>
                 ) : (
                   <Badge variant="outline">Tạm hết hàng</Badge>
                 )}
-                <Badge variant="ivory">Giá tham khảo</Badge>
+                {isPurchasable && <Badge variant="ivory">Giá tham khảo</Badge>}
               </div>
 
-              <div className="bv-shop-detail-price">{formatVnd(product.price)}</div>
+              <div className="bv-shop-detail-price">
+                {typeof product.price === 'number' ? formatVnd(product.price) : 'Liên hệ'}
+              </div>
 
               <p className="bv-shop-detail-origin">{product.description}</p>
               <p className="bv-shop-detail-origin">{product.originNote}</p>
@@ -212,72 +220,97 @@ export function ProductDetailView() {
                 {supplier?.contactNote ? <p>{supplier.contactNote}</p> : null}
               </div>
 
-              <div className="bv-shop-qty-row">
-                <div className="bv-shop-stepper" role="group" aria-label="Chọn số lượng sản phẩm">
-                  <button
-                    type="button"
-                    className="bv-shop-stepper-btn"
-                    aria-label="Giảm số lượng"
-                    disabled={remainingStock <= 0 || effectiveQuantity <= 1}
-                    onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
+              {isPurchasable ? (
+                <>
+                  <div className="bv-shop-qty-row">
+                    <div className="bv-shop-stepper" role="group" aria-label="Chọn số lượng sản phẩm">
+                      <button
+                        type="button"
+                        className="bv-shop-stepper-btn"
+                        aria-label="Giảm số lượng"
+                        disabled={remainingStock <= 0 || effectiveQuantity <= 1}
+                        onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
+                      >
+                        -
+                      </button>
+                      <span className="bv-shop-stepper-value" aria-live="polite">
+                        {remainingStock > 0 ? effectiveQuantity : 0}
+                      </span>
+                      <button
+                        type="button"
+                        className="bv-shop-stepper-btn"
+                        aria-label="Tăng số lượng"
+                        disabled={remainingStock <= 0 || effectiveQuantity >= maxStepQuantity}
+                        onClick={() => setQuantity((prev) => Math.min(maxStepQuantity, prev + 1))}
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <span style={{ fontSize: 'var(--text-caption)', color: 'var(--color-ink-muted)' }}>
+                      {product.stock <= 0
+                        ? 'Sản phẩm tạm hết hàng.'
+                        : inCartQuantity > 0
+                          ? `Trong giỏ đã có ${inCartQuantity} · Có thể thêm tối đa ${remainingStock}`
+                          : `Số lượng tham khảo: ${product.stock}`}
+                    </span>
+                  </div>
+
+                  <div className="bv-shop-detail-actions">
+                    <Button
+                      variant="primary"
+                      size="md"
+                      disabled={product.stock <= 0}
+                      onClick={handleBuyNow}
+                    >
+                      Đặt mua ngay
+                    </Button>
+                    <Button
+                      variant="accent"
+                      size="md"
+                      disabled={product.stock <= 0 || remainingStock <= 0}
+                      onClick={handleAddCurrent}
+                    >
+                      <ShoppingBag size={16} aria-hidden="true" />
+                      <span>Thêm vào giỏ hàng</span>
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      aria-pressed={isFavorite}
+                      onClick={handleToggleFavorite}
+                    >
+                      <Heart
+                        size={16}
+                        aria-hidden="true"
+                        fill={isFavorite ? 'currentColor' : 'none'}
+                      />
+                      <span>{isFavorite ? 'Đã thích' : 'Yêu thích'}</span>
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="bv-shop-detail-actions">
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    aria-pressed={isFavorite}
+                    onClick={handleToggleFavorite}
                   >
-                    -
-                  </button>
-                  <span className="bv-shop-stepper-value" aria-live="polite">
-                    {remainingStock > 0 ? effectiveQuantity : 0}
+                    <Heart
+                      size={16}
+                      aria-hidden="true"
+                      fill={isFavorite ? 'currentColor' : 'none'}
+                    />
+                    <span>{isFavorite ? 'Đã thích' : 'Lưu yêu thích'}</span>
+                  </Button>
+                  <span style={{ fontSize: 'var(--text-caption)', color: 'var(--color-ink-muted)', alignSelf: 'center' }}>
+                    {isShowcase
+                      ? 'Sản phẩm trưng bày giới thiệu — chưa mở đặt hàng trực tuyến.'
+                      : 'Chưa xác nhận giá và tồn kho — vui lòng liên hệ cơ sở.'}
                   </span>
-                  <button
-                    type="button"
-                    className="bv-shop-stepper-btn"
-                    aria-label="Tăng số lượng"
-                    disabled={remainingStock <= 0 || effectiveQuantity >= maxStepQuantity}
-                    onClick={() => setQuantity((prev) => Math.min(maxStepQuantity, prev + 1))}
-                  >
-                    +
-                  </button>
                 </div>
-
-                <span style={{ fontSize: 'var(--text-caption)', color: 'var(--color-ink-muted)' }}>
-                  {product.stock <= 0
-                    ? 'Sản phẩm tạm hết hàng.'
-                    : inCartQuantity > 0
-                      ? `Trong giỏ đã có ${inCartQuantity} · Có thể thêm tối đa ${remainingStock}`
-                      : `Số lượng tham khảo: ${product.stock}`}
-                </span>
-              </div>
-
-              <div className="bv-shop-detail-actions">
-                <Button
-                  variant="primary"
-                  size="md"
-                  disabled={product.stock <= 0}
-                  onClick={handleBuyNow}
-                >
-                  Đặt mua ngay
-                </Button>
-                <Button
-                  variant="accent"
-                  size="md"
-                  disabled={product.stock <= 0 || remainingStock <= 0}
-                  onClick={handleAddCurrent}
-                >
-                  <ShoppingBag size={16} aria-hidden="true" />
-                  <span>Thêm vào giỏ hàng</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="md"
-                  aria-pressed={isFavorite}
-                  onClick={handleToggleFavorite}
-                >
-                  <Heart
-                    size={16}
-                    aria-hidden="true"
-                    fill={isFavorite ? 'currentColor' : 'none'}
-                  />
-                  <span>{isFavorite ? 'Đã thích' : 'Yêu thích'}</span>
-                </Button>
-              </div>
+              )}
             </div>
           </div>
 
@@ -323,49 +356,59 @@ export function ProductDetailView() {
                 description="Khám phá thêm đặc sản, nông sản hoặc đồ thủ công cùng nhóm."
               />
               <div className="bv-shop-related-grid">
-                {relatedProducts.map((item) => (
-                  <ProductCard
-                    key={item.id}
-                    name={item.name}
-                    producer={item.producer ?? 'Cơ sở sản xuất Ba Vì'}
-                    price={item.price}
-                    category={PRODUCT_CATEGORY_LABELS[item.category]}
-                    inStock={item.stock > 0}
-                    to={buildProductDetailRoute(item.slug)}
-                    imagePath={item.image_url}
-                    mood={item.mood}
-                    isFavorite={productFavorites.includes(item.id)}
-                    onToggleFavorite={() => {
-                      const res = toggleProductFavorite(item.id);
-                      if (res.ok) {
-                        showToast({
-                          variant: 'info',
-                          title: res.isFavorite
-                            ? `Đã thích "${item.name}"`
-                            : `Đã bỏ thích "${item.name}"`,
-                        });
+                {relatedProducts.map((item) => {
+                  const itemMode = item.availabilityMode ?? 'purchasable';
+                  return (
+                    <ProductCard
+                      key={item.id}
+                      name={item.name}
+                      producer={item.producer ?? 'Cơ sở sản xuất Ba Vì'}
+                      price={item.price}
+                      priceLabel="Liên hệ"
+                      category={PRODUCT_CATEGORY_LABELS[item.category]}
+                      inStock={item.stock > 0}
+                      availabilityMode={itemMode}
+                      to={buildProductDetailRoute(item.slug)}
+                      imagePath={item.image_url}
+                      objectPosition={item.imageObjectPosition}
+                      mood={item.mood}
+                      isFavorite={productFavorites.includes(item.id)}
+                      onToggleFavorite={() => {
+                        const res = toggleProductFavorite(item.id);
+                        if (res.ok) {
+                          showToast({
+                            variant: 'info',
+                            title: res.isFavorite
+                              ? `Đã thích "${item.name}"`
+                              : `Đã bỏ thích "${item.name}"`,
+                          });
+                        }
+                      }}
+                      onAddToCart={
+                        itemMode === 'purchasable'
+                          ? () => {
+                              const res = addToCart(item.id, 1);
+                              if (res.ok) {
+                                showToast({
+                                  variant: 'success',
+                                  title: `Đã thêm "${item.name}" vào giỏ`,
+                                });
+                              } else {
+                                showToast({
+                                  variant: 'warning',
+                                  title:
+                                    res.error === 'out-of-stock'
+                                      ? 'Sản phẩm tạm hết hàng'
+                                      : 'Đã đạt số lượng tối đa',
+                                });
+                              }
+                            }
+                          : undefined
                       }
-                    }}
-                    onAddToCart={() => {
-                      const res = addToCart(item.id, 1);
-                      if (res.ok) {
-                        showToast({
-                          variant: 'success',
-                          title: `Đã thêm "${item.name}" vào giỏ`,
-                        });
-                      } else {
-                        showToast({
-                          variant: 'warning',
-                          title:
-                            res.error === 'out-of-stock'
-                              ? 'Sản phẩm tạm hết hàng'
-                              : 'Đã đạt số lượng tối đa',
-                        });
-                      }
-                    }}
-                    isSimulation={item.isSimulation}
-                  />
-                ))}
+                      isSimulation={item.isSimulation}
+                    />
+                  );
+                })}
               </div>
             </section>
           ) : null}

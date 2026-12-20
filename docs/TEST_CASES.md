@@ -37,6 +37,14 @@
     - Public UI polish: redeemed voucher code displays as **`BV-V01-001`** (no `DEMO-`); zero hardcoded UI hits for `LocalStorage`, `DEMO-*`, `SKU mẫu`, `Phase 03`, `B03`–`B07`, `mô phỏng`, or `Đang phát triển`.
     - `0` HTTP `404`s, `0` app JS console errors, `0` page-level horizontal overflow; `ShopSubNav` fits cleanly on one line at `375px` (`GIAN HÀNG TINH HOA | GIỎ HÀNG (1)`). *(Minor non-blocking notes: slight translucency on scrolled header, `ShopSubNav` internal horizontal scroll at `320px`, 1 Chrome built-in Summarizer API warning, WebKit/Safari not yet tested).*
 
+- **Phase 08.7 Responsive, Mobile UX & Shop Real Product Media (`feature/bavi-media` — `tests/assets.test.ts`, `tests/b06-b07-shop.test.ts` + single-batch Chrome QA):**
+  - Asset & Shop tests: **17/17 test files, 118/118 tests PASS** (`87` files under `public/assets/images/` = `75` photos + `12` clean SVG stamps, zero Trâm An images, `12/12` real product photos, `7` purchasable + `5` `contact`/`showcase` with `price: null`, dynamic `4/6/2` group counts, safe migration of both raw and `StorageEnvelope` v1 persisted carts/favorites stripping retired `sp-07/08/10/11/12` while preserving `sp-01` & old order history).
+  - Single-batch Chrome QA across **14 viewports** (`320 / 375 / 390 / 414 / 600 / 768 / 900 / 1024 / 1100 / 1200 / 1280 / 1366 / 1440 / 1920px`):
+    - Passport critical fix (`#/dau-chan/ho-chieu` with existing profile): CSS Grid layout prevents narrow column collapse across all 14 widths; KPI strip adapts `4` (`≥1024px`) → `2×2` (`375–900px`) → `1` (`320px`). **PASS**.
+    - Shop `12/12` real photos (zero `shop-demo` SVG requests), `be-nui-ba-vi-green-su-kien.avif` HTTP `200` framed with `center bottom`, dynamic `4/6/2` counts, detail pages hide stepper/checkout for `contact`/`showcase`. **PASS**.
+    - Fixed `StorageEnvelope` v1 unwrapping inside `useShopStore.hydrate()` after live QA caught `validation-failed` banner on pre-08.7 browser storage, and fixed `320px` News hero CTA wrapping.
+    - Mobile `390×844` compact heroes + collapsible `"Bộ lọc"` toggles on Explore & Shop, `0` HTTP `404`s, `0` JS console errors. **PASS**. *(Pending: videos `home.hero.videoSrc` & `news.bai-4.video`, WebKit/Safari real device).*
+
 ## Module QA (Pending — do not mark PASS until implemented and executed)
 - **Journey & Explore (A):** Itinerary constraints, exact scores, unknown budget, route estimate labels, duplicate `parent_id` fee prevention.
 - **Games & Nhiệm vụ du lịch xanh (B03–B04):**

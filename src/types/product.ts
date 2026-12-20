@@ -9,17 +9,23 @@ export interface Supplier {
   contactNote?: string;
 }
 
+export type ProductAvailabilityMode = 'purchasable' | 'contact' | 'showcase';
+
 export interface Product {
   id: string;
   slug: string;
   name: string;
   category: ProductCategory | string;
-  price: VndAmount;
+  price: VndAmount | null;
   stock: number;
+  availabilityMode?: ProductAvailabilityMode;
   image_url?: AssetPath;
+  imageObjectPosition?: string;
   gallery?: AssetPath[];
   producer?: string;
   supplierId?: string;
+  sourceCredit?: string;
+  rightsStatus?: 'client-provided' | 'rights-pending';
   description?: string;
   ingredients?: string;
   packaging?: string;

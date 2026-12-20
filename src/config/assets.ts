@@ -707,6 +707,38 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     mood: 'craft',
     status: 'ready',
   },
+  'shop.specialty.chuoi-say-deo-thuan-my': {
+    id: 'shop.specialty.chuoi-say-deo-thuan-my',
+    src: 'assets/images/shop/chuoi-say-deo-thuan-my.jpg',
+    alt: 'Chuối sấy dẻo Thuần Mỹ hộp 500g (Nguồn: HTX nông nghiệp Thuần Mỹ)',
+    recommendedSize: '1200x1200 WebP (1:1)',
+    mood: 'tea',
+    status: 'ready',
+  },
+  'shop.specialty.be-nui-ba-vi-green': {
+    id: 'shop.specialty.be-nui-ba-vi-green',
+    src: 'assets/images/shop/be-nui-ba-vi-green-su-kien.avif',
+    alt: 'Gian trưng bày sản phẩm lưu niệm Bé Núi của HTX Ba Vì GREEN (Nguồn: Báo Giáo dục Việt Nam)',
+    recommendedSize: '1200x1200 WebP (1:1)',
+    mood: 'heritage',
+    status: 'ready',
+  },
+  'shop.specialty.che-thanh-thiet-ba-vi': {
+    id: 'shop.specialty.che-thanh-thiet-ba-vi',
+    src: 'assets/images/shop/che-thanh-thiet-ba-vi.jpg',
+    alt: 'Chè ướp hương Thanh Thiết – Ba Vì (Nguồn: hoptacxa.vn)',
+    recommendedSize: '1200x1200 WebP (1:1)',
+    mood: 'tea',
+    status: 'ready',
+  },
+  'shop.specialty.che-thanh-thiet-ba-vi-02': {
+    id: 'shop.specialty.che-thanh-thiet-ba-vi-02',
+    src: 'assets/images/shop/che-thanh-thiet-ba-vi-02.jpg',
+    alt: 'Bao bì và trưng bày chè ướp hương Thanh Thiết – Ba Vì (Nguồn: hoptacxa.vn)',
+    recommendedSize: '1200x1200 WebP (1:1)',
+    mood: 'tea',
+    status: 'ready',
+  },
 };
 
 /** Returns the centralized asset slot for a canonical destination ID D01–D20. */

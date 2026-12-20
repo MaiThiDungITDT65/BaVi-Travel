@@ -39,7 +39,26 @@
 }
 
 .bv-hero-inner {
-  padding-bottom: clamp(5.2rem, 11vh, 8.5rem);
+  padding-bottom: clamp(4.5rem, 10vh, 8.2rem);
+}
+
+@media (max-width: 767px) {
+  .bv-hero {
+    min-height: min(620px, 86svh);
+    padding-top: var(--header-height-mobile);
+  }
+
+  .bv-hero-inner {
+    padding-bottom: 4.25rem;
+  }
+
+  .bv-hero-tagline {
+    margin-bottom: var(--space-4);
+  }
+
+  .bv-hero-credit {
+    display: none;
+  }
 }
 
 .bv-hero-content {

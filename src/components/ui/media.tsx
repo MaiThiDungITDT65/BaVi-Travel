@@ -17,6 +17,7 @@ export interface MediaProps {
   posterPath?: string | null;
   variant?: MediaMood;
   aspectRatio?: MediaAspectRatio;
+  objectPosition?: string;
   caption?: string;
   hoverZoom?: boolean;
   showPlaceholderBadge?: boolean;
@@ -125,6 +126,7 @@ export function Media({
   posterPath,
   variant = 'forest',
   aspectRatio = 'auto',
+  objectPosition,
   caption,
   hoverZoom = false,
   showPlaceholderBadge = true,
@@ -188,6 +190,7 @@ export function Media({
           src={resolvedImg}
           alt={label}
           loading="lazy"
+          style={objectPosition ? { objectPosition } : undefined}
           onError={() => setFailedPath(path ?? null)}
         />
       ) : (
@@ -225,6 +228,7 @@ export interface GalleryItem {
   id: string;
   label: string;
   path?: string | null;
+  objectPosition?: string;
   mood?: MediaMood;
   caption?: string;
 }
@@ -263,6 +267,7 @@ export function ImageGallery({
         <Media
           label={current.label}
           path={current.path}
+          objectPosition={current.objectPosition}
           variant={current.mood ?? 'forest'}
           aspectRatio={aspectRatio}
         />
@@ -342,6 +347,7 @@ export function ImageGallery({
           <Media
             label={current.label}
             path={current.path}
+            objectPosition={current.objectPosition}
             variant={current.mood ?? 'forest'}
             aspectRatio="16/9"
           />

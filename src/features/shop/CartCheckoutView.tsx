@@ -226,7 +226,7 @@ export function CartCheckoutView() {
                           </Link>
                           <div className="bv-shop-cart-meta">
                             {PRODUCT_CATEGORY_LABELS[product.category]} · Đơn giá{' '}
-                            {formatVnd(product.price)}
+                            {typeof product.price === 'number' ? formatVnd(product.price) : 'Liên hệ'}
                           </div>
                           <div className="bv-shop-cart-meta">
                             Số lượng tham khảo: {product.stock}

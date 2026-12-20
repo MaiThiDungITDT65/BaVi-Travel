@@ -14,8 +14,9 @@ export interface ShopShowcaseGroup {
 
 export interface ShopProduct extends Product {
   category: ProductCategory;
-  price: VndAmount;
+  price: VndAmount | null;
   stock: number;
+  availabilityMode?: 'purchasable' | 'contact' | 'showcase';
   mood: MediaMood;
   showcaseGroup: ShopShowcaseGroupId;
   subtitle: string;
@@ -23,6 +24,15 @@ export interface ShopProduct extends Product {
   galleryItems: GalleryItem[];
   isSimulation: true;
 }
+
+/** Legacy product IDs replaced by real Ba Vì specialties in Phase 08.7 (filtered safely on hydrate). */
+export const RETIRED_PRODUCT_IDS: readonly string[] = [
+  'sp-07',
+  'sp-08',
+  'sp-10',
+  'sp-11',
+  'sp-12',
+] as const;
 
 export interface DemoPaymentMethodOption {
   value: string;
@@ -335,64 +345,81 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     ),
   },
   {
-    id: 'sp-07',
-    slug: 'tinh-bot-san-day-ta-ba-vi',
-    name: 'Tinh bột sắn dây ta lọc kỹ',
-    subtitle: 'Hũ 500g · Cánh trắng giòn, dễ hòa tan',
+    id: 'sp-mien-dong-minh-hong',
+    slug: 'mien-dong-minh-hong',
+    name: 'Miến dong Minh Hồng',
+    subtitle: 'Đặc sản làng nghề Minh Hồng · Liên hệ để biết giá và quy cách',
     category: 'agriculture',
     showcaseGroup: 'nong-san',
-    price: 125000,
-    stock: 22,
-    mood: 'tea',
-    producer: 'Tổ hợp tác Chè Ba Trại (tham khảo)',
-    supplierId: 'sup-che-batrai',
-    originNote: 'Nông sản truyền thống các xã vùng đồi Ba Vì.',
+    price: null,
+    stock: 0,
+    availabilityMode: 'contact',
+    mood: 'craft',
+    producer: 'Làng nghề miến dong Minh Hồng, Ba Vì',
+    sourceCredit: 'langngheviet.com.vn (ảnh khách hàng cung cấp)',
+    rightsStatus: 'client-provided',
+    originNote:
+      'Miến dong truyền thống xuất xứ làng nghề Minh Hồng, Ba Vì. Không gán đơn vị sản xuất cụ thể hay giá bán khi chưa xác nhận.',
     description:
-      'Tinh bột sắn dây được lọc qua nhiều lượt nước suối sạch và sấy khô nhẹ. Sản phẩm giới thiệu thuộc nhóm Nông sản địa phương.',
-    ingredients: '100% củ sắn dây ta.',
-    packaging: 'Hũ thủy tinh hoặc túi giấy kraft 500g.',
-    weight: '500g',
-    storageGuide: 'Đậy nắp kín ở nhiệt độ phòng, tránh ẩm.',
-    certification: 'Giá bán thực tế theo công bố của đơn vị cung cấp.',
+      'Sợi miến dong truyền thống phơi nắng tự nhiên từ vùng làng nghề Minh Hồng. Thông tin giá bán, quy cách đóng gói và tình trạng cung ứng sẽ được cập nhật khi xác nhận với cơ sở sản xuất.',
+    ingredients: 'Tinh bột củ dong riềng truyền thống (thông tin chi tiết theo từng cơ sở).',
+    packaging: 'Đang cập nhật quy cách đóng gói.',
+    weight: 'Đang cập nhật.',
+    storageGuide: 'Bảo quản nơi khô ráo, thoáng mát.',
+    certification: 'Sản vật làng nghề giới thiệu — chưa xác nhận hợp tác thương mại.',
     featured: false,
     isSimulation: true,
-    galleryItems: buildProductGallery(
-      'tinh-bot-san-day-ta-ba-vi',
-      'Tinh bột sắn dây ta lọc kỹ',
-      'tea',
-      'craft',
-      'Hũ 500g',
-    ),
+    galleryItems: [
+      {
+        id: 'mien-dong-minh-hong-1',
+        label: 'Miến dong Minh Hồng — Bó miến truyền thống',
+        path: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
+        mood: 'craft',
+        caption: 'Ảnh khách hàng cung cấp · Xuất xứ làng nghề Minh Hồng, Ba Vì (Nguồn: langngheviet.com.vn).',
+      },
+      {
+        id: 'mien-dong-minh-hong-2',
+        label: 'Miến dong Minh Hồng — Sản xuất và bao bì tham khảo',
+        path: 'assets/images/shop/mien-dong-minh-hong-02.jpg',
+        mood: 'craft',
+        caption: 'Hình ảnh sản xuất/đóng gói tham khảo · Không suy ra giá hoặc quy cách bán hàng.',
+      },
+    ],
   },
   {
-    id: 'sp-08',
-    slug: 'khoai-lang-mat-doi-van-hoa',
-    name: 'Khoai lang mật đồi Ba Vì sấy dẻo',
-    subtitle: 'Gói 300g · Ngọt thanh tự nhiên, không phụ gia',
+    id: 'sp-chuoi-say-deo-thuan-my',
+    slug: 'chuoi-say-deo-thuan-my',
+    name: 'Chuối sấy dẻo Thuần Mỹ',
+    subtitle: 'HTX nông nghiệp Thuần Mỹ · Hộp 500g theo nguồn tham khảo',
     category: 'agriculture',
     showcaseGroup: 'nong-san',
-    price: 75000,
-    stock: 30,
-    mood: 'news',
-    producer: 'Tổ hợp tác Chè Ba Trại (tham khảo)',
-    supplierId: 'sup-che-batrai',
-    originNote: 'Nông phẩm đất đồi đỏ vàng vùng bán sơn địa Ba Vì.',
+    price: null,
+    stock: 0,
+    availabilityMode: 'contact',
+    mood: 'tea',
+    producer: 'HTX nông nghiệp Thuần Mỹ (tham khảo)',
+    sourceCredit: 'cn.hn.check.net.vn (chờ xác nhận quyền sử dụng)',
+    rightsStatus: 'rights-pending',
+    originNote:
+      'Ảnh bao bì thực tế HTX nông nghiệp Thuần Mỹ, quy cách 500 g/hộp theo nguồn; ảnh cũ, không suy ra hạn sử dụng hoặc giá bán hiện tại.',
     description:
-      'Miếng khoai lang sấy dẻo giữ độ mềm và vị ngọt tự nhiên, thích hợp làm đồ ăn nhẹ trên các cung đường trekking.',
-    ingredients: 'Khoai lang mật nguyên củ.',
-    packaging: 'Túi giấy sinh học phân hủy chậm 300g.',
-    weight: '300g',
-    storageGuide: 'Dùng trong 20 ngày kể từ ngày mở gói.',
-    certification: 'Thông tin sản phẩm mang tính tham khảo.',
+      'Sản phẩm chuối sấy dẻo Thuần Mỹ được giới thiệu theo tư liệu truy xuất địa phương. Vui lòng liên hệ cơ sở để xác nhận giá bán, tồn kho và hạn sử dụng hiện hành.',
+    ingredients: 'Chuối chín sấy dẻo (thông tin chi tiết theo bao bì hiện hành của HTX).',
+    packaging: 'Hộp 500g (theo tư liệu nguồn tham khảo).',
+    weight: '500g / hộp (theo nguồn tham khảo)',
+    storageGuide: 'Bảo quản nơi khô thoáng theo hướng dẫn trên bao bì thực tế.',
+    certification: 'Ảnh nguồn bên ngoài đang chờ xác nhận quyền sử dụng công khai.',
     featured: false,
     isSimulation: true,
-    galleryItems: buildProductGallery(
-      'khoai-lang-mat-doi-van-hoa',
-      'Khoai lang mật đồi Ba Vì sấy dẻo',
-      'news',
-      'tea',
-      'Túi 300g',
-    ),
+    galleryItems: [
+      {
+        id: 'chuoi-say-deo-thuan-my-1',
+        label: 'Chuối sấy dẻo Thuần Mỹ — Ảnh bao bì 500g',
+        path: 'assets/images/shop/chuoi-say-deo-thuan-my.jpg',
+        mood: 'tea',
+        caption: 'Ảnh bao bì HTX nông nghiệp Thuần Mỹ (500 g/hộp) · Nguồn: cn.hn.check.net.vn.',
+      },
+    ],
   },
   {
     id: 'sp-09',
@@ -425,94 +452,118 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     ),
   },
   {
-    id: 'sp-10',
-    slug: 'gio-tre-dan-du-lich-xanh',
-    name: 'Túi tre đan thủ công đồng hành xanh',
-    subtitle: 'Đồ thủ công tái sử dụng · Thay thế túi nilon khi đi dã ngoại',
-    category: 'craft',
-    showcaseGroup: 'thu-cong',
-    price: 210000,
-    stock: 10,
-    mood: 'craft',
-    producer: 'Tổ nghề thủ công Yên Bài (tham khảo)',
-    supplierId: 'sup-thucong-yenbai',
-    originNote: 'Gợi ý quà tặng xanh gắn với thông điệp giảm rác thải nhựa Ba Vì.',
+    id: 'sp-khoai-lang-dong-thai',
+    slug: 'khoai-lang-dong-thai',
+    name: 'Khoai lang Đồng Thái (tươi)',
+    subtitle: 'Nông sản tươi · HTX dịch vụ kinh doanh Đồng Thái',
+    category: 'agriculture',
+    showcaseGroup: 'nong-san',
+    price: null,
+    stock: 0,
+    availabilityMode: 'contact',
+    mood: 'news',
+    producer: 'HTX dịch vụ kinh doanh Đồng Thái (tham khảo)',
+    sourceCredit: 'check.net.vn (ảnh khách hàng cung cấp)',
+    rightsStatus: 'client-provided',
+    originNote:
+      'Khoai lang tươi (không phải khoai sấy) đặc sản vùng Đồng Thái, Ba Vì. Giá và tình trạng cung ứng theo mùa vụ.',
     description:
-      'Giỏ đan từ nan tre xử lý tự nhiên, gọn nhẹ để đựng bình nước cá nhân và đặc sản mang về.',
-    ingredients: 'Tre nứa địa phương, quai vải canvas.',
-    packaging: 'Thẻ giấy tái chế kèm hướng dẫn bảo quản.',
-    weight: '32 × 24 × 12cm',
-    storageGuide: 'Để nơi khô ráo, lau bằng khăn ẩm khi bám bụi.',
-    certification: 'Thông số sản phẩm mang tính tham khảo.',
+      'Nông sản củ tươi đặc trưng của vùng đất Đồng Thái, Ba Vì. Do phụ thuộc mùa vụ thu hoạch, giá bán và số lượng sẽ được cập nhật khi liên hệ cơ sở cung cấp.',
+    ingredients: 'Khoai lang tươi thu hoạch theo mùa vụ tại Đồng Thái.',
+    packaging: 'Túi lưới theo quy cách thực tế của HTX.',
+    weight: 'Đang cập nhật theo mùa vụ.',
+    storageGuide: 'Bảo quản nơi khô thoáng, tránh ẩm ướt.',
+    certification: 'Thông tin nguồn tham khảo — chưa kích hoạt bán hàng trực tuyến.',
     featured: false,
     isSimulation: true,
-    galleryItems: buildProductGallery(
-      'gio-tre-dan-du-lich-xanh',
-      'Túi tre đan thủ công đồng hành xanh',
-      'craft',
-      'forest',
-      'Thẻ giấy tái chế',
-    ),
+    galleryItems: [
+      {
+        id: 'khoai-lang-dong-thai-1',
+        label: 'Khoai lang Đồng Thái (củ tươi)',
+        path: 'assets/images/shop/khoai-lang-dong-thai.jpg',
+        mood: 'news',
+        caption: 'Ảnh khách hàng cung cấp · Khoai lang tươi HTX dịch vụ kinh doanh Đồng Thái (Nguồn: check.net.vn).',
+      },
+    ],
   },
   {
-    id: 'sp-11',
-    slug: 'bo-the-ky-uc-nui-tan',
-    name: 'Bộ bưu thiếp & huy hiệu ký ức Núi Tản',
-    subtitle: 'Set quà lưu niệm · 6 góc nhìn di sản & rừng xanh',
+    id: 'sp-qua-luu-niem-be-nui',
+    slug: 'qua-luu-niem-be-nui-ba-vi-green',
+    name: 'Quà lưu niệm Bé Núi — HTX Ba Vì GREEN',
+    subtitle: 'Trưng bày giới thiệu · Chưa có ảnh riêng và báo giá sản phẩm',
     category: 'souvenir',
     showcaseGroup: 'thu-cong',
-    price: 95000,
-    stock: 25,
+    price: null,
+    stock: 0,
+    availabilityMode: 'showcase',
+    imageObjectPosition: 'center bottom',
     mood: 'heritage',
-    producer: 'Không gian lưu niệm Ba Vì Xanh (tham khảo)',
-    supplierId: 'sup-vanhoa-bavi',
-    originNote: 'Bộ quà lưu niệm đồng bộ với Hộ chiếu Ba Vì Xanh.',
+    producer: 'HTX Ba Vì GREEN (tham khảo)',
+    sourceCredit: 'Ảnh NVCC / Báo Giáo dục Việt Nam (giaoduc.net.vn · chờ xác nhận quyền)',
+    rightsStatus: 'rights-pending',
+    originNote:
+      'Ảnh toàn gian trưng bày của HTX Ba Vì GREEN tại sự kiện (các linh vật Bé Núi ở phía dưới ảnh). Không phải ảnh packshot cận cảnh từng sản phẩm; chỉ trưng bày giới thiệu.',
     description:
-      'Bộ 6 bưu thiếp giấy mỹ thuật kèm huy hiệu kim loại nhỏ để lưu giữ hành trình chinh phục các cột mốc Ba Vì.',
-    ingredients: 'Giấy mỹ thuật tái chế định lượng 300gsm, huy hiệu hợp kim nhẹ.',
-    packaging: 'Phong bì giấy kraft đóng dấu sáp minh họa.',
-    weight: '140g',
-    storageGuide: 'Tránh tiếp xúc trực tiếp với nước.',
-    certification: 'Sản phẩm quà lưu niệm giới thiệu mang tính tham khảo.',
+      'Dòng quà lưu niệm Bé Núi của HTX Ba Vì GREEN được giới thiệu qua hình ảnh gian hàng tại sự kiện. Hiện chưa có ảnh cận cảnh, quy cách hay báo giá riêng nên chỉ hiển thị ở trạng thái trưng bày.',
+    ingredients: 'Thông tin chất liệu đang cập nhật từ HTX Ba Vì GREEN.',
+    packaging: 'Đang cập nhật.',
+    weight: 'Đang cập nhật.',
+    storageGuide: 'Đang cập nhật.',
+    certification: 'Ảnh sự kiện đang chờ xác nhận quyền sử dụng công khai và thông tin sản phẩm.',
     featured: false,
     isSimulation: true,
-    galleryItems: buildProductGallery(
-      'bo-the-ky-uc-nui-tan',
-      'Bộ bưu thiếp & huy hiệu ký ức Núi Tản',
-      'heritage',
-      'lake',
-      'Phong bì giấy kraft',
-    ),
+    galleryItems: [
+      {
+        id: 'qua-luu-niem-be-nui-1',
+        label: 'Gian trưng bày sản phẩm HTX Ba Vì GREEN (linh vật Bé Núi phía dưới)',
+        path: 'assets/images/shop/be-nui-ba-vi-green-su-kien.avif',
+        objectPosition: 'center bottom',
+        mood: 'heritage',
+        caption: 'Ảnh toàn cảnh gian hàng sự kiện, không phải ảnh packshot riêng · Nguồn: NVCC / giaoduc.net.vn.',
+      },
+    ],
   },
   {
-    id: 'sp-12',
-    slug: 'san-pham-van-hoa-dao',
-    name: 'Bộ trà gốm men rạn họa tiết lá rừng',
-    subtitle: 'Phiên bản giới hạn · Hiện tạm hết hàng',
-    category: 'craft',
-    showcaseGroup: 'thu-cong',
-    price: 340000,
+    id: 'sp-che-uop-huong-thanh-thiet',
+    slug: 'che-uop-huong-thanh-thiet-ba-vi',
+    name: 'Chè ướp hương Thanh Thiết – Ba Vì',
+    subtitle: 'Cơ sở chè Thanh Thiết, Yên Bài · Thông tin tham khảo',
+    category: 'agriculture',
+    showcaseGroup: 'nong-san',
+    price: null,
     stock: 0,
-    mood: 'heritage',
-    producer: 'Không gian lưu niệm Ba Vì Xanh (tham khảo)',
-    supplierId: 'sup-vanhoa-bavi',
-    originNote: 'Sản phẩm hiện tạm hết hàng.',
+    availabilityMode: 'contact',
+    mood: 'tea',
+    producer: 'Cơ sở chè Thanh Thiết — HKD Nguyễn Thị Thiết, Yên Bài (tham khảo)',
+    sourceCredit: 'hoptacxa.vn (chờ xác nhận quyền sử dụng)',
+    rightsStatus: 'rights-pending',
+    originNote:
+      'Tư liệu bao bì và trưng bày của Cơ sở chè Thanh Thiết (Yên Bài, Ba Vì). Chưa xác nhận quy cách, giá bán hay hiệu lực chứng nhận hiện tại.',
     description:
-      'Bộ ấm chén gốm thủ công men rạn tông rêu rừng dùng để thưởng trà Ba Trại. Sản phẩm hiện đang tạm hết hàng.',
-    ingredients: 'Đất sét cao lanh tráng men rạn thủ công.',
-    packaging: 'Hộp gỗ thông lót rơm khô.',
-    weight: '850g',
-    storageGuide: 'Rửa tay bằng nước ấm sau khi thưởng trà.',
-    certification: 'Trạng thái hết hàng phục vụ QA nút thêm giỏ.',
+      'Sản phẩm chè ướp hương mang dấu ấn vùng chè Yên Bài – Ba Vì. Thông tin quy cách, giá bán và tình trạng hàng hóa hiện ở mức giới thiệu tham khảo; vui lòng liên hệ cơ sở để xác nhận.',
+    ingredients: 'Chè xanh ướp hương (chi tiết theo bao bì hiện hành của cơ sở).',
+    packaging: 'Đang cập nhật quy cách đóng gói chính thức.',
+    weight: 'Đang cập nhật.',
+    storageGuide: 'Bảo quản nơi khô thoáng, đậy kín sau khi mở bao bì.',
+    certification: 'Ảnh nguồn trưng bày chứng nhận cũ — không suy ra hiệu lực hiện tại; chờ xác nhận quyền ảnh.',
     featured: false,
     isSimulation: true,
-    galleryItems: buildProductGallery(
-      'san-pham-van-hoa-dao',
-      'Bộ trà gốm men rạn họa tiết lá rừng',
-      'heritage',
-      'tea',
-      'Hộp gỗ thông',
-    ),
+    galleryItems: [
+      {
+        id: 'che-thanh-thiet-1',
+        label: 'Chè ướp hương Thanh Thiết – Ba Vì (bao bì tham khảo)',
+        path: 'assets/images/shop/che-thanh-thiet-ba-vi.jpg',
+        mood: 'tea',
+        caption: 'Ảnh bao bì Cơ sở chè Thanh Thiết, Yên Bài · Nguồn: hoptacxa.vn.',
+      },
+      {
+        id: 'che-thanh-thiet-2',
+        label: 'Chè Thanh Thiết — Hình ảnh trưng bày & tư liệu',
+        path: 'assets/images/shop/che-thanh-thiet-ba-vi-02.jpg',
+        mood: 'tea',
+        caption: 'Ảnh chè, bao bì và chứng nhận trưng bày (không suy ra hiệu lực hiện tại) · Nguồn: hoptacxa.vn.',
+      },
+    ],
   },
 ];
 
@@ -626,6 +677,73 @@ const CLIENT_PRODUCT_MEDIA: Partial<
       },
     ],
   },
+  'sp-mien-dong-minh-hong': {
+    cover: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
+    gallery: [
+      {
+        path: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
+        label: 'Miến dong Minh Hồng — Bó miến truyền thống',
+        caption: 'Ảnh khách hàng cung cấp · Xuất xứ làng nghề Minh Hồng, Ba Vì (Nguồn: langngheviet.com.vn).',
+        mood: 'craft',
+      },
+      {
+        path: 'assets/images/shop/mien-dong-minh-hong-02.jpg',
+        label: 'Miến dong Minh Hồng — Sản xuất và bao bì tham khảo',
+        caption: 'Hình ảnh sản xuất/đóng gói tham khảo · Không suy ra giá hoặc quy cách bán hàng.',
+        mood: 'craft',
+      },
+    ],
+  },
+  'sp-chuoi-say-deo-thuan-my': {
+    cover: 'assets/images/shop/chuoi-say-deo-thuan-my.jpg',
+    gallery: [
+      {
+        path: 'assets/images/shop/chuoi-say-deo-thuan-my.jpg',
+        label: 'Chuối sấy dẻo Thuần Mỹ — Ảnh bao bì 500g',
+        caption: 'Ảnh bao bì HTX nông nghiệp Thuần Mỹ (500 g/hộp) · Nguồn: cn.hn.check.net.vn.',
+        mood: 'tea',
+      },
+    ],
+  },
+  'sp-khoai-lang-dong-thai': {
+    cover: 'assets/images/shop/khoai-lang-dong-thai.jpg',
+    gallery: [
+      {
+        path: 'assets/images/shop/khoai-lang-dong-thai.jpg',
+        label: 'Khoai lang Đồng Thái (củ tươi)',
+        caption: 'Ảnh khách hàng cung cấp · Khoai lang tươi HTX dịch vụ kinh doanh Đồng Thái (Nguồn: check.net.vn).',
+        mood: 'news',
+      },
+    ],
+  },
+  'sp-qua-luu-niem-be-nui': {
+    cover: 'assets/images/shop/be-nui-ba-vi-green-su-kien.avif',
+    gallery: [
+      {
+        path: 'assets/images/shop/be-nui-ba-vi-green-su-kien.avif',
+        label: 'Gian trưng bày sản phẩm HTX Ba Vì GREEN (linh vật Bé Núi phía dưới)',
+        caption: 'Ảnh toàn cảnh gian hàng sự kiện, không phải ảnh packshot riêng · Nguồn: NVCC / giaoduc.net.vn.',
+        mood: 'heritage',
+      },
+    ],
+  },
+  'sp-che-uop-huong-thanh-thiet': {
+    cover: 'assets/images/shop/che-thanh-thiet-ba-vi.jpg',
+    gallery: [
+      {
+        path: 'assets/images/shop/che-thanh-thiet-ba-vi.jpg',
+        label: 'Chè ướp hương Thanh Thiết – Ba Vì (bao bì tham khảo)',
+        caption: 'Ảnh bao bì Cơ sở chè Thanh Thiết, Yên Bài · Nguồn: hoptacxa.vn.',
+        mood: 'tea',
+      },
+      {
+        path: 'assets/images/shop/che-thanh-thiet-ba-vi-02.jpg',
+        label: 'Chè Thanh Thiết — Hình ảnh trưng bày & tư liệu',
+        caption: 'Ảnh chè, bao bì và chứng nhận trưng bày (không suy ra hiệu lực hiện tại) · Nguồn: hoptacxa.vn.',
+        mood: 'tea',
+      },
+    ],
+  },
 };
 
 export interface ShopSpecialtyShowcaseItem {
@@ -708,49 +826,6 @@ export const SHOP_SPECIALTY_SHOWCASE: readonly ShopSpecialtyShowcaseItem[] = [
     ],
   },
   {
-    id: 'khoai-lang-dong-thai',
-    title: 'Khoai lang Đồng Thái',
-    groupLabel: 'Nông sản địa phương',
-    description:
-      'Nông sản củ tươi đặc trưng của vùng đất Đồng Thái, Ba Vì được đóng gói giới thiệu theo mùa vụ.',
-    note: 'Ảnh tư liệu củ khoai lang tươi đặc sản Đồng Thái.',
-    mood: 'news',
-    galleryItems: [
-      {
-        id: 'khoai-lang-1',
-        label: 'Khoai lang tươi Đồng Thái',
-        path: 'assets/images/shop/khoai-lang-dong-thai.jpg',
-        mood: 'news',
-        caption: 'Ảnh tư liệu giới thiệu khoai lang Đồng Thái.',
-      },
-    ],
-  },
-  {
-    id: 'mien-dong-minh-hong',
-    title: 'Miến dong Minh Hồng',
-    groupLabel: 'Nông sản địa phương',
-    description:
-      'Nông sản chế biến truyền thống từ củ dong riềng vùng núi Tản, phơi nắng tự nhiên trên phên tre.',
-    note: 'Bộ 2 ảnh tư liệu tham khảo.',
-    mood: 'craft',
-    galleryItems: [
-      {
-        id: 'mien-dong-1',
-        label: 'Sợi miến dong Minh Hồng phơi nắng trên phên tre',
-        path: 'assets/images/shop/mien-dong-minh-hong-01.jpg',
-        mood: 'craft',
-        caption: 'Ảnh tư liệu giới thiệu sản phẩm miến dong truyền thống.',
-      },
-      {
-        id: 'mien-dong-2',
-        label: 'Sản phẩm miến dong đóng gói giới thiệu OCOP',
-        path: 'assets/images/shop/mien-dong-minh-hong-02.jpg',
-        mood: 'craft',
-        caption: 'Ảnh tư liệu giới thiệu quy cách đóng gói miến dong.',
-      },
-    ],
-  },
-  {
     id: 'trang-phuc-nguoi-dao',
     title: 'Trang phục thêu tay người Dao',
     groupLabel: 'Tinh hoa thủ công',
@@ -815,14 +890,17 @@ export const PRODUCTS_CATALOG: readonly ShopProduct[] = RAW_PRODUCTS_CATALOG.map
     id: `${product.slug}-client-${idx + 1}`,
     label: entry.label,
     path: entry.path,
+    objectPosition: product.imageObjectPosition,
     mood: entry.mood,
     caption: entry.caption,
   }));
 
   const mergedGallery =
-    realGallery.length >= 3
+    product.availabilityMode && product.availabilityMode !== 'purchasable'
       ? realGallery
-      : [...realGallery, ...product.galleryItems.slice(realGallery.length)];
+      : realGallery.length >= 3
+        ? realGallery
+        : [...realGallery, ...product.galleryItems.slice(realGallery.length)];
 
   return {
   ...product,

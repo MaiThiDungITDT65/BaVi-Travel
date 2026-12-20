@@ -19,7 +19,7 @@ Foundation & Design System first (A, both review): setup, design tokens, layout,
 | B03 | B | Three confirmed games (Bạn hiểu Ba Vì đến đâu, Nhìn hình đoán địa danh, Nông trại Ba Vì) + delta reward logic | Done (T01 verified on `integration/bavi-ab`) |
 | B04 | B | Hái lộc (10 Xu/turn, max 25/day), NV20 (+250 Xu at 20 turns/day), missions & Nhiệm vụ du lịch xanh | Done (T01 verified on `integration/bavi-ab`) |
 | B05 | B | Voucher and wallet, expiry, terms | Done (T01 verified on `integration/bavi-ab`) |
-| B06 | B | Shop catalog, details, favorites | Done (T01 verified; 12/12 SVG loaded) |
-| B07 | B | Cart and demo order | Done (T01 verified on `integration/bavi-ab`) |
-| T01 | A+B | Cross-module tests and asset replacement | Done (Phase 08.6.1+08.6.2: 71 photos, 4 logo WebPs, 12 clean SVG stamps, public UI polish; 116/116 tests + 7-viewport Chrome QA PASS; videos pending) |
+| B06 | B | Shop catalog, details, favorites | Done (Phase 08.7: 12/12 real product photos, 5 replacements with `Liên hệ`/`Trưng bày`, dynamic 4/6/2 counts, safe cart/favorite migration) |
+| B07 | B | Cart and demo order | Done (T01 verified; Phase 08.7 blocks adding non-purchasable contact/showcase items) |
+| T01 | A+B | Cross-module tests and asset replacement | Done (Phase 08.7: Passport grid fix, compact mobile UX + collapsible filters, 75 photos + 4 logo WebPs + 12 clean SVG stamps; 118/118 tests + 14-viewport Chrome QA; videos pending) |
 | T02 | A | Production deploy after approval | Pending |

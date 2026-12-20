@@ -2,11 +2,23 @@ import { create } from 'zustand';
 import {
   DEMO_PAYMENT_METHODS,
   PRODUCT_BY_ID,
+  RETIRED_PRODUCT_IDS,
   type ShopProduct,
 } from '../data/productsData';
+
+const RETIRED_PRODUCT_ID_SET = new Set(RETIRED_PRODUCT_IDS);
+
+function isPurchasableProduct(product: ShopProduct): boolean {
+  return (
+    (product.availabilityMode ?? 'purchasable') === 'purchasable' &&
+    typeof product.price === 'number' &&
+    product.stock > 0
+  );
+}
 import {
   readStorageSafe,
   STORAGE_KEYS,
+  STORAGE_SCHEMA_VERSION,
   type StorageErrorCode,
   writeStorageSafe,
 } from '../services/storage';
@@ -38,12 +50,90 @@ export function isValidCart(value: unknown): value is Cart {
     if (!isPlainObject(item)) return false;
     if (typeof item.productId !== 'string') return false;
     const product = PRODUCT_BY_ID[item.productId];
-    if (!product || seenIds.has(item.productId)) return false;
+    if (!product || !isPurchasableProduct(product) || seenIds.has(item.productId)) return false;
     if (typeof item.quantity !== 'number' || !Number.isInteger(item.quantity)) return false;
-    if (item.quantity < 1 || product.stock <= 0 || item.quantity > product.stock) return false;
+    if (item.quantity < 1 || item.quantity > product.stock) return false;
     seenIds.add(item.productId);
   }
   return true;
+}
+
+/**
+ * Safely migrates legacy carts stored before Phase 08.7 by stripping retired IDs
+ * (`sp-07`, `sp-08`, `sp-10`, `sp-11`, `sp-12`) and non-purchasable items while keeping
+ * valid selections intact.
+ */
+function unwrapStoragePayload(parsed: unknown): unknown | null {
+  if (
+    isPlainObject(parsed) &&
+    'version' in parsed &&
+    'data' in parsed &&
+    typeof parsed.version === 'number'
+  ) {
+    if (parsed.version > STORAGE_SCHEMA_VERSION) return null;
+    if (parsed.version === STORAGE_SCHEMA_VERSION) return parsed.data;
+    return null;
+  }
+  return parsed;
+}
+
+function sanitizeCartShape(value: unknown): { cart: Cart; changed: boolean } | null {
+  if (!isPlainObject(value) || !Array.isArray(value.items)) return null;
+  if (value.updatedAt !== undefined && typeof value.updatedAt !== 'string') return null;
+
+  const seenIds = new Set<string>();
+  const kept: CartItem[] = [];
+  let changed = false;
+
+  for (const item of value.items) {
+    if (!isPlainObject(item) || typeof item.productId !== 'string') return null;
+    if (typeof item.quantity !== 'number' || !Number.isInteger(item.quantity)) return null;
+    if (RETIRED_PRODUCT_ID_SET.has(item.productId)) {
+      changed = true;
+      continue;
+    }
+    const product = PRODUCT_BY_ID[item.productId];
+    if (!product || !isPurchasableProduct(product)) {
+      changed = true;
+      continue;
+    }
+    if (seenIds.has(item.productId) || item.quantity < 1) {
+      changed = true;
+      continue;
+    }
+    const clampedQty = Math.min(item.quantity, product.stock);
+    if (clampedQty !== item.quantity) changed = true;
+    kept.push({ productId: item.productId, quantity: clampedQty });
+    seenIds.add(item.productId);
+  }
+
+  return {
+    cart: { items: kept, updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : undefined },
+    changed,
+  };
+}
+
+function sanitizeFavoritesShape(value: unknown): { favorites: string[]; changed: boolean } | null {
+  if (!Array.isArray(value)) return null;
+  const seen = new Set<string>();
+  const kept: string[] = [];
+  let changed = false;
+
+  for (const item of value) {
+    if (typeof item !== 'string') return null;
+    if (RETIRED_PRODUCT_ID_SET.has(item)) {
+      changed = true;
+      continue;
+    }
+    if (!(item in PRODUCT_BY_ID) || seen.has(item)) {
+      changed = true;
+      continue;
+    }
+    seen.add(item);
+    kept.push(item);
+  }
+
+  return { favorites: kept, changed };
 }
 
 export function isValidProductFavorites(value: unknown): value is string[] {
@@ -140,7 +230,7 @@ export function calculateCartSummary(cart: Cart): CartSummary {
 
   for (const item of cart.items) {
     const product = PRODUCT_BY_ID[item.productId];
-    if (!product) continue;
+    if (!product || typeof product.price !== 'number') continue;
     const lineTotal = Math.round(product.price * item.quantity);
     itemCount += item.quantity;
     subtotal += lineTotal;
@@ -259,14 +349,78 @@ export const useShopStore = create<ShopStoreState>((set, get) => ({
   lastStorageError: null,
 
   hydrate: () => {
-    const cartRes = readStorageSafe(STORAGE_KEYS.cart, {
-      fallback: createEmptyCart(),
-      validate: isValidCart,
-    });
-    const favRes = readStorageSafe(STORAGE_KEYS.productFavorites, {
-      fallback: [] as string[],
-      validate: isValidProductFavorites,
-    });
+    let migratedCart: Cart | null = null;
+    let cartChanged = false;
+    let cartParseError: StorageErrorCode | undefined;
+
+    try {
+      const rawCart =
+        typeof globalThis !== 'undefined' && globalThis.localStorage
+          ? globalThis.localStorage.getItem(STORAGE_KEYS.cart)
+          : null;
+      if (rawCart !== null) {
+        const parsed: unknown = JSON.parse(rawCart);
+        const payload = unwrapStoragePayload(parsed);
+        const sanitized = payload !== null ? sanitizeCartShape(payload) : null;
+        if (sanitized) {
+          migratedCart = sanitized.cart;
+          cartChanged = sanitized.changed;
+        }
+      }
+    } catch {
+      cartParseError = 'malformed-json';
+    }
+
+    const cartRes =
+      migratedCart !== null
+        ? { ok: true as const, value: migratedCart, error: undefined }
+        : cartParseError
+          ? { ok: false as const, value: createEmptyCart(), error: cartParseError }
+          : readStorageSafe(STORAGE_KEYS.cart, {
+              fallback: createEmptyCart(),
+              validate: isValidCart,
+            });
+
+    if (cartRes.ok && cartChanged) {
+      writeStorageSafe(STORAGE_KEYS.cart, cartRes.value);
+    }
+
+    let migratedFavs: string[] | null = null;
+    let favChanged = false;
+    let favParseError: StorageErrorCode | undefined;
+
+    try {
+      const rawFavs =
+        typeof globalThis !== 'undefined' && globalThis.localStorage
+          ? globalThis.localStorage.getItem(STORAGE_KEYS.productFavorites)
+          : null;
+      if (rawFavs !== null) {
+        const parsed: unknown = JSON.parse(rawFavs);
+        const payload = unwrapStoragePayload(parsed);
+        const sanitized = payload !== null ? sanitizeFavoritesShape(payload) : null;
+        if (sanitized) {
+          migratedFavs = sanitized.favorites;
+          favChanged = sanitized.changed;
+        }
+      }
+    } catch {
+      favParseError = 'malformed-json';
+    }
+
+    const favRes =
+      migratedFavs !== null
+        ? { ok: true as const, value: migratedFavs, error: undefined }
+        : favParseError
+          ? { ok: false as const, value: [] as string[], error: favParseError }
+          : readStorageSafe(STORAGE_KEYS.productFavorites, {
+              fallback: [] as string[],
+              validate: isValidProductFavorites,
+            });
+
+    if (favRes.ok && favChanged) {
+      writeStorageSafe(STORAGE_KEYS.productFavorites, favRes.value);
+    }
+
     const ordersRes = readStorageSafe(STORAGE_KEYS.orders, {
       fallback: [] as DemoOrder[],
       validate: isValidDemoOrders,
@@ -292,7 +446,7 @@ export const useShopStore = create<ShopStoreState>((set, get) => ({
     if (!product) {
       return { ok: false, error: 'not-found' };
     }
-    if (product.stock <= 0) {
+    if (!isPurchasableProduct(product)) {
       return { ok: false, error: 'out-of-stock', maxStock: 0, availableToAdd: 0 };
     }
     if (!Number.isInteger(quantity) || quantity < 1) {
@@ -448,7 +602,7 @@ export const useShopStore = create<ShopStoreState>((set, get) => ({
       if (!product) {
         return { ok: false, error: 'not-found' };
       }
-      if (product.stock <= 0) {
+      if (!product || !isPurchasableProduct(product) || typeof product.price !== 'number') {
         return { ok: false, error: 'out-of-stock', maxStock: 0 };
       }
       if (item.quantity > product.stock) {

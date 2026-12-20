@@ -597,6 +597,10 @@
   .bv-news-hero-cta .button,
   .bv-article-back-bar .button {
     width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding-inline: 0.9rem;
     justify-content: center;
   }
 }

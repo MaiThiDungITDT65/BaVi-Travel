@@ -102,7 +102,7 @@ describe('B06 + B07: Tinh hoa Ba Vì, Giỏ hàng & Đặt đơn mô phỏng', (
     }
   });
 
-  it('cung cấp đủ 3 nhóm trưng bày, 4 danh mục chuẩn, giá nguyên VNĐ và đúng 1 mặt hàng hết hàng mẫu', () => {
+  it('cung cấp đủ 3 nhóm trưng bày, 4 danh mục chuẩn, 7 SP có giá tham khảo và 5 SP thật thay thế (Liên hệ / Trưng bày)', () => {
     expect(SHOP_SHOWCASE_GROUPS.map((g) => g.title)).toEqual([
       'Đặc sản Ba Vì',
       'Nông sản địa phương',
@@ -113,23 +113,54 @@ describe('B06 + B07: Tinh hoa Ba Vì, Giỏ hàng & Đặt đơn mô phỏng', (
     const categories = new Set(PRODUCTS_CATALOG.map((p) => p.category));
     expect(categories).toEqual(new Set(['specialty', 'agriculture', 'craft', 'souvenir']));
 
-    for (const product of PRODUCTS_CATALOG) {
+    const purchasable = PRODUCTS_CATALOG.filter(
+      (p) => (p.availabilityMode ?? 'purchasable') === 'purchasable',
+    );
+    const nonPurchasable = PRODUCTS_CATALOG.filter(
+      (p) => (p.availabilityMode ?? 'purchasable') !== 'purchasable',
+    );
+    expect(purchasable).toHaveLength(7);
+    expect(nonPurchasable).toHaveLength(5);
+
+    for (const product of purchasable) {
       expect(Number.isInteger(product.price)).toBe(true);
       expect(product.price).toBeGreaterThan(0);
       expect(product.isSimulation).toBe(true);
       expect(product.galleryItems.length).toBeGreaterThanOrEqual(3);
     }
 
-    const outOfStock = PRODUCT_BY_SLUG['san-pham-van-hoa-dao'];
-    expect(outOfStock).toBeDefined();
-    expect(outOfStock.stock).toBe(0);
+    for (const product of nonPurchasable) {
+      expect(product.price).toBeNull();
+      expect(product.stock).toBe(0);
+      expect(product.galleryItems.length).toBeGreaterThanOrEqual(1);
+      expect(product.image_url?.startsWith('assets/images/shop/')).toBe(true);
+    }
+
+    // Dynamic counts reflect real groups (not hardcoded 4/4/4)
+    expect(PRODUCTS_CATALOG.filter((p) => p.showcaseGroup === 'dac-san')).toHaveLength(4);
+    expect(PRODUCTS_CATALOG.filter((p) => p.showcaseGroup === 'nong-san')).toHaveLength(6);
+    expect(PRODUCTS_CATALOG.filter((p) => p.showcaseGroup === 'thu-cong')).toHaveLength(2);
+
+    // Check 5 replacement identities & SP11 bottom focal point
+    expect(PRODUCT_BY_SLUG['mien-dong-minh-hong']).toBeDefined();
+    expect(PRODUCT_BY_SLUG['chuoi-say-deo-thuan-my']).toBeDefined();
+    expect(PRODUCT_BY_SLUG['khoai-lang-dong-thai']).toBeDefined();
+    expect(PRODUCT_BY_SLUG['che-uop-huong-thanh-thiet-ba-vi']).toBeDefined();
+    const beNui = PRODUCT_BY_SLUG['qua-luu-niem-be-nui-ba-vi-green'];
+    expect(beNui.availabilityMode).toBe('showcase');
+    expect(beNui.imageObjectPosition).toBe('center bottom');
   });
 
-  it('ngăn thêm sản phẩm hết hàng hoặc vượt tồn kho mô phỏng', () => {
-    const outOfStock = PRODUCT_BY_SLUG['san-pham-van-hoa-dao'];
-    const resOut = useShopStore.getState().addToCart(outOfStock.id, 1);
-    expect(resOut.ok).toBe(false);
-    expect(resOut.error).toBe('out-of-stock');
+  it('ngăn thêm sản phẩm Liên hệ/Trưng bày hoặc vượt tồn kho', () => {
+    const contactProduct = PRODUCT_BY_SLUG['mien-dong-minh-hong'];
+    const resContact = useShopStore.getState().addToCart(contactProduct.id, 1);
+    expect(resContact.ok).toBe(false);
+    expect(resContact.error).toBe('out-of-stock');
+
+    const showcaseProduct = PRODUCT_BY_SLUG['qua-luu-niem-be-nui-ba-vi-green'];
+    const resShowcase = useShopStore.getState().addToCart(showcaseProduct.id, 1);
+    expect(resShowcase.ok).toBe(false);
+    expect(resShowcase.error).toBe('out-of-stock');
     expect(useShopStore.getState().cart.items).toHaveLength(0);
 
     const scarf = PRODUCT_BY_SLUG['khan-tho-cam-det-tay-yen-bai'];
@@ -140,6 +171,81 @@ describe('B06 + B07: Tinh hoa Ba Vì, Giỏ hàng & Đặt đơn mô phỏng', (
     expect(exceedAdd.ok).toBe(false);
     expect(exceedAdd.error).toBe('exceeds-stock');
     expect(useShopStore.getState().cart.items[0].quantity).toBe(scarf.stock);
+  });
+
+  it('di chuyển an toàn giỏ hàng & yêu thích cũ (loại sp-07/08/10/11/12, giữ sp-01 và lịch sử đơn cũ)', () => {
+    globalThis.localStorage.setItem(
+      STORAGE_KEYS.cart,
+      JSON.stringify({
+        items: [
+          { productId: 'sp-01', quantity: 2 },
+          { productId: 'sp-07', quantity: 1 },
+          { productId: 'sp-11', quantity: 3 },
+        ],
+      }),
+    );
+    globalThis.localStorage.setItem(
+      STORAGE_KEYS.productFavorites,
+      JSON.stringify(['sp-01', 'sp-08', 'sp-12', 'sp-mien-dong-minh-hong']),
+    );
+    globalThis.localStorage.setItem(
+      STORAGE_KEYS.orders,
+      JSON.stringify([
+        {
+          id: 'DEMO-ORD-20261201-1111',
+          items: [{ productId: 'sp-07', quantity: 1 }],
+          orderItems: [
+            {
+              productId: 'sp-07',
+              productName: 'Tinh bột sắn dây ta lọc kỹ',
+              unitPrice: 125000,
+              quantity: 1,
+              lineTotal: 125000,
+            },
+          ],
+          total: 125000,
+          createdAt: '2026-12-01T00:00:00.000Z',
+          status: 'demo',
+        },
+      ]),
+    );
+
+    useShopStore.getState().hydrate();
+    expect(useShopStore.getState().cart.items).toEqual([{ productId: 'sp-01', quantity: 2 }]);
+    expect(useShopStore.getState().productFavorites).toEqual(['sp-01', 'sp-mien-dong-minh-hong']);
+    expect(useShopStore.getState().orders).toHaveLength(1);
+    expect(useShopStore.getState().orders[0].orderItems?.[0].productName).toBe(
+      'Tinh bột sắn dây ta lọc kỹ',
+    );
+  });
+
+  it('di chuyển an toàn dữ liệu StorageEnvelope v1 chứa mã cũ (không báo validation-failed)', () => {
+    globalThis.localStorage.setItem(
+      STORAGE_KEYS.cart,
+      JSON.stringify({
+        version: 1,
+        updatedAt: '2026-12-19T00:00:00.000Z',
+        data: {
+          items: [
+            { productId: 'sp-01', quantity: 1 },
+            { productId: 'sp-10', quantity: 2 },
+          ],
+        },
+      }),
+    );
+    globalThis.localStorage.setItem(
+      STORAGE_KEYS.productFavorites,
+      JSON.stringify({
+        version: 1,
+        updatedAt: '2026-12-19T00:00:00.000Z',
+        data: ['sp-01', 'sp-07', 'sp-12'],
+      }),
+    );
+
+    useShopStore.getState().hydrate();
+    expect(useShopStore.getState().lastStorageError).toBeNull();
+    expect(useShopStore.getState().cart.items).toEqual([{ productId: 'sp-01', quantity: 1 }]);
+    expect(useShopStore.getState().productFavorites).toEqual(['sp-01']);
   });
 
   it('tính chính xác Tổng tiền sản phẩm và đồng bộ Header Bridge ngay cả khi chưa tạo hồ sơ', () => {

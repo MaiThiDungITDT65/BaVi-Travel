@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { SlidersHorizontal } from 'lucide-react';
 import {
   Badge,
   Button,
@@ -63,10 +64,20 @@ function normalizeSearch(value: string): string {
 function sortProducts(list: readonly ShopProduct[], mode: SortMode): ShopProduct[] {
   const copy = [...list];
   if (mode === 'price-asc') {
-    return copy.sort((a, b) => a.price - b.price);
+    return copy.sort((a, b) => {
+      if (a.price === null && b.price === null) return a.name.localeCompare(b.name, 'vi');
+      if (a.price === null) return 1;
+      if (b.price === null) return -1;
+      return a.price - b.price;
+    });
   }
   if (mode === 'price-desc') {
-    return copy.sort((a, b) => b.price - a.price);
+    return copy.sort((a, b) => {
+      if (a.price === null && b.price === null) return a.name.localeCompare(b.name, 'vi');
+      if (a.price === null) return 1;
+      if (b.price === null) return -1;
+      return b.price - a.price;
+    });
   }
   if (mode === 'name-asc') {
     return copy.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
@@ -74,6 +85,10 @@ function sortProducts(list: readonly ShopProduct[], mode: SortMode): ShopProduct
   return copy.sort((a, b) => {
     const featDiff = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
     if (featDiff !== 0) return featDiff;
+    const purchasableDiff =
+      Number((b.availabilityMode ?? 'purchasable') === 'purchasable') -
+      Number((a.availabilityMode ?? 'purchasable') === 'purchasable');
+    if (purchasableDiff !== 0) return purchasableDiff;
     const stockDiff = Number(b.stock > 0) - Number(a.stock > 0);
     if (stockDiff !== 0) return stockDiff;
     return a.id.localeCompare(b.id);
@@ -94,6 +109,7 @@ export function ShopCatalogView() {
   const [availabilityFilter, setAvailabilityFilter] = useState<AvailabilityFilter>('all');
   const [sortMode, setSortMode] = useState<SortMode>('featured');
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [activeSpecialty, setActiveSpecialty] = useState<ShopSpecialtyShowcaseItem | null>(null);
 
   const cartSummary = calculateCartSummary(cart);
@@ -111,7 +127,9 @@ export function ShopCatalogView() {
     const matching = PRODUCTS_CATALOG.filter((product) => {
       if (groupFilter !== 'all' && product.showcaseGroup !== groupFilter) return false;
       if (categoryFilter !== 'all' && product.category !== categoryFilter) return false;
-      if (availabilityFilter === 'in-stock' && product.stock <= 0) return false;
+      if (availabilityFilter === 'in-stock' && (product.stock <= 0 || (product.availabilityMode ?? 'purchasable') !== 'purchasable')) {
+        return false;
+      }
       if (availabilityFilter === 'favorites' && !favoriteSet.has(product.id)) return false;
 
       if (query) {
@@ -193,23 +211,29 @@ export function ShopCatalogView() {
     });
   };
 
-  const renderProductCard = (product: ShopProduct) => (
-    <ProductCard
-      key={product.id}
-      name={product.name}
-      producer={product.producer ?? 'Cơ sở sản xuất Ba Vì'}
-      price={product.price}
-      category={PRODUCT_CATEGORY_LABELS[product.category]}
-      inStock={product.stock > 0}
-      to={buildProductDetailRoute(product.slug)}
-      imagePath={product.image_url}
-      mood={product.mood}
-      isFavorite={favoriteSet.has(product.id)}
-      onToggleFavorite={() => handleToggleFavorite(product)}
-      onAddToCart={() => handleQuickAdd(product)}
-      isSimulation={product.isSimulation}
-    />
-  );
+  const renderProductCard = (product: ShopProduct) => {
+    const mode = product.availabilityMode ?? 'purchasable';
+    return (
+      <ProductCard
+        key={product.id}
+        name={product.name}
+        producer={product.producer ?? 'Cơ sở sản xuất Ba Vì'}
+        price={product.price}
+        priceLabel="Liên hệ"
+        category={PRODUCT_CATEGORY_LABELS[product.category]}
+        inStock={product.stock > 0}
+        availabilityMode={mode}
+        to={buildProductDetailRoute(product.slug)}
+        imagePath={product.image_url}
+        objectPosition={product.imageObjectPosition}
+        mood={product.mood}
+        isFavorite={favoriteSet.has(product.id)}
+        onToggleFavorite={() => handleToggleFavorite(product)}
+        onAddToCart={mode === 'purchasable' ? () => handleQuickAdd(product) : undefined}
+        isSimulation={product.isSimulation}
+      />
+    );
+  };
 
   return (
     <>
@@ -301,13 +325,36 @@ export function ShopCatalogView() {
           </section>
 
           <div className="bv-shop-panel">
-            <div className="bv-shop-controls">
-              <Input
-                label="Tìm kiếm sản vật"
-                placeholder="Bánh sữa, chè Ba Trại, thổ cẩm..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+            <div className="bv-shop-mobile-search-row">
+              <div className="bv-shop-search-wrap">
+                <Input
+                  label="Tìm kiếm sản vật"
+                  placeholder="Bánh sữa, chè Ba Trại, miến dong..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+              <button
+                type="button"
+                className={`bv-mobile-filter-toggle ${mobileFiltersOpen ? 'is-open' : ''}`}
+                aria-expanded={mobileFiltersOpen}
+                aria-controls="shop-filter-collapsible"
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
+              >
+                <SlidersHorizontal size={16} aria-hidden />
+                <span>Bộ lọc</span>
+                {(categoryFilter !== 'all' || availabilityFilter !== 'all' || sortMode !== 'featured') && (
+                  <span className="bv-mobile-filter-count">
+                    {[categoryFilter !== 'all', availabilityFilter !== 'all', sortMode !== 'featured'].filter(Boolean).length}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            <div
+              id="shop-filter-collapsible"
+              className={`bv-shop-controls bv-shop-filter-collapsible ${mobileFiltersOpen ? 'is-open' : ''}`}
+            >
               <Select
                 label="Phân loại"
                 options={CATEGORY_OPTIONS}

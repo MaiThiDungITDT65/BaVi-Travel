@@ -381,25 +381,43 @@
 .bv-passport-hero-inner {
   position: relative;
   z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-6);
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 1200px) {
+  .bv-passport-hero-inner {
+    grid-template-columns: minmax(420px, 1fr) auto;
+    gap: var(--space-6);
+  }
 }
 
 .bv-passport-identity {
   display: flex;
   align-items: flex-start;
   gap: var(--space-5);
-  flex: 1;
   min-width: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .bv-passport-identity-copy {
-  flex: 1;
+  flex: 1 1 240px;
   min-width: 0;
+}
+
+@media (max-width: 479px) {
+  .bv-passport-identity {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .bv-passport-identity-copy {
+    width: 100%;
+    flex: none;
+  }
 }
 
 .bv-passport-avatar {
@@ -435,9 +453,11 @@
 
 .bv-passport-name {
   font-family: var(--font-display);
-  font-size: var(--text-display-md);
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  line-height: 1.18;
   color: var(--color-white);
   margin: 0 0 var(--space-1);
+  overflow-wrap: anywhere;
 }
 
 .bv-passport-meta-line {
@@ -479,6 +499,24 @@
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
+}
+
+@media (min-width: 1200px) {
+  .bv-passport-actions {
+    justify-content: flex-end;
+    max-width: 420px;
+  }
+}
+
+.bv-passport-actions .button-light {
+  background: rgba(248, 245, 237, 0.14);
+  color: var(--color-ivory);
+  border-color: rgba(248, 245, 237, 0.28);
+}
+
+.bv-passport-actions .button-light:hover {
+  background: rgba(248, 245, 237, 0.24);
+  color: var(--color-white);
 }
 
 /* KPI Strip */
@@ -1620,12 +1658,25 @@
 
   .bv-form-two-col,
   .bv-profile-dl,
-  .bv-kpi-strip,
   .bv-stamps-grid,
   .bv-memories-grid,
   .bv-share-stats,
   .bv-qr-select-grid {
     grid-template-columns: 1fr;
+  }
+
+  .bv-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .bv-kpi-card {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .bv-kpi-value {
+    font-size: clamp(1.2rem, 4.5vw, 1.55rem);
   }
 
   .bv-wizard-steps {
@@ -1635,6 +1686,12 @@
   .bv-ledger-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 359px) {
+  .bv-kpi-strip {
+    grid-template-columns: 1fr;
   }
 }
 

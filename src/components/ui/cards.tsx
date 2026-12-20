@@ -154,12 +154,14 @@ export function ArticleCard({
 export interface ProductCardProps {
   name: string;
   producer: string;
-  price?: number;
+  price?: number | null;
   priceLabel?: string;
   category: string;
   inStock?: boolean;
+  availabilityMode?: 'purchasable' | 'contact' | 'showcase';
   to: string;
   imagePath?: string | null;
+  objectPosition?: string;
   mood?: MediaMood;
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
@@ -176,11 +178,13 @@ export function ProductCard({
   name,
   producer,
   price,
-  priceLabel = 'Giá tham khảo · Chờ đối tác xác nhận',
+  priceLabel = 'Liên hệ',
   category,
   inStock = true,
+  availabilityMode = 'purchasable',
   to,
   imagePath,
+  objectPosition,
   mood = 'craft',
   isFavorite = false,
   onToggleFavorite,
@@ -188,17 +192,40 @@ export function ProductCard({
   isSimulation = true,
   className = '',
 }: ProductCardProps) {
+  const isPurchasable = availabilityMode === 'purchasable';
+  const badgeLabel =
+    availabilityMode === 'showcase'
+      ? 'Trưng bày'
+      : availabilityMode === 'contact'
+        ? 'Liên hệ'
+        : inStock
+          ? 'Còn hàng'
+          : 'Hết hàng';
+  const badgeVariant =
+    availabilityMode === 'showcase'
+      ? 'ivory'
+      : availabilityMode === 'contact'
+        ? 'sunflower'
+        : inStock
+          ? 'forest'
+          : 'outline';
+
   return (
     <article className={`bv-card bv-product-card ${className}`.trim()}>
       <div className="bv-card-media-wrap">
         <Link to={to} className="bv-card-media-link" aria-label={name}>
-          <Media label={name} path={imagePath} variant={mood} aspectRatio="1/1" hoverZoom />
+          <Media
+            label={name}
+            path={imagePath}
+            objectPosition={objectPosition}
+            variant={mood}
+            aspectRatio="1/1"
+            hoverZoom
+          />
         </Link>
         <div className="bv-card-badges">
-          <Badge variant={inStock ? 'forest' : 'outline'}>
-            {inStock ? 'Còn hàng' : 'Hết hàng'}
-          </Badge>
-          {isSimulation && <Badge variant="ivory">Tham khảo</Badge>}
+          <Badge variant={badgeVariant}>{badgeLabel}</Badge>
+          {isSimulation && isPurchasable && <Badge variant="ivory">Tham khảo</Badge>}
         </div>
         {onToggleFavorite && (
           <div className="bv-card-fav">
@@ -230,11 +257,11 @@ export function ProductCard({
         <p className="bv-product-price">
           {typeof price === 'number' ? formatVnd(price) : priceLabel}
         </p>
-        <div className="bv-product-actions">
+        <div className={`bv-product-actions ${!isPurchasable || !onAddToCart ? 'is-single' : ''}`}>
           <Link to={to} className="button button-secondary button-sm bv-product-detail-btn">
             <span>Xem chi tiết</span>
           </Link>
-          {onAddToCart && (
+          {isPurchasable && onAddToCart && (
             <Button
               variant="primary"
               size="sm"

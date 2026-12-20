@@ -176,10 +176,11 @@ describe('assets', () => {
       }
     }
 
-    // 71 photos (63 initial + 8 supplementary) + 12 clean stamp SVGs = 83
-    expect(PUBLIC_CLIENT_IMAGES.size).toBe(83);
+    // 75 photos (63 initial + 8 supplementary + 4 new shop real media) + 12 clean stamp SVGs = 87
+    expect(PUBLIC_CLIENT_IMAGES.size).toBe(87);
     for (const rel of PUBLIC_CLIENT_IMAGES) {
       expect(referenced.has(rel), `Unreferenced public asset: ${rel}`).toBe(true);
+      expect(rel.toLowerCase()).not.toContain('tram-an');
     }
   });
 

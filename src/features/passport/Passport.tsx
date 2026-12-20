@@ -664,7 +664,7 @@ function PassportOverviewView() {
             <div className="bv-passport-actions">
               <Button
                 variant="accent"
-                size="sm"
+                size="md"
                 leftIcon={<QrCode size={15} aria-hidden="true" />}
                 onClick={() => openCheckInForStamp(null)}
               >
@@ -677,7 +677,7 @@ function PassportOverviewView() {
                   leftIcon={<Award size={15} aria-hidden="true" />}
                   onClick={() => setCertificateOpen(true)}
                 >
-                  Xem chứng nhận Đại sứ
+                  Chứng nhận Đại sứ
                 </Button>
               )}
               <Button
@@ -686,7 +686,7 @@ function PassportOverviewView() {
                 leftIcon={<Edit3 size={15} aria-hidden="true" />}
                 onClick={() => setEditOpen(true)}
               >
-                Chỉnh sửa hồ sơ
+                Sửa hồ sơ
               </Button>
               <Button
                 variant="light"
@@ -694,7 +694,7 @@ function PassportOverviewView() {
                 leftIcon={<Share2 size={15} aria-hidden="true" />}
                 onClick={() => setShareOpen(true)}
               >
-                Chia sẻ hộ chiếu
+                Chia sẻ
               </Button>
               <Button
                 variant="light"
@@ -702,7 +702,7 @@ function PassportOverviewView() {
                 leftIcon={<RotateCcw size={15} aria-hidden="true" />}
                 onClick={() => setResetOpen(true)}
               >
-                Đặt lại hộ chiếu
+                Đặt lại
               </Button>
             </div>
           </div>

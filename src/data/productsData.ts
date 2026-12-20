@@ -362,11 +362,15 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
       'Miến dong truyền thống xuất xứ làng nghề Minh Hồng, Ba Vì. Không gán đơn vị sản xuất cụ thể hay giá bán khi chưa xác nhận.',
     description:
       'Sợi miến dong truyền thống phơi nắng tự nhiên từ vùng làng nghề Minh Hồng. Thông tin giá bán, quy cách đóng gói và tình trạng cung ứng sẽ được cập nhật khi xác nhận với cơ sở sản xuất.',
-    ingredients: 'Tinh bột củ dong riềng truyền thống (thông tin chi tiết theo từng cơ sở).',
-    packaging: 'Đang cập nhật quy cách đóng gói.',
-    weight: 'Đang cập nhật.',
-    storageGuide: 'Bảo quản nơi khô ráo, thoáng mát.',
-    certification: 'Sản vật làng nghề giới thiệu — chưa xác nhận hợp tác thương mại.',
+    ingredients:
+      '100% tinh bột củ dong riềng nguyên chất vùng chân núi Tản và bãi ven sông Đà; không chất tẩy trắng, không phụ gia (thông tin tham khảo).',
+    packaging:
+      'Túi PE/PP dày hàn kín hoặc túi hút chân không có nhãn hiệu tập thể Miến dong Minh Hồng (quy cách tham khảo).',
+    weight: '500g hoặc 1kg / gói (quy cách phổ biến tham khảo).',
+    storageGuide:
+      'Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nơi ẩm mốc; ngâm nước lạnh 5–10 phút trước khi nấu.',
+    certification:
+      'Đặc sản làng nghề truyền thống Minh Hồng, Ba Vì (tham khảo tiêu chuẩn OCOP địa phương; chưa kích hoạt đặt mua trực tuyến).',
     featured: false,
     isSimulation: true,
     galleryItems: [],
@@ -454,11 +458,15 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
       'Khoai lang tươi (không phải khoai sấy) đặc sản vùng Đồng Thái, Ba Vì. Giá và tình trạng cung ứng theo mùa vụ.',
     description:
       'Nông sản củ tươi đặc trưng của vùng đất Đồng Thái, Ba Vì. Do phụ thuộc mùa vụ thu hoạch, giá bán và số lượng sẽ được cập nhật khi liên hệ cơ sở cung cấp.',
-    ingredients: 'Khoai lang tươi thu hoạch theo mùa vụ tại Đồng Thái.',
-    packaging: 'Túi lưới theo quy cách thực tế của HTX.',
-    weight: 'Đang cập nhật theo mùa vụ.',
-    storageGuide: 'Bảo quản nơi khô thoáng, tránh ẩm ướt.',
-    certification: 'Thông tin nguồn tham khảo — chưa kích hoạt bán hàng trực tuyến.',
+    ingredients:
+      '100% củ khoai lang giống Hoàng Long tươi trồng trên đất phù sa Đồng Thái, Ba Vì (vỏ nâu, ruột vàng sẫm, dẻo mật).',
+    packaging:
+      'Túi lưới thoáng khí phân loại củ đồng đều kèm nhãn nhận diện HTX Đồng Thái (quy cách tham khảo).',
+    weight: 'Túi lưới 1kg, 2kg hoặc 5kg tùy mùa vụ (tham khảo).',
+    storageGuide:
+      'Để nơi khô ráo, thoáng gió, tránh ẩm ướt; để củ héo nhẹ 3–5 ngày trước khi luộc/nướng giúp khoai xuống mật ngọt hơn.',
+    certification:
+      'Đặc sản nông nghiệp Đồng Thái (tham khảo dòng sản phẩm OCOP 4 sao địa phương; chưa kích hoạt đặt mua trực tuyến).',
     featured: false,
     isSimulation: true,
     galleryItems: [
@@ -490,11 +498,15 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
       'Ảnh toàn gian trưng bày của HTX Ba Vì GREEN tại sự kiện (các linh vật Bé Núi ở phía dưới ảnh). Không phải ảnh packshot cận cảnh từng sản phẩm; chỉ trưng bày giới thiệu.',
     description:
       'Dòng quà lưu niệm Bé Núi của HTX Ba Vì GREEN được giới thiệu qua hình ảnh gian hàng tại sự kiện. Hiện chưa có ảnh cận cảnh, quy cách hay báo giá riêng nên chỉ hiển thị ở trạng thái trưng bày.',
-    ingredients: 'Thông tin chất liệu đang cập nhật từ HTX Ba Vì GREEN.',
-    packaging: 'Đang cập nhật.',
-    weight: 'Đang cập nhật.',
-    storageGuide: 'Đang cập nhật.',
-    certification: 'Ảnh sự kiện đang chờ xác nhận quyền sử dụng công khai và thông tin sản phẩm.',
+    ingredients:
+      'Nguyên liệu tự nhiên thân thiện môi trường: sợi cói, nan đan lát truyền thống kết hợp chi tiết thêu họa tiết Mường – Dao (tham khảo).',
+    packaging:
+      'Đóng gói kèm thẻ giới thiệu câu chuyện ba đỉnh núi Ba Vì (đỉnh Vua, Tản Viên, Ngọc Hoa) và hộp giấy tái chế (tham khảo).',
+    weight: 'Kích thước nhỏ gọn 10–18cm tùy mẫu linh vật / đồ lưu niệm trưng bày (tham khảo).',
+    storageGuide:
+      'Trưng bày nơi khô ráo, tránh nước và ẩm mốc; vệ sinh nhẹ bằng cọ mềm hoặc khăn khô.',
+    certification:
+      'Sản phẩm quà lưu niệm du lịch xanh HTX Ba Vì GREEN (Yên Bài, Ba Vì) · Hiện ở chế độ trưng bày tham khảo.',
     featured: false,
     isSimulation: true,
     galleryItems: [
@@ -526,11 +538,15 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
       'Tư liệu bao bì và trưng bày của Cơ sở chè Thanh Thiết (Yên Bài, Ba Vì). Chưa xác nhận quy cách, giá bán hay hiệu lực chứng nhận hiện tại.',
     description:
       'Sản phẩm chè ướp hương mang dấu ấn vùng chè Yên Bài – Ba Vì. Thông tin quy cách, giá bán và tình trạng hàng hóa hiện ở mức giới thiệu tham khảo; vui lòng liên hệ cơ sở để xác nhận.',
-    ingredients: 'Chè xanh ướp hương (chi tiết theo bao bì hiện hành của cơ sở).',
-    packaging: 'Đang cập nhật quy cách đóng gói chính thức.',
-    weight: 'Đang cập nhật.',
-    storageGuide: 'Bảo quản nơi khô thoáng, đậy kín sau khi mở bao bì.',
-    certification: 'Ảnh nguồn trưng bày chứng nhận cũ — không suy ra hiệu lực hiện tại; chờ xác nhận quyền ảnh.',
+    ingredients:
+      'Búp chè xanh 1 tôm 2 lá vùng chè Phú Yên – Yên Bài, ướp thủ công cùng hoa bưởi, hoa nhài hoặc hoa cúc tự nhiên (tham khảo).',
+    packaging:
+      'Túi hút chân không giữ hương đặt trong hộp giấy quà tặng nhãn hiệu Chè Ba Vì (quy cách tham khảo).',
+    weight: 'Hộp 100g, 200g hoặc 500g (quy cách phổ biến tham khảo).',
+    storageGuide:
+      'Bảo quản nơi khô thoáng, tránh ánh nắng trực tiếp; gập kín miệng túi hoặc cho vào hộp kín ngay sau khi mở.',
+    certification:
+      'Dòng chè đặc sản làng nghề Phú Yên, Yên Bài (tham khảo tiêu chuẩn OCOP 3 sao & Nhãn hiệu chứng nhận Chè Ba Vì).',
     featured: false,
     isSimulation: true,
     galleryItems: [

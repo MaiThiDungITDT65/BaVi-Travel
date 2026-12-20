@@ -158,6 +158,7 @@ export function ArticleDetailPage() {
 
       case 'video': {
         const videoSlot = getArticleAssetSlot(block.slotId);
+        const hasVideo = Boolean(videoSlot.videoSrc);
         return (
           <section
             key={`${block.slotId}-${index}`}
@@ -165,17 +166,30 @@ export function ArticleDetailPage() {
             aria-label={block.title}
           >
             <div className="bv-article-video-head">
-              <Badge variant="simulation">Vị trí nhúng video phim tài liệu</Badge>
-              <span className="bv-article-video-tag">
-                <Film size={15} aria-hidden />
-                <span>Chờ tư liệu video chính thức</span>
-              </span>
+              {hasVideo ? (
+                <>
+                  <Badge variant="forest">Video Flycam</Badge>
+                  <span className="bv-article-video-tag">
+                    <Film size={15} aria-hidden />
+                    <span>{block.title}</span>
+                  </span>
+                </>
+              ) : (
+                <>
+                  <Badge variant="simulation">Vị trí nhúng video phim tài liệu</Badge>
+                  <span className="bv-article-video-tag">
+                    <Film size={15} aria-hidden />
+                    <span>Chờ tư liệu video chính thức</span>
+                  </span>
+                </>
+              )}
             </div>
             <Media
               label={block.title}
               path={videoSlot.posterSrc ?? videoSlot.src}
               videoPath={videoSlot.videoSrc}
               posterPath={videoSlot.posterSrc}
+              autoPlayOnView
               variant={videoSlot.mood}
               aspectRatio="16/9"
             />

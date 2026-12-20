@@ -328,14 +328,14 @@ const BAI_4_BLOCKS: ArticleBlock[] = [
   { type: 'heading', id: 'kham-pha-ba-vi-qua-thuoc-phim', text: 'Khám phá Ba Vì qua những thước phim' },
   {
     type: 'paragraph',
-    text: 'Mời bạn cùng khám phá vẻ đẹp thiên nhiên, chiều sâu văn hóa và những tiềm năng phát triển của vùng đất núi Tản - sông Đà qua bộ phim tài liệu “Ba Vì - Không gian phát triển mới của Thủ đô”.',
+    text: 'Mời bạn cùng khám phá vẻ đẹp thiên nhiên, chiều sâu văn hóa và những tiềm năng phát triển của vùng đất núi Tản - sông Đà qua thước phim “Huyện Ba Vì qua góc nhìn flycam”.',
   },
   {
     type: 'video',
     slotId: 'news.bai-4.video',
-    title: 'Phim tài liệu “Ba Vì - Không gian phát triển mới của Thủ đô”',
-    caption: 'Vị trí nhúng video phim tài liệu · Tư liệu video chính thức sẽ được cập nhật khi khách hàng bàn giao.',
-    actionLabel: '▶ Xem phim tài liệu tại đây (chờ video chính thức)',
+    title: 'Huyện Ba Vì qua góc nhìn flycam',
+    caption: 'Toàn cảnh núi rừng, sông Đà và không gian xanh Ba Vì nhìn từ trên cao.',
+    actionLabel: 'Huyện Ba Vì qua góc nhìn flycam',
   },
 ];
 

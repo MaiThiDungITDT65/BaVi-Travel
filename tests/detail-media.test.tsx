@@ -129,7 +129,9 @@ describe('detail media on a fresh hash route', () => {
     expect(detail).toContain('Bản ảnh không chỉnh sửa.');
     expect(stage).toMatch(/bai-4-img-1\.jpg"[^>]*width="1280" height="853"[^>]*object-fit:contain/);
     expect(detail.match(/src="[^"]*bai-4-img-1\.jpg"/g)).toHaveLength(1);
-    expect(detail).toContain('Chờ tư liệu video chính thức');
+    expect(detail).toContain('Video Flycam');
+    expect(detail).toContain('Huyện Ba Vì qua góc nhìn flycam');
+    expect(detail).toContain('bavi-flycam.mp4');
   });
 
   it('renders 3 uniform News ArticleCards in the Home news section', () => {

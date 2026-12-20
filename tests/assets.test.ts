@@ -29,6 +29,12 @@ const PUBLIC_DEMO_SVGS = new Set(
   ),
 );
 
+const PUBLIC_CLIENT_VIDEOS = new Set(
+  Object.keys(import.meta.glob('../public/assets/videos/*')).map((key) =>
+    key.replace('../public/', ''),
+  ),
+);
+
 const STAMP_SVG_RAW = import.meta.glob('../public/assets/images/passport/stamps/*.svg', {
   query: '?raw',
   import: 'default',
@@ -92,7 +98,6 @@ describe('assets', () => {
 
   it('keeps unconfirmed media pending while verifying every ready registry slot exists locally', () => {
     const pendingIds = [
-      'news.bai-4.video',
       'journey.map.placeholder',
     ];
 
@@ -107,9 +112,12 @@ describe('assets', () => {
       expect(ASSET_REGISTRY[`destination.${dest.id}`]?.src).toBeTruthy();
     }
 
-    // Videos must remain unintegrated in Phase 08.6.1 + 08.6.2
+    // Hero video remains pending; Bài 4 flycam video is now ready locally
     expect(ASSET_REGISTRY['home.hero'].videoSrc).toBeNull();
-    expect(ASSET_REGISTRY['news.bai-4.video'].videoSrc).toBeNull();
+    expect(ASSET_REGISTRY['news.bai-4.video'].status).toBe('ready');
+    expect(ASSET_REGISTRY['news.bai-4.video'].src).toBe('assets/images/news/bai-4-img-1.jpg');
+    expect(ASSET_REGISTRY['news.bai-4.video'].videoSrc).toBe('assets/videos/bavi-flycam.mp4');
+    expect(PUBLIC_CLIENT_VIDEOS.has(ASSET_REGISTRY['news.bai-4.video'].videoSrc!)).toBe(true);
 
     expect(ASSET_REGISTRY['news.bai-2.cover'].src).toBe('assets/images/news/bai-2-img-1.jpg');
     expect(ASSET_REGISTRY['news.bai-2.img-1'].src).toBe('assets/images/news/bai-2-img-1.jpg');

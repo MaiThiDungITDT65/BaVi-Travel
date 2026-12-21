@@ -199,7 +199,7 @@ function GamesHub() {
           })}
         </div>
 
-        {/* Personal Achievement History (Honest LocalStorage Scope — No Global Leaderboard) */}
+        {/* Personal Achievement History (Honest LocalStorage Scope - No Global Leaderboard) */}
         <div className="bv-games-history-card">
           <div className="bv-games-history-head">
             <div>

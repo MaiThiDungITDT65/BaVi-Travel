@@ -283,7 +283,7 @@ export function ExplorePage() {
                 ))}
               </ol>
               <Link to={ROUTES.NEWS} className="bv-explore-news-pill">
-                <span>Ba Vì News — Câu chuyện miền núi Tản</span>
+                <span>Ba Vì News - Câu chuyện miền núi Tản</span>
                 <ArrowUpRight size={15} aria-hidden />
               </Link>
             </aside>

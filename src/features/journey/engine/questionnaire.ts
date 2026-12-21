@@ -433,7 +433,7 @@ export function validateJourneyPreferences(
       warnings.push({
         field: 'accommodationAddress',
         code: 'already-booked-missing-address',
-        message: 'Bạn đã đặt chỗ ở trước — vui lòng bổ sung địa chỉ để xác nhận lại quãng đường di chuyển.',
+        message: 'Bạn đã đặt chỗ ở trước - vui lòng bổ sung địa chỉ để xác nhận lại quãng đường di chuyển.',
         severity: 'warning',
       });
     }

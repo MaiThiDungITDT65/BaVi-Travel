@@ -94,7 +94,7 @@ export const KIND_LABELS: Readonly<Record<DestinationKind, string>> = {
 
 export const EXPLORE_HERO_COPY = {
   eyebrow: 'KHÁM PHÁ BA VÌ',
-  title: 'Một miền xanh – Muôn điều khám phá',
+  title: 'Một miền xanh - Muôn điều khám phá',
   description:
     'Từ những cánh rừng đại ngàn, những dòng suối len lỏi dưới chân núi Tản đến những mái đền cổ kính và bản làng bình dị, Ba Vì mang trong mình vẻ đẹp giao hòa giữa thiên nhiên, di sản và con người. Dù bạn đang tìm kiếm một chuyến phiêu lưu giữa núi rừng, một hành trình tìm về những giá trị văn hóa truyền thống hay một kỳ nghỉ thư thái bên những người thân yêu, Ba Vì luôn có những điều thú vị đang chờ bạn khám phá.',
 } as const;
@@ -116,7 +116,7 @@ export const EXPLORE_CHAPTERS: readonly ExploreChapter[] = [
     eyebrow: 'CHƯƠNG 02 · VĂN HÓA & DI SẢN',
     subtitle: 'Chạm vào mạch nguồn lịch sử, tín ngưỡng và bản sắc bản địa',
     description:
-      'Từ di tích K9 – Đá Chông gắn với Chủ tịch Hồ Chí Minh đến cụm Đền Thượng – Đền Trung – Đền Hạ, Nhà thờ cổ và tri thức dân gian của cộng đồng Dao, Mường.',
+      'Từ di tích K9 - Đá Chông gắn với Chủ tịch Hồ Chí Minh đến cụm Đền Thượng - Đền Trung - Đền Hạ, Nhà thờ cổ và tri thức dân gian của cộng đồng Dao, Mường.',
   },
   {
     category: 'experience',
@@ -182,7 +182,7 @@ interface DestinationSeed {
 
 const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
   D01: {
-    tagline: 'Đại ngàn phía Tây Hà Nội — nơi hội tụ rừng thông, biển mây và mùa dã quỳ',
+    tagline: 'Đại ngàn phía Tây Hà Nội - nơi hội tụ rừng thông, biển mây và mùa dã quỳ',
     shortIntro:
       'Khám phá những cung đường xuyên rừng, săn mây trên đỉnh núi Tản và đắm mình trong sắc vàng rực rỡ của mùa hoa dã quỳ giữa đại ngàn Ba Vì.',
     storyParagraphs: [
@@ -260,11 +260,11 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     verificationStatus: 'pending',
   },
   D03: {
-    tagline: 'Sắc vàng đặc trưng mỗi độ cuối thu – đầu đông trên sườn núi Ba Vì',
+    tagline: 'Sắc vàng đặc trưng mỗi độ cuối thu - đầu đông trên sườn núi Ba Vì',
     shortIntro:
       'Đắm mình trong sắc vàng rực rỡ của mùa hoa dã quỳ nở rộ hai bên cung đường rừng bên trong Vườn quốc gia Ba Vì.',
     storyParagraphs: [
-      'Rừng hoa dã quỳ là điểm trải nghiệm theo mùa đặc sắc nằm trong khuôn viên Vườn quốc gia Ba Vì (D01), xuất hiện trong hành trình chuyên đề BV20 — Lối về miền hoa.',
+      'Rừng hoa dã quỳ là điểm trải nghiệm theo mùa đặc sắc nằm trong khuôn viên Vườn quốc gia Ba Vì (D01), xuất hiện trong hành trình chuyên đề BV20 - Lối về miền hoa.',
       'Do hoa nở phụ thuộc vào điều kiện thời tiết từng năm, nhóm du khách nên kiểm tra tình trạng mùa hoa và khu vực mở cửa của Vườn trước ngày khởi hành.',
     ],
     durationLabel: '45–90 phút',
@@ -288,7 +288,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     relatedDestinationIds: ['D01', 'D02', 'D04', 'D08'],
     feeNote:
       'Thuộc Vườn quốc gia Ba Vì (D01): không tính trùng vé vào cổng nếu đã có vé vào Vườn trong cùng lượt tham quan.',
-    season: 'Theo mùa (cuối thu – đầu đông, phụ thuộc thời tiết từng năm)',
+    season: 'Theo mùa (cuối thu - đầu đông, phụ thuộc thời tiết từng năm)',
     difficulty: 'moderate',
     seasonal: true,
     rainFallback: 'Nếu ngoài mùa hoa hoặc trời mưa sương mù dày, chuyển sang tham quan Rừng thông cốt 400 m hoặc Đồi chè Ba Trại.',
@@ -312,7 +312,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     ],
     experiences: ['Tìm hiểu dấu ấn kiến trúc cổ giữa rừng', 'Tham quan và chụp ảnh bảo tồn'],
     facilities: ['Lối đi bộ dẫn vào khu di tích trong Vườn quốc gia'],
-    suitableFor: ['Người yêu kiến trúc – di sản', 'Nhiếp ảnh', 'Khách đi Vườn quốc gia'],
+    suitableFor: ['Người yêu kiến trúc - di sản', 'Nhiếp ảnh', 'Khách đi Vườn quốc gia'],
     needsConfirmation: ['Tình trạng mở cửa khu vực di tích', 'Quy định chụp ảnh và bảo tồn'],
     galleryCaptions: [
       'Những bức tường đá phủ rêu phong dưới tán rừng cổ thụ',
@@ -334,8 +334,8 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     shortIntro:
       'Lạc bước vào không gian sơn thủy hữu tình với những tầng thác, dòng suối trong lành và thảm thực vật xanh mát trải dài dưới chân núi Tản Viên.',
     storyParagraphs: [
-      'Thiên Sơn – Suối Ngà mang vẻ đẹp hài hòa giữa núi rừng, khe suối và các khoảng nghỉ thư giãn bên dòng nước mát lành dưới chân núi Tản.',
-      'Đây là lựa chọn phù hợp cho nhóm gia đình hoặc cặp đôi muốn dành từ nửa ngày đến một ngày trọn vẹn hòa mình với thiên nhiên (có điểm dấu mộc Hộ chiếu P04 — Sơn thủy hữu tình).',
+      'Thiên Sơn - Suối Ngà mang vẻ đẹp hài hòa giữa núi rừng, khe suối và các khoảng nghỉ thư giãn bên dòng nước mát lành dưới chân núi Tản.',
+      'Đây là lựa chọn phù hợp cho nhóm gia đình hoặc cặp đôi muốn dành từ nửa ngày đến một ngày trọn vẹn hòa mình với thiên nhiên (có điểm dấu mộc Hộ chiếu P04 - Sơn thủy hữu tình).',
     ],
     durationLabel: '3–5 giờ',
     topicLabel: 'Thiên nhiên',
@@ -352,7 +352,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     galleryCaptions: [
       'Dòng thác đổ xuống mặt hồ trong veo giữa đại ngàn',
       'Lối đi ven suối dưới tán cây xanh chân núi Tản',
-      'Không gian sơn thủy tĩnh lặng tại Thiên Sơn – Suối Ngà',
+      'Không gian sơn thủy tĩnh lặng tại Thiên Sơn - Suối Ngà',
     ],
     locationNote: 'Khu vực chân núi Tản Viên, Ba Vì (chỉ đường chi tiết theo cơ sở/cổng chính xác định).',
     relatedDestinationIds: ['D06', 'D01', 'D07', 'D08'],
@@ -367,8 +367,8 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     shortIntro:
       'Men theo những dòng suối mát lành, khám phá vẻ đẹp hoang sơ của núi rừng và tận hưởng những phút giây thư giãn giữa thiên nhiên.',
     storyParagraphs: [
-      'Khoang Xanh – Suối Tiên kết hợp cảnh quan suối thác tự nhiên với nhiều hoạt động tham quan và vui chơi giải trí phục vụ đa dạng lứa tuổi.',
-      'Địa điểm này nằm trong danh sách 12 dấu mộc Hộ chiếu Ba Vì với dấu mộc P02 — Dòng suối xanh.',
+      'Khoang Xanh - Suối Tiên kết hợp cảnh quan suối thác tự nhiên với nhiều hoạt động tham quan và vui chơi giải trí phục vụ đa dạng lứa tuổi.',
+      'Địa điểm này nằm trong danh sách 12 dấu mộc Hộ chiếu Ba Vì với dấu mộc P02 - Dòng suối xanh.',
     ],
     durationLabel: '3–5 giờ',
     topicLabel: 'Vui chơi',
@@ -378,7 +378,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Không gian suối chảy qua ghềnh đá gắn với nhiều hoạt động trải nghiệm trong ngày.',
       'Tích hợp dấu mộc Hộ chiếu P02 (Dòng suối xanh).',
     ],
-    experiences: ['Dạo bước bên thác nước tự nhiên và ghềnh đá', 'Tham gia hoạt động vui chơi – thư giãn tại khu du lịch', 'Sưu tầm dấu mộc P02'],
+    experiences: ['Dạo bước bên thác nước tự nhiên và ghềnh đá', 'Tham gia hoạt động vui chơi - thư giãn tại khu du lịch', 'Sưu tầm dấu mộc P02'],
     facilities: ['Khu cảnh quan suối thác', 'Khu vực trò chơi & dịch vụ nội khu'],
     suitableFor: ['Gia đình', 'Nhóm bạn', 'Đoàn thể tham quan trong ngày'],
     needsConfirmation: ['Điều kiện tham gia từng trò chơi (chiều cao, độ tuổi)', 'Giá vé trọn gói và dịch vụ tính riêng'],
@@ -400,7 +400,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Tận hưởng một ngày tràn đầy năng lượng với các hoạt động vui chơi, giải trí và thư giãn giữa không gian thiên nhiên dưới chân núi Tản Viên.',
     storyParagraphs: [
       'Khu du lịch Ao Vua là điểm hẹn quen thuộc cho gia đình có trẻ nhỏ, đoàn học sinh và nhóm đông người trong các hành trình vui chơi trọn ngày (như mẫu BV05).',
-      'Bên cạnh không gian hồ nước và thác nước, du khách có thể sưu tầm dấu mộc Hộ chiếu P03 — Huyền tích Ao Vua.',
+      'Bên cạnh không gian hồ nước và thác nước, du khách có thể sưu tầm dấu mộc Hộ chiếu P03 - Huyền tích Ao Vua.',
     ],
     durationLabel: '4–6 giờ',
     topicLabel: 'Vui chơi',
@@ -409,7 +409,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     highlights: [
       'Kết hợp giữa cảnh quan suối thác dưới chân núi Tản và tổ hợp vui chơi giải trí.',
       'Phù hợp cho lịch trình cả ngày của gia đình và đoàn đông người.',
-      'Thuộc danh mục 12 dấu mộc Hộ chiếu Ba Vì (P03 — Huyền tích Ao Vua).',
+      'Thuộc danh mục 12 dấu mộc Hộ chiếu Ba Vì (P03 - Huyền tích Ao Vua).',
     ],
     experiences: ['Vui chơi giải trí ngoài trời', 'Tham quan cảnh quan hồ nước và thác nước chân núi Tản', 'Nhận dấu mộc Hộ chiếu P03'],
     facilities: ['Tổ hợp vui chơi giải trí', 'Khu cảnh quan hồ và thác nước'],
@@ -435,7 +435,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Tìm về khoảng trời bình yên bên mặt hồ rộng lớn, nơi những hòn đảo xanh thấp thoáng giữa làn nước và bóng núi Ba Vì in trên mặt hồ.',
     storyParagraphs: [
       'Hồ Suối Hai là điểm dừng lý tưởng cho những buổi chiều thư thái, ngắm hoàng hôn hoặc kết hợp nghỉ dưỡng chậm trong hành trình 1–4 ngày.',
-      'Nơi đây gắn liền với dấu mộc P09 — Bình yên mặt hồ trong bộ sưu tập Hộ chiếu Ba Vì.',
+      'Nơi đây gắn liền với dấu mộc P09 - Bình yên mặt hồ trong bộ sưu tập Hộ chiếu Ba Vì.',
     ],
     durationLabel: '1–2 giờ',
     topicLabel: 'Thiên nhiên',
@@ -467,8 +467,8 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     shortIntro:
       'Tìm về địa danh lịch sử gắn liền với Chủ tịch Hồ Chí Minh, nơi lưu giữ những dấu ấn về cuộc đời, sự nghiệp và những năm tháng hoạt động cách mạng của Người.',
     storyParagraphs: [
-      'Khu di tích K9 – Đá Chông là điểm đến lịch sử quan trọng hàng đầu tại Ba Vì, phù hợp với các hành trình tìm hiểu truyền thống, lớp học lịch sử ngoài trời (BV06) và du khách quan tâm giá trị văn hóa dân tộc.',
-      'Khi đưa đoàn đến tham quan K9, cần xác nhận trước thủ tục đăng ký, lịch tiếp nhận đoàn, giấy tờ cần thiết và quy định ghi hình. Đây cũng là điểm nhận dấu mộc Hộ chiếu P05 — Dấu ấn lịch sử.',
+      'Khu di tích K9 - Đá Chông là điểm đến lịch sử quan trọng hàng đầu tại Ba Vì, phù hợp với các hành trình tìm hiểu truyền thống, lớp học lịch sử ngoài trời (BV06) và du khách quan tâm giá trị văn hóa dân tộc.',
+      'Khi đưa đoàn đến tham quan K9, cần xác nhận trước thủ tục đăng ký, lịch tiếp nhận đoàn, giấy tờ cần thiết và quy định ghi hình. Đây cũng là điểm nhận dấu mộc Hộ chiếu P05 - Dấu ấn lịch sử.',
     ],
     durationLabel: '1,5–2 giờ',
     topicLabel: 'Lịch sử',
@@ -500,8 +500,8 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     shortIntro:
       'Theo những bậc đá lên đỉnh núi thiêng, khám phá nơi thờ Đức Thánh Tản Viên và cảm nhận không gian tín ngưỡng giữa đại ngàn hùng vĩ.',
     storyParagraphs: [
-      'Nằm ở vị trí cao trên núi Tản Viên, Đền Thượng là điểm hành hương linh thiêng gắn với truyền thuyết Sơn Tinh – Thủy Tinh và tín ngưỡng thờ Tản Viên Sơn Thánh.',
-      'Hành trình chinh phục các bậc đá đòi hỏi sự chuẩn bị thể lực vừa phải và sắp xếp giờ xuống núi hợp lý; du khách đạt dấu mộc P06 — Đỉnh thiêng Tản Viên tại đây.',
+      'Nằm ở vị trí cao trên núi Tản Viên, Đền Thượng là điểm hành hương linh thiêng gắn với truyền thuyết Sơn Tinh - Thủy Tinh và tín ngưỡng thờ Tản Viên Sơn Thánh.',
+      'Hành trình chinh phục các bậc đá đòi hỏi sự chuẩn bị thể lực vừa phải và sắp xếp giờ xuống núi hợp lý; du khách đạt dấu mộc P06 - Đỉnh thiêng Tản Viên tại đây.',
     ],
     durationLabel: '1–2 giờ',
     topicLabel: 'Tâm linh',
@@ -513,7 +513,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     ],
     experiences: ['Leo bậc đá lên đỉnh núi thiêng Tản Viên', 'Chiêm bái và tìm hiểu truyền thuyết Đức Thánh Tản', 'Sưu tầm dấu mộc P06'],
     facilities: ['Hệ thống bậc đá lên đền trên núi cao'],
-    suitableFor: ['Khách hành hương văn hóa – tâm linh', 'Người có thể lực phù hợp leo bậc thang'],
+    suitableFor: ['Khách hành hương văn hóa - tâm linh', 'Người có thể lực phù hợp leo bậc thang'],
     needsConfirmation: ['Tình trạng đường lên và bậc đá theo thời tiết', 'Khung giờ về an toàn trước khi trời tối'],
     galleryCaptions: [
       'Mái đền cổ kính tựa vào vách đá giữa mây trời đỉnh Tản',
@@ -533,7 +533,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Ẩn mình giữa sườn núi Ba Vì, Đền Trung mang vẻ đẹp cổ kính, trầm mặc, lưu giữ những giá trị tín ngưỡng lâu đời của vùng đất xứ Đoài.',
     storyParagraphs: [
       'Là điểm dừng nối giữa Đền Hạ (D12) dưới chân núi và Đền Thượng (D10) trên đỉnh cao, Đền Trung mang lại khoảng tĩnh lặng đặc trưng của không gian thờ tự giữa rừng cây.',
-      'Điểm đến gắn với dấu mộc Hộ chiếu P07 — Linh thiêng núi Tản.',
+      'Điểm đến gắn với dấu mộc Hộ chiếu P07 - Linh thiêng núi Tản.',
     ],
     durationLabel: '45–60 phút',
     topicLabel: 'Tâm linh',
@@ -541,7 +541,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     mood: 'heritage',
     highlights: [
       'Kiến trúc cổ kính nằm hài hòa giữa sườn núi và tán rừng xanh.',
-      'Thuận tiện kết hợp trong chuỗi tham quan ba ngôi đền Tản Viên (D10 – D11 – D12).',
+      'Thuận tiện kết hợp trong chuỗi tham quan ba ngôi đền Tản Viên (D10 - D11 - D12).',
     ],
     experiences: ['Chiêm bái không gian thờ tự cổ kính', 'Tìm hiểu giá trị tín ngưỡng vùng xứ Đoài', 'Lưu dấu mộc P07'],
     facilities: ['Không gian sân đền và lối tiếp cận theo sườn núi'],
@@ -562,8 +562,8 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     shortIntro:
       'Ghé thăm không gian văn hóa tâm linh dưới chân núi Tản, nơi những nghi lễ truyền thống và lễ hội đầu xuân tiếp nối câu chuyện về vị thần núi trong tâm thức người Việt.',
     storyParagraphs: [
-      'Nằm ở vị trí thuận tiện dưới chân núi Tản Viên, Đền Hạ thường được lựa chọn làm điểm khởi đầu thanh bình cho hành trình nửa ngày (BV01 — Buổi sớm bên Đền Hạ) hoặc chặng hành hương kết hợp Đền Trung và K9.',
-      'Du khách có thể lưu lại dấu mộc P08 — Về miền huyền tích trong Hộ chiếu Ba Vì.',
+      'Nằm ở vị trí thuận tiện dưới chân núi Tản Viên, Đền Hạ thường được lựa chọn làm điểm khởi đầu thanh bình cho hành trình nửa ngày (BV01 - Buổi sớm bên Đền Hạ) hoặc chặng hành hương kết hợp Đền Trung và K9.',
+      'Du khách có thể lưu lại dấu mộc P08 - Về miền huyền tích trong Hộ chiếu Ba Vì.',
     ],
     durationLabel: '30–60 phút',
     topicLabel: 'Tâm linh',
@@ -594,7 +594,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Thả bước giữa những đồi chè xanh mướt, hít hà hương chè mới và cảm nhận vẻ đẹp thanh bình của miền quê dưới chân núi Tản.',
     storyParagraphs: [
       'Dạo giữa những luống chè ở Ba Trại, bạn có thể tìm hiểu cách người làm chè chọn búp và pha một ấm trà. Nếu muốn tự tay hái chè hoặc trải nghiệm sao chè thủ công cùng người dân (như hành trình BV02), bạn nhớ hẹn trước với cơ sở nhé.',
-      'Thời lượng dạo cảnh và tham quan cơ sở tham khảo 1–2 giờ (hoặc khoảng 3 giờ nếu kết hợp đủ phần chế biến, thưởng trà và mua quà). Đồi chè Ba Trại tương ứng dấu mộc P10 — Hương chè xứ Đoài.',
+      'Thời lượng dạo cảnh và tham quan cơ sở tham khảo 1–2 giờ (hoặc khoảng 3 giờ nếu kết hợp đủ phần chế biến, thưởng trà và mua quà). Đồi chè Ba Trại tương ứng dấu mộc P10 - Hương chè xứ Đoài.',
     ],
     durationLabel: '1–2 giờ',
     topicLabel: 'Nông nghiệp',
@@ -633,7 +633,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Ghé bản Miền, gặp gỡ đồng bào Dao Quần Chẹt và khám phá những tri thức dân gian về cây thuốc Nam được trao truyền qua nhiều thế hệ.',
     storyParagraphs: [
       'Bản Miền là điểm hẹn tiêu biểu của du lịch cộng đồng Ba Vì, nơi du khách được lắng nghe câu chuyện nghề thuốc Nam truyền thống, tham quan vườn dược liệu và cảm nhận nhịp sống hiền hòa của đồng bào Dao.',
-      'Hoạt động tại Bản Miền thường được đặt lịch qua đầu mối đón khách cộng đồng và liên kết trực tiếp với nhóm cơ sở tắm lá thuốc người Dao (D18) cùng dấu mộc P12 — Tri thức đại ngàn.',
+      'Hoạt động tại Bản Miền thường được đặt lịch qua đầu mối đón khách cộng đồng và liên kết trực tiếp với nhóm cơ sở tắm lá thuốc người Dao (D18) cùng dấu mộc P12 - Tri thức đại ngàn.',
     ],
     durationLabel: '2–3 giờ',
     topicLabel: 'Cộng đồng',
@@ -667,7 +667,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Thử sức làm người nông dân tại các trang trại bò sữa, tìm hiểu hành trình từ đồng cỏ đến ly sữa và thưởng thức những sản phẩm đặc trưng của Ba Vì.',
     storyParagraphs: [
       'Đây là nhóm dịch vụ địa phương (gồm nhiều trang trại đối tác tại Ba Vì), phù hợp cho gia đình có trẻ nhỏ và người yêu thích trải nghiệm nông nghiệp.',
-      'Nhóm dịch vụ chỉ gắn địa chỉ, lịch hẹn và chỉ đường chi tiết khi xác định tên trang trại cụ thể. Điểm nhấn trải nghiệm gắn với dấu mộc P11 — Vị ngọt Ba Vì.',
+      'Nhóm dịch vụ chỉ gắn địa chỉ, lịch hẹn và chỉ đường chi tiết khi xác định tên trang trại cụ thể. Điểm nhấn trải nghiệm gắn với dấu mộc P11 - Vị ngọt Ba Vì.',
     ],
     durationLabel: '1,5–2 giờ',
     topicLabel: 'Nông nghiệp',
@@ -686,7 +686,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Hoạt động tìm hiểu quy trình từ đồng cỏ đến ly sữa tươi',
       'Trải nghiệm tương tác nông nghiệp an toàn cho trẻ em',
     ],
-    locationNote: 'Nhóm dịch vụ phân bố theo từng trang trại tại Ba Vì — chỉ cung cấp chỉ đường khi xác nhận đúng tên cơ sở.',
+    locationNote: 'Nhóm dịch vụ phân bố theo từng trang trại tại Ba Vì - chỉ cung cấp chỉ đường khi xác nhận đúng tên cơ sở.',
     relatedDestinationIds: ['D16', 'D19', 'D13', 'D07'],
     season: 'Quanh năm',
     difficulty: 'easy',
@@ -699,7 +699,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     shortIntro:
       'Tham gia các hoạt động giáo dục ngoài trời, làm quen với cây trồng vật nuôi và trò chơi vận động lành mạnh tại các nông trại trải nghiệm ở Ba Vì.',
     storyParagraphs: [
-      'Nông trại trải nghiệm (D16) đại diện cho nhóm cơ sở đón gia đình và học sinh theo chương trình nửa ngày hoặc một ngày (như mẫu BV14 — Bé tập làm nông dân).',
+      'Nông trại trải nghiệm (D16) đại diện cho nhóm cơ sở đón gia đình và học sinh theo chương trình nửa ngày hoặc một ngày (như mẫu BV14 - Bé tập làm nông dân).',
       'Do mỗi nông trại có chương trình và khu vực mái che khác nhau, việc xác nhận trước lịch trình, độ tuổi tham gia và phương án trời mưa giúp chuyến đi an toàn, chủ động.',
     ],
     durationLabel: '2–3 giờ',
@@ -712,14 +712,14 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     ],
     experiences: ['Tập làm nông dân trồng rau, chăm sóc vật nuôi', 'Trò chơi vận động tập thể theo lứa tuổi', 'Sinh hoạt giáo dục trải nghiệm có hướng dẫn viên'],
     facilities: ['Khu nông trại và không gian sinh hoạt (tùy cơ sở xác nhận)'],
-    suitableFor: ['Gia đình có trẻ nhỏ', 'Đoàn học sinh mầm non – tiểu học', 'Nhóm giáo dục ngoài trời'],
+    suitableFor: ['Gia đình có trẻ nhỏ', 'Đoàn học sinh mầm non - tiểu học', 'Nhóm giáo dục ngoài trời'],
     needsConfirmation: ['Tên nông trại cụ thể và chương trình hoạt động', 'Khu vực có mái che khi trời mưa', 'Giá vé trẻ em và phụ huynh'],
     galleryCaptions: [
       'Hoạt động trải nghiệm nông nghiệp ngoài trời cho các bạn nhỏ',
       'Khu vườn xanh mát phục vụ học tập trải nghiệm thiên nhiên',
       'Trò chơi tập thể an toàn tại nông trại sinh thái Ba Vì',
     ],
-    locationNote: 'Nhóm dịch vụ theo từng nông trại tại Ba Vì — xác nhận địa chỉ chính xác theo đối tác đã chọn.',
+    locationNote: 'Nhóm dịch vụ theo từng nông trại tại Ba Vì - xác nhận địa chỉ chính xác theo đối tác đã chọn.',
     relatedDestinationIds: ['D15', 'D07', 'D17', 'D19'],
     season: 'Quanh năm',
     difficulty: 'easy',
@@ -752,7 +752,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Khoảnh khắc sum họp ngoài trời ấm áp cùng bạn bè và gia đình',
       'Ánh bình minh dịu nhẹ nơi khu dã ngoại Ba Vì',
     ],
-    locationNote: 'Nhóm dịch vụ theo từng khu cắm trại được phép tại Ba Vì — chưa gắn tọa độ cố định khi chưa chốt điểm cụ thể.',
+    locationNote: 'Nhóm dịch vụ theo từng khu cắm trại được phép tại Ba Vì - chưa gắn tọa độ cố định khi chưa chốt điểm cụ thể.',
     relatedDestinationIds: ['D08', 'D02', 'D20', 'D01'],
     season: 'Thích hợp nhất vào ngày khô ráo, ít mưa',
     difficulty: 'easy',
@@ -779,14 +779,14 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
     ],
     experiences: ['Ngâm tắm lá thuốc trong bồn gỗ truyền thống', 'Tìm hiểu công dụng thảo dược bản địa của người Dao', 'Thưởng trà thảo mộc nghỉ ngơi'],
     facilities: ['Phòng tắm bồn gỗ và khu chuẩn bị nước lá thuốc (theo cơ sở đặt hẹn)'],
-    suitableFor: ['Du khách tìm kiếm nghỉ dưỡng – chăm sóc sức khỏe', 'Khách sau khi trekking', 'Cặp đôi'],
+    suitableFor: ['Du khách tìm kiếm nghỉ dưỡng - chăm sóc sức khỏe', 'Khách sau khi trekking', 'Cặp đôi'],
     needsConfirmation: ['Tên cơ sở cụ thể', 'Lịch hẹn chuẩn bị nước thuốc trước giờ đến', 'Điều kiện sức khỏe và lưu ý khi sử dụng'],
     galleryCaptions: [
       'Bồn tắm gỗ ấm áp hòa cùng hương thơm lá thuốc người Dao',
       'Những bó thảo dược tự nhiên chuẩn bị cho bài thuốc tắm cổ truyền',
       'Không gian thư giãn yên tĩnh giữa bản làng Ba Vì',
     ],
-    locationNote: 'Nhóm dịch vụ tại các cơ sở người Dao vùng Ba Vì — xác nhận địa chỉ theo lịch hẹn cụ thể.',
+    locationNote: 'Nhóm dịch vụ tại các cơ sở người Dao vùng Ba Vì - xác nhận địa chỉ theo lịch hẹn cụ thể.',
     relatedDestinationIds: ['D14', 'D20', 'D13', 'D01'],
     season: 'Quanh năm, đặc biệt thư thái vào những ngày se lạnh',
     difficulty: 'easy',
@@ -819,7 +819,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Các sản phẩm nông sản chế biến và OCOP mang đậm bản sắc vùng núi Tản',
       'Trải nghiệm chọn quà đặc sản ở chặng cuối hành trình',
     ],
-    locationNote: 'Nhóm cơ sở nằm dọc các trục du lịch chính tại Ba Vì — xác nhận điểm dừng cụ thể.',
+    locationNote: 'Nhóm cơ sở nằm dọc các trục du lịch chính tại Ba Vì - xác nhận điểm dừng cụ thể.',
     relatedDestinationIds: ['D15', 'D13', 'D14', 'D20'],
     season: 'Quanh năm',
     difficulty: 'easy',
@@ -854,7 +854,7 @@ const DESTINATION_SEEDS: Record<DestinationId, DestinationSeed> = {
       'Homestay nhà gỗ và villa sân vườn ấm cúng cho gia đình, nhóm bạn',
       'Không gian thư thái đón ánh nắng sớm vùng đồi Ba Vì',
     ],
-    locationNote: 'Nhóm cơ sở lưu trú phân bố tại nhiều khu vực Ba Vì — chỉ cung cấp chỉ đường và đặt phòng sau khi xác nhận cơ sở.',
+    locationNote: 'Nhóm cơ sở lưu trú phân bố tại nhiều khu vực Ba Vì - chỉ cung cấp chỉ đường và đặt phòng sau khi xác nhận cơ sở.',
     relatedDestinationIds: ['D08', 'D18', 'D17', 'D13'],
     season: 'Quanh năm',
     difficulty: 'easy',
@@ -915,13 +915,13 @@ const DESTINATION_GALLERY_MEDIA: Partial<
   D05: [
     {
       path: 'assets/images/destinations/thien-son-suoi-nga.webp',
-      caption: 'Thác nước và cảnh quan núi rừng tại Thiên Sơn – Suối Ngà.',
+      caption: 'Thác nước và cảnh quan núi rừng tại Thiên Sơn - Suối Ngà.',
     },
   ],
   D06: [
     {
       path: 'assets/images/destinations/khoang-xanh-suoi-tien.webp',
-      caption: 'Không gian thác suối tự nhiên tại Khoang Xanh – Suối Tiên.',
+      caption: 'Không gian thác suối tự nhiên tại Khoang Xanh - Suối Tiên.',
     },
   ],
   D07: [
@@ -939,11 +939,11 @@ const DESTINATION_GALLERY_MEDIA: Partial<
   D09: [
     {
       path: 'assets/images/destinations/k9-da-chong.webp',
-      caption: 'Không gian di tích lịch sử K9 – Đá Chông giữa rừng cây xanh mát.',
+      caption: 'Không gian di tích lịch sử K9 - Đá Chông giữa rừng cây xanh mát.',
     },
     {
       path: 'assets/images/destinations/k9-da-chong-02.jpg',
-      caption: 'Góc nhìn cảnh quan bên trong Khu di tích K9 – Đá Chông.',
+      caption: 'Góc nhìn cảnh quan bên trong Khu di tích K9 - Đá Chông.',
     },
   ],
   D10: [
@@ -1130,7 +1130,7 @@ export const EXPLORE_DESTINATIONS: readonly ExploreDestination[] = DESTINATION_R
         const mediaEntries = DESTINATION_GALLERY_MEDIA[identity.id];
         const photos = (mediaEntries ?? []).map((entry, idx) => ({
           id: `${identity.id}-gallery-${idx + 1}`,
-          label: entry.label ?? `${identity.name} — Ảnh 0${idx + 1}`,
+          label: entry.label ?? `${identity.name} - Ảnh 0${idx + 1}`,
           caption: entry.caption ?? seed.galleryCaptions[idx] ?? seed.shortIntro,
           path: entry.path,
           mood: seed.mood,
@@ -1151,7 +1151,7 @@ export const EXPLORE_DESTINATIONS: readonly ExploreDestination[] = DESTINATION_R
         if (photos.length) return photos;
         return seed.galleryCaptions.map((caption, idx) => ({
           id: `${identity.id}-gallery-${idx + 1}`,
-          label: `${identity.name} — Ảnh minh họa 0${idx + 1}`,
+          label: `${identity.name} - Ảnh minh họa 0${idx + 1}`,
           caption,
           path: null,
           mood: seed.mood,

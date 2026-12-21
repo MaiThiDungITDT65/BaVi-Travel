@@ -79,7 +79,7 @@ export function ComponentShowcase() {
           <div className="bv-type-specimen">
             <p className="eyebrow">PLAYFAIR DISPLAY VARIABLE · TIÊU ĐỀ NGHỆ THUẬT</p>
             <p className="bv-specimen-display">
-              Đỉnh Tản Viên giữa biển mây đại ngàn xứ Đoài — Ă Â Đ Ê Ô Ơ Ư.
+              Đỉnh Tản Viên giữa biển mây đại ngàn xứ Đoài - Ă Â Đ Ê Ô Ơ Ư.
             </p>
             <p className="eyebrow">MONTSERRAT VARIABLE · BODY &amp; ĐIỀU HƯỚNG</p>
             <p>
@@ -218,10 +218,10 @@ export function ComponentShowcase() {
             <Carousel
               ariaLabel="Carousel mẫu"
               items={[
-                <Media key="c1" label="Slide 1 — Rừng thông" variant="forest" aspectRatio="16/9" />,
-                <Media key="c2" label="Slide 2 — Di sản xứ Đoài" variant="heritage" aspectRatio="16/9" />,
-                <Media key="c3" label="Slide 3 — Hồ Suối Hai" variant="lake" aspectRatio="16/9" />,
-                <Media key="c4" label="Slide 4 — Tinh hoa thủ công" variant="craft" aspectRatio="16/9" />,
+                <Media key="c1" label="Slide 1 - Rừng thông" variant="forest" aspectRatio="16/9" />,
+                <Media key="c2" label="Slide 2 - Di sản xứ Đoài" variant="heritage" aspectRatio="16/9" />,
+                <Media key="c3" label="Slide 3 - Hồ Suối Hai" variant="lake" aspectRatio="16/9" />,
+                <Media key="c4" label="Slide 4 - Tinh hoa thủ công" variant="craft" aspectRatio="16/9" />,
               ]}
             />
           </div>

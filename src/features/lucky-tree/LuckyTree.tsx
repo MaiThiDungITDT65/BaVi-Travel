@@ -624,7 +624,7 @@ export function LuckyTree() {
                 <div className="bv-blessing-reveal" aria-live="polite">
                   <p className="eyebrow">BẠN ĐÃ HÁI ĐƯỢC {lastOutcome.blessing.title.toUpperCase()}!</p>
                   <h3>
-                    {lastOutcome.blessing.symbolName} — {lastOutcome.blessing.title}
+                    {lastOutcome.blessing.symbolName} - {lastOutcome.blessing.title}
                   </h3>
                   <p className="bv-blessing-greeting">“{lastOutcome.blessing.greeting}”</p>
                   <div className="bv-blessing-badges">

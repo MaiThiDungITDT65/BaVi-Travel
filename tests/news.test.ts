@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ASSET_REGISTRY, getArticleAssetSlot } from '../src/config/assets';
+import { APPROVED_R2_ORIGIN, ASSET_REGISTRY, getArticleAssetSlot } from '../src/config/assets';
 import {
   ARTICLE_CATEGORIES,
   ARTICLES,
@@ -83,7 +83,7 @@ describe('Ba Vì News dataset & editorial helpers', () => {
           if (block.slotId === 'news.bai-4.video') {
             expect(mediaSlot.status).toBe('ready');
             expect(mediaSlot.src).toBeTruthy();
-            expect(mediaSlot.videoSrc).toBe('assets/videos/bavi-flycam.mp4');
+            expect(mediaSlot.videoSrc).toBe(`${APPROVED_R2_ORIGIN}/bavi-flycam.mp4`);
           } else {
             expect(mediaSlot.status).toBe('ready');
             expect(mediaSlot.src).toBeTruthy();

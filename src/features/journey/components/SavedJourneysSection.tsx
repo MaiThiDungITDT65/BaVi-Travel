@@ -10,10 +10,10 @@ import { estimateJourneyCost } from '../engine';
 
 const STORAGE_ERROR_LABELS: Readonly<Record<string, string>> = {
   unavailable: 'Trình duyệt hiện không hỗ trợ lưu trữ cục bộ.',
-  'malformed-json': 'Dữ liệu hành trình đã lưu bị lỗi định dạng — dữ liệu gốc được giữ nguyên để tránh mất mát.',
-  'validation-failed': 'Cấu trúc dữ liệu hành trình đã lưu không hợp lệ — đang hiển thị danh sách trống.',
+  'malformed-json': 'Dữ liệu hành trình đã lưu bị lỗi định dạng - dữ liệu gốc được giữ nguyên để tránh mất mát.',
+  'validation-failed': 'Cấu trúc dữ liệu hành trình đã lưu không hợp lệ - đang hiển thị danh sách trống.',
   'migration-failed': 'Không thể nâng cấp phiên bản dữ liệu hành trình cũ.',
-  'unsupported-version': 'Dữ liệu được lưu bởi phiên bản mới hơn — hệ thống không ghi đè dữ liệu hiện có.',
+  'unsupported-version': 'Dữ liệu được lưu bởi phiên bản mới hơn - hệ thống không ghi đè dữ liệu hiện có.',
   'quota-exceeded': 'Bộ nhớ trình duyệt đã đầy; không thể lưu thêm thay đổi.',
   'write-failed': 'Không thể ghi dữ liệu hành trình xuống trình duyệt.',
 };

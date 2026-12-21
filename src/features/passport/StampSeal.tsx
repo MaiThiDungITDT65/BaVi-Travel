@@ -35,7 +35,7 @@ export function StampSeal({
       <span className={`${baseClass} bv-stamp-seal-media ${stateClass} ${className}`.trim()}>
         <img
           src={src}
-          alt={unlocked ? `Dấu mộc ${stampId} — ${name} (đã nhận)` : `Dấu mộc ${stampId} — ${name} (chưa nhận)`}
+          alt={unlocked ? `Dấu mộc ${stampId} - ${name} (đã nhận)` : `Dấu mộc ${stampId} - ${name} (chưa nhận)`}
           loading="lazy"
           className="bv-stamp-seal-img"
           onError={() => setFailedSrc(src)}

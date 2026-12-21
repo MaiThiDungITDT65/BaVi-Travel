@@ -14,6 +14,7 @@ import {
   Select,
   useToast,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { buildProductDetailRoute, ROUTES } from '../../constants';
 import { DEMO_PAYMENT_METHODS, PRODUCT_CATEGORY_LABELS } from '../../data/productsData';
 import { calculateCartSummary, useShopStore } from '../../stores/useShopStore';
@@ -128,6 +129,7 @@ export function CartCheckoutView() {
         eyebrow="GIỎ HÀNG & ĐẶT HÀNG"
         title="Giỏ hàng Tinh hoa Ba Vì"
         description="Kiểm tra sản vật đã chọn, điều chỉnh số lượng và gửi ghi nhận đơn hàng tham khảo."
+        backgroundImage={ASSET_REGISTRY['shop.hero'].src}
         mood="craft"
       />
       <ShopSubNav />

@@ -13,6 +13,7 @@ import {
   SectionHeading,
   useToast,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { buildProductDetailRoute, ROUTES } from '../../constants';
 import {
   getRelatedProducts,
@@ -168,6 +169,7 @@ export function ProductDetailView() {
         eyebrow={PRODUCT_CATEGORY_LABELS[product.category]}
         title={product.name}
         description={product.subtitle}
+        backgroundImage={ASSET_REGISTRY['shop.hero'].src}
         mood={product.mood}
       />
       <ShopSubNav />

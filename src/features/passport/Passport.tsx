@@ -36,6 +36,7 @@ import {
   ROUTES,
   STAMP_REGISTRY,
 } from '../../constants';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { STAMP_DETAILS_BY_ID } from '../../data/passportData';
 import { useDeveloperBHydration } from '../../stores/syncDeveloperBBridge';
 import {
@@ -811,6 +812,7 @@ export function Passport() {
       <PageHero
         eyebrow="DẤU CHÂN BA VÌ"
         title="Một cuốn hộ chiếu, trăm miền ký ức"
+        backgroundImage={ASSET_REGISTRY['passport.hero'].src}
         description="Hộ chiếu điện tử 12 dấu mộc, lưu giữ khoảnh khắc, phản hồi điểm đến và ví Xu xanh minh bạch."
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },

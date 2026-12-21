@@ -187,8 +187,8 @@ describe('assets', () => {
       }
     }
 
-    // 78 active photos + 1 Home map illustration + 12 clean stamp SVGs.
-    expect(PUBLIC_CLIENT_IMAGES.size).toBe(91);
+    // 79 active photos + 1 Home map illustration + 12 clean stamp SVGs.
+    expect(PUBLIC_CLIENT_IMAGES.size).toBe(92);
     for (const path of [
       'assets/images/news/bai-3-img-3.jpg',
       'assets/images/shop/mien-dong-minh-hong-01.jpg',

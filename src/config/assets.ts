@@ -647,6 +647,14 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     mood: 'heritage',
     status: 'ready',
   },
+  'passport.hero': {
+    id: 'passport.hero',
+    src: 'assets/images/passport/dau-chan-ba-vi-hero.webp',
+    alt: 'Lối đi xuyên rừng với người đi bộ',
+    recommendedSize: '2560x1440 WebP (16:9)',
+    mood: 'forest',
+    status: 'ready',
+  },
   'journey.hero': {
     id: 'journey.hero',
     src: 'assets/images/news/bai-4-img-2.jpg',

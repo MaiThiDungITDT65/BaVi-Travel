@@ -20,6 +20,7 @@ import {
   PageHero,
   SectionHeading,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { ROUTES } from '../../constants';
 import { getConfirmedGamesMetadata } from '../../data/gamesData';
 import { useHeaderCounts, usePassportSummary } from '../../stores/bridge';
@@ -267,6 +268,7 @@ export function Games() {
         eyebrow="TRÒ CHƠI BA VÌ"
         title="Thử tài am hiểu miền đất núi Tản"
         description="Tham gia 3 trò chơi khám phá Ba Vì để tích lũy Xu xanh và mở khóa lượt Hái lộc may mắn."
+        backgroundImage={ASSET_REGISTRY['games.hero'].src}
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },
           { label: 'Dấu chân Ba Vì', to: ROUTES.PASSPORT },

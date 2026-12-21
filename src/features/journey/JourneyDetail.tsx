@@ -21,7 +21,7 @@ import {
   useToast,
   type TabItem,
 } from '../../components/ui';
-import { getJourneyAssetSlot } from '../../config/assets';
+import { ASSET_REGISTRY, getJourneyAssetSlot } from '../../config/assets';
 import { findItineraryByIdOrSlug } from '../../data/itineraries';
 import { useSavedJourneysStore } from '../../stores/savedJourneys';
 import type { TravelPreferences } from '../../types';
@@ -243,6 +243,7 @@ export function JourneyDetail() {
         eyebrow={`${template.id} · ${formatTripDuration(template.duration).toUpperCase()}`}
         title={template.title}
         description={template.tagline}
+        backgroundImage={ASSET_REGISTRY['journey.hero'].src}
         breadcrumbs={[
           { label: 'Trang chủ', to: '/' },
           { label: 'Hành trình Ba Vì', to: '/hanh-trinh' },

@@ -29,6 +29,7 @@ import {
   useToast,
   type TabItem,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import {
   CHECK_IN_REWARDS,
   LUCKY_TREE_RULES,
@@ -812,6 +813,7 @@ export function Passport() {
         eyebrow="DẤU CHÂN BA VÌ"
         title="Một cuốn hộ chiếu, trăm miền ký ức"
         description="Hộ chiếu điện tử 12 dấu mộc, lưu giữ khoảnh khắc, phản hồi điểm đến và ví Xu xanh minh bạch."
+        backgroundImage={ASSET_REGISTRY['passport.hero'].src}
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },
           { label: 'Dấu chân Ba Vì' },

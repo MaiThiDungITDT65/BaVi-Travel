@@ -97,8 +97,13 @@
 .bv-hero-content {
   max-width: 660px;
   pointer-events: auto;
-  text-shadow: 0 2px 14px rgba(11, 38, 30, 0.55), 0 1px 3px rgba(0, 0, 0, 0.45);
   animation: bv-hero-rise 0.85s var(--ease-cinematic) both;
+}
+
+.bv-hero-eyebrow,
+.bv-hero-title,
+.bv-hero-tagline {
+  text-shadow: 0 2px 14px rgba(11, 38, 30, 0.55), 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 .bv-hero-eyebrow {
@@ -151,6 +156,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  text-shadow: none;
 }
 
 .bv-hero-bottom {

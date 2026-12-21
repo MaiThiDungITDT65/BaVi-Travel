@@ -21,6 +21,7 @@ import {
   useToast,
   type TabItem,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { CHECK_IN_REWARDS, ROUTES, VOUCHER_DEFAULT_VALIDITY_DAYS } from '../../constants';
 import { VOUCHER_CATALOG, VOUCHER_CATEGORY_LABELS } from '../../data/vouchersData';
 import { useHeaderCounts } from '../../stores/bridge';
@@ -471,6 +472,7 @@ export function Rewards() {
         eyebrow="XU XANH & ĐỔI THƯỞNG"
         title="Khám phá càng nhiều, nhận quà càng lớn"
         description="Quy đổi Xu xanh lấy ưu đãi trải nghiệm, ẩm thực, lưu trú và quà lưu niệm Ba Vì."
+        backgroundImage={ASSET_REGISTRY['rewards.hero'].src}
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },
           { label: 'Dấu chân Ba Vì', to: ROUTES.PASSPORT },

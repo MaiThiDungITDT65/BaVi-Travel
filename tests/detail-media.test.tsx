@@ -70,7 +70,7 @@ describe('detail media on a fresh hash route', () => {
     expect(getFirstGalleryStage(detail)).toMatch(/mien-dong-minh-hong-bao-bi\.jpg"[^>]*object-fit:contain/);
     expect(detail).toMatch(/mien-dong-minh-hong-phoi\.jpg"[^>]*object-fit:contain/);
     expect(detail).toContain('mien-dong-minh-hong-01.jpg');
-    expect(detail).toContain('Khánh Long / Báo ảnh Việt Nam – TTXVN');
+    expect(detail).toContain('Khánh Long / Báo ảnh Việt Nam - TTXVN');
     expect(detail).toContain('href="https://vietnam.vnanet.vn/vietnamese/tin-tuc/mien-dong-minh-hong-135731.html"');
     expect(detail).toContain('Chờ xác nhận quyền sử dụng công khai');
     expect(list + detail).not.toContain('mien-dong-minh-hong-02.jpg');
@@ -129,7 +129,9 @@ describe('detail media on a fresh hash route', () => {
     expect(detail).toContain('Bản ảnh không chỉnh sửa.');
     expect(stage).toMatch(/bai-4-img-1\.jpg"[^>]*width="1280" height="853"[^>]*object-fit:contain/);
     expect(detail.match(/src="[^"]*bai-4-img-1\.jpg"/g)).toHaveLength(1);
-    expect(detail).toContain('Chờ tư liệu video chính thức');
+    expect(detail).toContain('Video Flycam');
+    expect(detail).toContain('Huyện Ba Vì qua góc nhìn flycam');
+    expect(detail).toContain('bavi-flycam.mp4');
   });
 
   it('renders 3 uniform News ArticleCards in the Home news section', () => {

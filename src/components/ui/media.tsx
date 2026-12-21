@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, Expand, Mountain, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, Mountain, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { preservesImageFrame, resolveAssetUrl, type AssetAttribution, type MediaMood } from '../../config/assets';
 import { IconButton } from './primitives';
@@ -16,6 +16,8 @@ export interface MediaProps {
   path?: string | null;
   videoPath?: string | null;
   posterPath?: string | null;
+  autoPlayOnView?: boolean;
+  preferUnmuted?: boolean;
   variant?: MediaMood;
   aspectRatio?: MediaAspectRatio;
   objectPosition?: string;
@@ -127,6 +129,8 @@ export function Media({
   path,
   videoPath,
   posterPath,
+  autoPlayOnView = false,
+  preferUnmuted = false,
   variant = 'forest',
   aspectRatio = 'auto',
   objectPosition,
@@ -140,7 +144,10 @@ export function Media({
 }: MediaProps) {
   const [failedPath, setFailedPath] = useState<string | null>(null);
   const prefersReduced = Boolean(useReducedMotion());
-  const [videoPaused, setVideoPaused] = useState(prefersReduced);
+  const [videoPaused, setVideoPaused] = useState(prefersReduced || autoPlayOnView);
+  const [videoMuted, setVideoMuted] = useState(!preferUnmuted);
+  const userPausedRef = useRef(false);
+  const userMutedRef = useRef(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const imgFailed = Boolean(path && failedPath === path);
@@ -154,15 +161,135 @@ export function Media({
     ? `${imageSize.width} / ${imageSize.height}`
     : undefined;
 
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !resolvedVideo) return;
+    el.defaultMuted = !preferUnmuted;
+    el.muted = videoMuted;
+  }, [preferUnmuted, resolvedVideo, videoMuted]);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !resolvedVideo || !preferUnmuted || prefersReduced) return;
+
+    let cancelled = false;
+    let cleanupUnlock: (() => void) | undefined;
+
+    const unlockOnGesture = (event: Event) => {
+      if (cancelled || userMutedRef.current) return;
+      if (event.target instanceof Element && event.target.closest('.bv-video-control')) {
+        return;
+      }
+      el.defaultMuted = false;
+      el.muted = false;
+      setVideoMuted(false);
+      if (el.paused && !userPausedRef.current) {
+        void Promise.resolve(el.play())
+          .then(() => {
+            if (!cancelled) setVideoPaused(false);
+          })
+          .catch(() => {});
+      }
+      cleanupUnlock?.();
+      cleanupUnlock = undefined;
+    };
+
+    const startPlayback = async () => {
+      try {
+        el.defaultMuted = false;
+        el.muted = false;
+        await el.play();
+        if (!cancelled) {
+          setVideoMuted(false);
+          setVideoPaused(false);
+        }
+      } catch (err) {
+        if (cancelled) return;
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        // Browser autoplay policy blocked unmuted start; play muted and unlock on first gesture
+        el.defaultMuted = true;
+        el.muted = true;
+        setVideoMuted(true);
+        try {
+          await el.play();
+          if (!cancelled) setVideoPaused(false);
+        } catch {
+          if (!cancelled) setVideoPaused(true);
+        }
+        window.addEventListener('click', unlockOnGesture, { passive: true });
+        window.addEventListener('touchend', unlockOnGesture, { passive: true });
+        window.addEventListener('keydown', unlockOnGesture, { passive: true });
+        cleanupUnlock = () => {
+          window.removeEventListener('click', unlockOnGesture);
+          window.removeEventListener('touchend', unlockOnGesture);
+          window.removeEventListener('keydown', unlockOnGesture);
+        };
+      }
+    };
+
+    void startPlayback();
+
+    return () => {
+      cancelled = true;
+      cleanupUnlock?.();
+    };
+  }, [preferUnmuted, prefersReduced, resolvedVideo]);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !resolvedVideo || !autoPlayOnView || prefersReduced) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            if (!userPausedRef.current) {
+              el.muted = videoMuted;
+              void Promise.resolve(el.play())
+                .then(() => setVideoPaused(false))
+                .catch(() => setVideoPaused(true));
+            }
+          } else {
+            el.pause();
+            setVideoPaused(true);
+          }
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [autoPlayOnView, prefersReduced, resolvedVideo, videoMuted]);
+
   const toggleVideoPlayback = () => {
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
+      userPausedRef.current = false;
       void el.play();
       setVideoPaused(false);
     } else {
+      userPausedRef.current = true;
       el.pause();
       setVideoPaused(true);
+    }
+  };
+
+  const toggleVideoMute = () => {
+    const el = videoRef.current;
+    const nextMuted = el ? !el.muted : !videoMuted;
+    userMutedRef.current = nextMuted;
+    setVideoMuted(nextMuted);
+    if (el) {
+      el.defaultMuted = nextMuted;
+      el.muted = nextMuted;
+      if (!nextMuted && el.paused && !userPausedRef.current) {
+        void Promise.resolve(el.play())
+          .then(() => setVideoPaused(false))
+          .catch(() => {});
+      }
     }
   };
 
@@ -176,11 +303,11 @@ export function Media({
           <video
             ref={videoRef}
             className="media"
-            autoPlay={!prefersReduced}
-            muted
+            autoPlay={!prefersReduced && !autoPlayOnView && !preferUnmuted}
+            muted={videoMuted}
             loop
             playsInline
-            preload="metadata"
+            preload={preferUnmuted ? 'auto' : 'metadata'}
             poster={resolvedPoster ?? resolvedImg}
             aria-label={label}
           >
@@ -192,6 +319,12 @@ export function Media({
               icon={videoPaused ? <Play size={16} /> : <Pause size={16} />}
               variant="light"
               onClick={toggleVideoPlayback}
+            />
+            <IconButton
+              aria-label={videoMuted ? `Bật tiếng video ${label}` : `Tắt tiếng video ${label}`}
+              icon={videoMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              variant="light"
+              onClick={toggleVideoMute}
             />
           </div>
         </>
@@ -235,7 +368,7 @@ export function Media({
 }
 
 /* --------------------------------------------------------------------------
-   ImageGallery — Clean editorial bar below stage so controls/captions never overlap
+   ImageGallery - Clean editorial bar below stage so controls/captions never overlap
    -------------------------------------------------------------------------- */
 export interface GalleryItem {
   id: string;

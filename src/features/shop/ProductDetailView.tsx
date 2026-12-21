@@ -13,6 +13,7 @@ import {
   SectionHeading,
   useToast,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import { buildProductDetailRoute, ROUTES } from '../../constants';
 import {
   getRelatedProducts,
@@ -168,6 +169,7 @@ export function ProductDetailView() {
         eyebrow={PRODUCT_CATEGORY_LABELS[product.category]}
         title={product.name}
         description={product.subtitle}
+        backgroundImage={ASSET_REGISTRY['shop.hero'].src}
         mood={product.mood}
       />
       <ShopSubNav />
@@ -306,8 +308,8 @@ export function ProductDetailView() {
                   </Button>
                   <span style={{ fontSize: 'var(--text-caption)', color: 'var(--color-ink-muted)', alignSelf: 'center' }}>
                     {isShowcase
-                      ? 'Sản phẩm trưng bày giới thiệu — chưa mở đặt hàng trực tuyến.'
-                      : 'Chưa xác nhận giá và tồn kho — vui lòng liên hệ cơ sở.'}
+                      ? 'Sản phẩm trưng bày giới thiệu - chưa mở đặt hàng trực tuyến.'
+                      : 'Chưa xác nhận giá và tồn kho - vui lòng liên hệ cơ sở.'}
                   </span>
                 </div>
               )}

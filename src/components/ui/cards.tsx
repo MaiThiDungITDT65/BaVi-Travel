@@ -156,7 +156,7 @@ export function ArticleCard({
 }
 
 /* --------------------------------------------------------------------------
-   ProductCard (Tinh hoa Ba Vì — simulation-safe display)
+   ProductCard (Tinh hoa Ba Vì - simulation-safe display)
    -------------------------------------------------------------------------- */
 export interface ProductCardProps {
   name: string;

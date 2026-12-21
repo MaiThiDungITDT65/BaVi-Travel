@@ -75,7 +75,7 @@ export function JourneyConsultationModal({
       open={open}
       onClose={resetAndClose}
       title="Yêu cầu tư vấn chuyến đi"
-      description={`Tham khảo lịch trình ${template.id} — ${template.title}`}
+      description={`Tham khảo lịch trình ${template.id} - ${template.title}`}
       size="md"
     >
       {submittedDraft ? (

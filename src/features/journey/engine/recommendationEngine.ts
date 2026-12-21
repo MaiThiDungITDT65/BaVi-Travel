@@ -51,7 +51,7 @@ export interface MandatoryRequirementsInput {
 }
 
 export interface RecommendJourneysOptions {
-  /** Optional Passport visited destination IDs — ONLY read when `preferences.usePassportHistoryConsent === true`. */
+  /** Optional Passport visited destination IDs - ONLY read when `preferences.usePassportHistoryConsent === true`. */
   passportVisitedIds?: ReadonlyArray<DestinationId | string>;
   /** Custom sub-scoring config override for testing or future approved weights. */
   scoringConfig?: JourneySubScoringConfig;
@@ -123,7 +123,7 @@ function hasServiceGroupDestination(template: ItineraryTemplate): boolean {
 
 /**
  * Evaluates hard filter criteria BEFORE scoring.
- * Distinguishes `'eligible'`, `'ineligible'`, and `'needs-confirmation'` — missing operational
+ * Distinguishes `'eligible'`, `'ineligible'`, and `'needs-confirmation'` - missing operational
  * data (GPS, opening hours, capacity, unquoted transport) is NEVER silently treated as verified.
  */
 export function evaluateHardFilters(
@@ -156,7 +156,7 @@ export function evaluateHardFilters(
       rejectionReasons.push('Chuyến đi trên 4 ngày chỉ dùng khung BV30 làm điểm xuất phát.');
     } else {
       pendingConfirmations.push(
-        `Chuyến đi ${normalizedDuration.days} ngày ${normalizedDuration.nights} đêm vượt khung BV30 — cần bổ sung điểm đến và báo giá ngày thêm.`,
+        `Chuyến đi ${normalizedDuration.days} ngày ${normalizedDuration.nights} đêm vượt khung BV30 - cần bổ sung điểm đến và báo giá ngày thêm.`,
       );
     }
   } else if (rejectedByDuration) {
@@ -192,7 +192,7 @@ export function evaluateHardFilters(
   }
   if (normalizedDuration.preset === 'half-day' && preferences.origin === 'hanoi-center') {
     pendingConfirmations.push(
-      'Mẫu nửa ngày khởi hành tại Ba Vì — cần xác nhận quỹ thời gian di chuyển khứ hồi từ nội thành Hà Nội.',
+      'Mẫu nửa ngày khởi hành tại Ba Vì - cần xác nhận quỹ thời gian di chuyển khứ hồi từ nội thành Hà Nội.',
     );
   }
 
@@ -208,7 +208,7 @@ export function evaluateHardFilters(
       );
     } else if (!costEstimate.isCompleteTotal) {
       pendingConfirmations.push(
-        'Chưa đủ báo giá cho một số khoản điều chỉnh — cần xác nhận tổng thực tế không vượt trần ngân sách.',
+        'Chưa đủ báo giá cho một số khoản điều chỉnh - cần xác nhận tổng thực tế không vượt trần ngân sách.',
       );
     }
   }
@@ -232,7 +232,7 @@ export function evaluateHardFilters(
   }
   if (groupSize > 0 && groupSize !== template.sampleGroupSize) {
     pendingConfirmations.push(
-      `Quy mô nhóm (${groupSize} người) khác nhóm mẫu (${template.sampleGroupSize} người) — cần xác nhận sức chứa xe và phòng.`,
+      `Quy mô nhóm (${groupSize} người) khác nhóm mẫu (${template.sampleGroupSize} người) - cần xác nhận sức chứa xe và phòng.`,
     );
   }
 
@@ -414,7 +414,7 @@ export function scoreTemplate(
     );
   }
 
-  // 5. Route (max 10) — uses verified metadata only (no fake distance/minutes)
+  // 5. Route (max 10) - uses verified metadata only (no fake distance/minutes)
   const originPts = template.defaultOrigin === preferences.origin ? cfg.route.originMatchPoints : 0;
   const transportMatched =
     !preferences.transport ||
@@ -431,7 +431,7 @@ export function scoreTemplate(
         : 0;
   const routeScore = Math.min(w.route, originPts + transportPts + segPts);
 
-  // 6. Accommodation (max 5) — NEVER deduct for day or half-day trips
+  // 6. Accommodation (max 5) - NEVER deduct for day or half-day trips
   const isOvernight = isOvernightTrip(template.duration.preset, template.duration);
   let accommodationScore: number;
   if (!isOvernight) {
@@ -466,7 +466,7 @@ export function scoreTemplate(
     }
   }
 
-  // 8. New experiences (max 5) — NEVER penalize declining Passport consent
+  // 8. New experiences (max 5) - NEVER penalize declining Passport consent
   const visitedIds = resolveEffectiveVisitedDestinations(preferences, options.passportVisitedIds);
   let newExperiencesScore: number;
   if (preferences.usePassportHistoryConsent !== true || visitedIds.length === 0) {

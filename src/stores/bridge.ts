@@ -36,7 +36,7 @@ export interface DeveloperASummaryUpdate {
 }
 
 export interface HeaderBridgeState {
-  // Canonical derived summary — Developer B owns
+  // Canonical derived summary - Developer B owns
   profileId: string | null;
   displayName: string | null;
   passportCode: string | null;
@@ -49,7 +49,7 @@ export interface HeaderBridgeState {
   cartCount: number;
   productFavoritesCount: number;
 
-  // Canonical derived summary — Developer A owns
+  // Canonical derived summary - Developer A owns
   destinationFavoritesCount: number;
 
   // Derived aggregate used by Header badge

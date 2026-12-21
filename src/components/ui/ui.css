@@ -536,6 +536,7 @@
    -------------------------------------------------------------------------- */
 .bv-media-frame {
   position: relative;
+  width: 100%;
   overflow: hidden;
   background: var(--color-forest-deep);
 }
@@ -573,6 +574,13 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.bv-media-frame[class*='bv-media-ratio-'] > .media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .bv-media-zoom .media {
@@ -674,6 +682,18 @@
   left: var(--space-3);
   bottom: var(--space-3);
   z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.bv-media-frame:hover .bv-video-control,
+.bv-media-frame:focus-within .bv-video-control {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .bv-gallery {
@@ -789,6 +809,7 @@
 
 .bv-card-media-wrap {
   position: relative;
+  flex-shrink: 0;
 }
 
 .bv-card-media-link {
@@ -939,6 +960,9 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
 }
 
 .bv-card-footer {

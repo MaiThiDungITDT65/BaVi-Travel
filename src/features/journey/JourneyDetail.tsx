@@ -21,7 +21,7 @@ import {
   useToast,
   type TabItem,
 } from '../../components/ui';
-import { getJourneyAssetSlot } from '../../config/assets';
+import { ASSET_REGISTRY, getJourneyAssetSlot } from '../../config/assets';
 import { findItineraryByIdOrSlug } from '../../data/itineraries';
 import { useSavedJourneysStore } from '../../stores/savedJourneys';
 import type { TravelPreferences } from '../../types';
@@ -167,7 +167,7 @@ export function JourneyDetail() {
       showToast({
         variant: 'success',
         title: 'Đã lưu hành trình',
-        description: `${template.id} — ${template.title} đã được lưu trên trình duyệt.`,
+        description: `${template.id} - ${template.title} đã được lưu trên trình duyệt.`,
       });
       setTimeout(() => setSavedFeedback(false), 2500);
     } else {
@@ -215,7 +215,7 @@ export function JourneyDetail() {
           {day.stops.map((stop, idx) => (
             <li key={`${day.dayNumber}-${idx}`} className="journey-stop">
               <span className="journey-stop-time">
-                {stop.start === stop.end ? stop.start : `${stop.start} – ${stop.end}`}
+                {stop.start === stop.end ? stop.start : `${stop.start} - ${stop.end}`}
               </span>
               <div className="journey-stop-content">
                 <p className="journey-stop-label">{stop.label}</p>
@@ -243,6 +243,7 @@ export function JourneyDetail() {
         eyebrow={`${template.id} · ${formatTripDuration(template.duration).toUpperCase()}`}
         title={template.title}
         description={template.tagline}
+        backgroundImage={ASSET_REGISTRY['journey.hero'].src}
         breadcrumbs={[
           { label: 'Trang chủ', to: '/' },
           { label: 'Hành trình Ba Vì', to: '/hanh-trinh' },

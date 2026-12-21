@@ -20,6 +20,7 @@ import {
   useToast,
   type TabItem,
 } from '../../components/ui';
+import { ASSET_REGISTRY } from '../../config/assets';
 import {
   GAME_DEFINITIONS,
   GREEN_TRAVEL_MISSION_REWARD,
@@ -443,6 +444,7 @@ export function LuckyTree() {
         eyebrow="HÁI LỘC BA VÌ"
         title="Hái lộc miền xanh"
         description="Chinh phục thử thách, sưu tầm dấu mộc và mở khóa cơ hội hái lộc may mắn trên cây cổ thụ Ba Vì."
+        backgroundImage={ASSET_REGISTRY['lucky-tree.hero'].src}
         breadcrumbs={[
           { label: 'Trang chủ', to: ROUTES.HOME },
           { label: 'Dấu chân Ba Vì', to: ROUTES.PASSPORT },
@@ -624,7 +626,7 @@ export function LuckyTree() {
                 <div className="bv-blessing-reveal" aria-live="polite">
                   <p className="eyebrow">BẠN ĐÃ HÁI ĐƯỢC {lastOutcome.blessing.title.toUpperCase()}!</p>
                   <h3>
-                    {lastOutcome.blessing.symbolName} — {lastOutcome.blessing.title}
+                    {lastOutcome.blessing.symbolName} - {lastOutcome.blessing.title}
                   </h3>
                   <p className="bv-blessing-greeting">“{lastOutcome.blessing.greeting}”</p>
                   <div className="bv-blessing-badges">

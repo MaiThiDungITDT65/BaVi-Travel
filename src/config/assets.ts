@@ -40,7 +40,7 @@ export const BAI_3_LIBRARY_PHOTO = {
 } as const;
 
 const MINH_HONG_REPORTAGE: AssetAttribution = {
-  credit: 'Khánh Long / Báo ảnh Việt Nam – TTXVN',
+  credit: 'Khánh Long / Báo ảnh Việt Nam - TTXVN',
   sourceUrl: 'https://vietnam.vnanet.vn/vietnamese/tin-tuc/mien-dong-minh-hong-135731.html',
   rightsStatus: 'rights-pending',
 };
@@ -66,13 +66,17 @@ export const BRAND_LOGOS = {
   icon: 'assets/branding/bavi-icon.webp',
 } as const;
 
+/** Approved Cloudflare R2 public bucket origin for full-HD project videos. */
+export const APPROVED_R2_ORIGIN = 'https://pub-022fdc4e95414fadbf4b7bf56792b09f.r2.dev';
+
 /**
  * Legacy compatibility surface used by Foundation layout & Home Hero.
  * Relative paths resolve against Vite `BASE_URL` (`/BaVi-Travel/`).
- * Never assign external hotlinks.
+ * Only relative `public/` paths and the approved `APPROVED_R2_ORIGIN` bucket are allowed;
+ * arbitrary external hotlinks remain blocked.
  */
 export const media = {
-  heroVideo: null as string | null,
+  heroVideo: `${APPROVED_R2_ORIGIN}/bavi-hero-tvc.mp4` as string | null,
   heroPoster: 'assets/images/news/bai-2-img-1.jpg' as string | null,
   logo: BRAND_LOGOS.headerLight as string | null,
 };
@@ -87,7 +91,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'brand.logo': {
     id: 'brand.logo',
     src: BRAND_LOGOS.headerLight,
-    alt: 'Logo chính thức Ba Vì — Điểm đến du lịch xanh',
+    alt: 'Logo chính thức Ba Vì - Sắc xanh nối miền di sản',
     recommendedSize: 'WebP trong suốt (cao 44–48px desktop, 36–40px mobile)',
     mood: 'forest',
     status: 'ready',
@@ -119,7 +123,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P01': {
     id: 'passport.stamp.P01',
     src: 'assets/images/passport/stamps/p01.svg',
-    alt: 'Dấu mộc P01 — Đại ngàn xanh (Vườn quốc gia Ba Vì)',
+    alt: 'Dấu mộc P01 - Đại ngàn xanh (Vườn quốc gia Ba Vì)',
     recommendedSize: 'SVG 400x400',
     mood: 'forest',
     status: 'ready',
@@ -127,7 +131,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P02': {
     id: 'passport.stamp.P02',
     src: 'assets/images/passport/stamps/p02.svg',
-    alt: 'Dấu mộc P02 — Dòng suối xanh (Khoang Xanh – Suối Tiên)',
+    alt: 'Dấu mộc P02 - Dòng suối xanh (Khoang Xanh - Suối Tiên)',
     recommendedSize: 'SVG 400x400',
     mood: 'lake',
     status: 'ready',
@@ -135,7 +139,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P03': {
     id: 'passport.stamp.P03',
     src: 'assets/images/passport/stamps/p03.svg',
-    alt: 'Dấu mộc P03 — Huyền tích Ao Vua (Khu du lịch Ao Vua)',
+    alt: 'Dấu mộc P03 - Huyền tích Ao Vua (Khu du lịch Ao Vua)',
     recommendedSize: 'SVG 400x400',
     mood: 'lake',
     status: 'ready',
@@ -143,7 +147,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P04': {
     id: 'passport.stamp.P04',
     src: 'assets/images/passport/stamps/p04.svg',
-    alt: 'Dấu mộc P04 — Sơn thủy hữu tình (Thiên Sơn – Suối Ngà)',
+    alt: 'Dấu mộc P04 - Sơn thủy hữu tình (Thiên Sơn - Suối Ngà)',
     recommendedSize: 'SVG 400x400',
     mood: 'forest',
     status: 'ready',
@@ -151,7 +155,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P05': {
     id: 'passport.stamp.P05',
     src: 'assets/images/passport/stamps/p05.svg',
-    alt: 'Dấu mộc P05 — Dấu ấn lịch sử (Khu di tích K9 – Đá Chông)',
+    alt: 'Dấu mộc P05 - Dấu ấn lịch sử (Khu di tích K9 - Đá Chông)',
     recommendedSize: 'SVG 400x400',
     mood: 'heritage',
     status: 'ready',
@@ -159,7 +163,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P06': {
     id: 'passport.stamp.P06',
     src: 'assets/images/passport/stamps/p06.svg',
-    alt: 'Dấu mộc P06 — Đỉnh thiêng Tản Viên (Đền Thượng)',
+    alt: 'Dấu mộc P06 - Đỉnh thiêng Tản Viên (Đền Thượng)',
     recommendedSize: 'SVG 400x400',
     mood: 'heritage',
     status: 'ready',
@@ -167,7 +171,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P07': {
     id: 'passport.stamp.P07',
     src: 'assets/images/passport/stamps/p07.svg',
-    alt: 'Dấu mộc P07 — Linh thiêng núi Tản (Đền Trung)',
+    alt: 'Dấu mộc P07 - Linh thiêng núi Tản (Đền Trung)',
     recommendedSize: 'SVG 400x400',
     mood: 'heritage',
     status: 'ready',
@@ -175,7 +179,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P08': {
     id: 'passport.stamp.P08',
     src: 'assets/images/passport/stamps/p08.svg',
-    alt: 'Dấu mộc P08 — Về miền huyền tích (Đền Hạ)',
+    alt: 'Dấu mộc P08 - Về miền huyền tích (Đền Hạ)',
     recommendedSize: 'SVG 400x400',
     mood: 'heritage',
     status: 'ready',
@@ -183,7 +187,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P09': {
     id: 'passport.stamp.P09',
     src: 'assets/images/passport/stamps/p09.svg',
-    alt: 'Dấu mộc P09 — Bình yên mặt hồ (Hồ Suối Hai)',
+    alt: 'Dấu mộc P09 - Bình yên mặt hồ (Hồ Suối Hai)',
     recommendedSize: 'SVG 400x400',
     mood: 'lake',
     status: 'ready',
@@ -191,7 +195,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P10': {
     id: 'passport.stamp.P10',
     src: 'assets/images/passport/stamps/p10.svg',
-    alt: 'Dấu mộc P10 — Hương chè xứ Đoài (Đồi chè Ba Trại)',
+    alt: 'Dấu mộc P10 - Hương chè xứ Đoài (Đồi chè Ba Trại)',
     recommendedSize: 'SVG 400x400',
     mood: 'tea',
     status: 'ready',
@@ -199,7 +203,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P11': {
     id: 'passport.stamp.P11',
     src: 'assets/images/passport/stamps/p11.svg',
-    alt: 'Dấu mộc P11 — Vị ngọt Ba Vì (Trang trại bò sữa)',
+    alt: 'Dấu mộc P11 - Vị ngọt Ba Vì (Trang trại bò sữa)',
     recommendedSize: 'SVG 400x400',
     mood: 'craft',
     status: 'ready',
@@ -207,7 +211,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'passport.stamp.P12': {
     id: 'passport.stamp.P12',
     src: 'assets/images/passport/stamps/p12.svg',
-    alt: 'Dấu mộc P12 — Tri thức đại ngàn (Bản Miền)',
+    alt: 'Dấu mộc P12 - Tri thức đại ngàn (Bản Miền)',
     recommendedSize: 'SVG 400x400',
     mood: 'craft',
     status: 'ready',
@@ -218,7 +222,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     videoSrc: media.heroVideo,
     posterSrc: media.heroPoster,
     alt: 'Toàn cảnh núi Ba Vì nhìn từ trên cao',
-    recommendedSize: 'Video MP4 H.264 1920x1080 + Poster WebP 2560x1440',
+    recommendedSize: 'Video MP4 H.264 1920x1080 (Cloudflare R2) + Poster JPG',
     mood: 'forest',
     status: 'ready',
   },
@@ -242,7 +246,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'home.nature': {
     id: 'home.nature',
     src: 'assets/images/destinations/thien-son-suoi-nga.webp',
-    alt: 'Thiên Sơn – Suối Ngà giữa không gian thiên nhiên và thác nước Ba Vì',
+    alt: 'Thiên Sơn - Suối Ngà giữa không gian thiên nhiên và thác nước Ba Vì',
     recommendedSize: '1600x2000 WebP',
     mood: 'forest',
     status: 'ready',
@@ -250,7 +254,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'home.heritage': {
     id: 'home.heritage',
     src: 'assets/images/destinations/den-thuong-02.jpg',
-    alt: 'Đền Thượng — Di sản văn hóa tâm linh tựa núi Tản Viên',
+    alt: 'Đền Thượng - Di sản văn hóa tâm linh tựa núi Tản Viên',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'heritage',
     status: 'ready',
@@ -258,7 +262,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'home.experience': {
     id: 'home.experience',
     src: 'assets/images/destinations/ao-vua.webp',
-    alt: 'Khu du lịch Ao Vua — Trải nghiệm vui chơi và nghỉ dưỡng dưới chân núi Tản',
+    alt: 'Khu du lịch Ao Vua - Trải nghiệm vui chơi và nghỉ dưỡng dưới chân núi Tản',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'lake',
     status: 'ready',
@@ -266,7 +270,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'home.shop': {
     id: 'home.shop',
     src: 'assets/images/shop/banh-sua-ba-vi.webp',
-    alt: 'Tinh hoa Ba Vì — Bánh sữa và đặc sản địa phương',
+    alt: 'Tinh hoa Ba Vì - Bánh sữa và đặc sản địa phương',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'craft',
     status: 'ready',
@@ -274,7 +278,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'home.news': {
     id: 'home.news',
     src: 'assets/images/news/bai-1-img-1.jpg',
-    alt: 'Ba Vì News — Câu chuyện mùa săn mây, di sản và phát triển du lịch xanh',
+    alt: 'Ba Vì News - Câu chuyện mùa săn mây, di sản và phát triển du lịch xanh',
     recommendedSize: '1600x900 WebP (16:9)',
     mood: 'news',
     status: 'ready',
@@ -282,7 +286,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'explore.hero': {
     id: 'explore.hero',
     src: 'assets/images/destinations/vuon-quoc-gia-ba-vi.webp',
-    alt: 'Khám phá Ba Vì — Biển mây và rừng đại ngàn trên đỉnh núi Ba Vì',
+    alt: 'Khám phá Ba Vì - Biển mây và rừng đại ngàn trên đỉnh núi Ba Vì',
     recommendedSize: '2560x1440 WebP (16:9)',
     mood: 'forest',
     status: 'ready',
@@ -298,7 +302,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D01': {
     id: 'destination.D01',
     src: 'assets/images/destinations/vuon-quoc-gia-ba-vi.webp',
-    alt: 'Vườn quốc gia Ba Vì — Biển mây và cánh rừng đại ngàn trên đỉnh núi',
+    alt: 'Vườn quốc gia Ba Vì - Biển mây và cánh rừng đại ngàn trên đỉnh núi',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'forest',
     status: 'ready',
@@ -306,7 +310,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D02': {
     id: 'destination.D02',
     src: 'assets/images/destinations/rung-thong-cot-400m.jpg',
-    alt: 'Rừng thông cốt 400 m — Không gian rừng thông xanh mát tại Vườn quốc gia Ba Vì (Nguồn: Cùng Phượt)',
+    alt: 'Rừng thông cốt 400 m - Không gian rừng thông xanh mát tại Vườn quốc gia Ba Vì (Nguồn: Cùng Phượt)',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'forest',
     status: 'ready',
@@ -314,7 +318,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D03': {
     id: 'destination.D03',
     src: 'assets/images/destinations/rung-hoa-da-quy.jpg',
-    alt: 'Rừng hoa dã quỳ Ba Vì — Sắc vàng mùa thu rực rỡ dọc lối đi (Nguồn: Vườn quốc gia Ba Vì)',
+    alt: 'Rừng hoa dã quỳ Ba Vì - Sắc vàng mùa thu rực rỡ dọc lối đi (Nguồn: Vườn quốc gia Ba Vì)',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'forest',
     status: 'ready',
@@ -322,7 +326,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D04': {
     id: 'destination.D04',
     src: 'assets/images/destinations/nha-tho-co.jpg',
-    alt: 'Nhà thờ cổ Ba Vì — Những bức tường đá phủ rêu phong giữa rừng cây',
+    alt: 'Nhà thờ cổ Ba Vì - Những bức tường đá phủ rêu phong giữa rừng cây',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'heritage',
     status: 'ready',
@@ -330,7 +334,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D05': {
     id: 'destination.D05',
     src: 'assets/images/destinations/thien-son-suoi-nga.webp',
-    alt: 'Thiên Sơn – Suối Ngà — Thác nước đổ xuống hồ giữa không gian núi rừng Ba Vì',
+    alt: 'Thiên Sơn - Suối Ngà - Thác nước đổ xuống hồ giữa không gian núi rừng Ba Vì',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'forest',
     status: 'ready',
@@ -338,7 +342,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D06': {
     id: 'destination.D06',
     src: 'assets/images/destinations/khoang-xanh-suoi-tien.webp',
-    alt: 'Khoang Xanh – Suối Tiên — Thác nước tự nhiên và dòng suối chảy qua ghềnh đá',
+    alt: 'Khoang Xanh - Suối Tiên - Thác nước tự nhiên và dòng suối chảy qua ghềnh đá',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'lake',
     status: 'ready',
@@ -346,7 +350,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D07': {
     id: 'destination.D07',
     src: 'assets/images/destinations/ao-vua.webp',
-    alt: 'Khu du lịch Ao Vua — Hồ nước, thác nước và không gian vui chơi dưới chân núi Tản Viên',
+    alt: 'Khu du lịch Ao Vua - Hồ nước, thác nước và không gian vui chơi dưới chân núi Tản Viên',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'lake',
     status: 'ready',
@@ -354,7 +358,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D08': {
     id: 'destination.D08',
     src: 'assets/images/destinations/ho-suoi-hai.jpg',
-    alt: 'Hồ Suối Hai — Toàn cảnh mặt hồ rộng lớn với những hòn đảo xanh dưới chân núi Ba Vì',
+    alt: 'Hồ Suối Hai - Toàn cảnh mặt hồ rộng lớn với những hòn đảo xanh dưới chân núi Ba Vì',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'lake',
     status: 'ready',
@@ -362,7 +366,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D09': {
     id: 'destination.D09',
     src: 'assets/images/destinations/k9-da-chong.webp',
-    alt: 'Khu di tích K9 – Đá Chông — Không gian di tích lịch sử giữa rừng cây xanh mát',
+    alt: 'Khu di tích K9 - Đá Chông - Không gian di tích lịch sử giữa rừng cây xanh mát',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'heritage',
     status: 'ready',
@@ -378,7 +382,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D11': {
     id: 'destination.D11',
     src: 'assets/images/destinations/den-trung.jpg',
-    alt: 'Đền Trung — Kiến trúc đền cổ kính ẩn mình giữa sườn núi và rừng cây Ba Vì',
+    alt: 'Đền Trung - Kiến trúc đền cổ kính ẩn mình giữa sườn núi và rừng cây Ba Vì',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'heritage',
     status: 'ready',
@@ -394,7 +398,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D13': {
     id: 'destination.D13',
     src: 'assets/images/destinations/doi-che-ba-trai.jpg',
-    alt: 'Đồi chè Ba Trại — Những luống chè xanh uốn lượn trên triền đồi',
+    alt: 'Đồi chè Ba Trại - Những luống chè xanh uốn lượn trên triền đồi',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'tea',
     status: 'ready',
@@ -402,7 +406,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D14': {
     id: 'destination.D14',
     src: 'assets/images/destinations/ban-mien.jpg',
-    alt: 'Bản Miền – Không gian văn hóa cộng đồng người Dao dưới chân núi Ba Vì',
+    alt: 'Bản Miền - Không gian văn hóa cộng đồng người Dao dưới chân núi Ba Vì',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'craft',
     status: 'ready',
@@ -426,7 +430,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'destination.D17': {
     id: 'destination.D17',
     src: 'assets/images/destinations/cam-trai-da-ngoai.jpg',
-    alt: 'Khu cắm trại và dã ngoại Ba Vì — Dựng lều và sinh hoạt ngoài trời giữa thiên nhiên',
+    alt: 'Khu cắm trại và dã ngoại Ba Vì - Dựng lều và sinh hoạt ngoài trời giữa thiên nhiên',
     recommendedSize: '1600x1200 WebP (4:3)',
     mood: 'forest',
     status: 'ready',
@@ -458,7 +462,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'news.hero': {
     id: 'news.hero',
     src: 'assets/images/news/bai-1-img-4.png',
-    alt: 'Ba Vì News — Những tầng mây trắng đan xen cùng màu xanh núi rừng miền núi Tản',
+    alt: 'Ba Vì News - Những tầng mây trắng đan xen cùng màu xanh núi rừng miền núi Tản',
     recommendedSize: '2560x1440 WebP (16:9)',
     mood: 'news',
     status: 'ready',
@@ -603,13 +607,13 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   },
   'news.bai-4.video': {
     id: 'news.bai-4.video',
-    src: null,
-    videoSrc: null,
-    posterSrc: null,
-    alt: 'Phim tài liệu Ba Vì - Không gian phát triển mới của Thủ đô',
-    recommendedSize: 'Video MP4 H.264 1920x1080 + Poster WebP 1600x900',
+    src: 'assets/images/news/bai-4-img-1.jpg',
+    videoSrc: `${APPROVED_R2_ORIGIN}/bavi-flycam.mp4`,
+    posterSrc: 'assets/images/news/bai-4-img-1.jpg',
+    alt: 'Huyện Ba Vì qua góc nhìn flycam',
+    recommendedSize: 'Video MP4 H.264 1920x1080 (Cloudflare R2) + Poster JPG',
     mood: 'news',
-    status: 'pending',
+    status: 'ready',
   },
   'news.bai-5.cover': {
     id: 'news.bai-5.cover',
@@ -655,10 +659,34 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
     mood: 'forest',
     status: 'ready',
   },
+  'games.hero': {
+    id: 'games.hero',
+    src: 'assets/images/destinations/ho-suoi-hai.jpg',
+    alt: 'Trò chơi Ba Vì - Toàn cảnh Hồ Suối Hai soi bóng dãy núi Tản Viên',
+    recommendedSize: '2560x1440 WebP (16:9)',
+    mood: 'lake',
+    status: 'ready',
+  },
+  'lucky-tree.hero': {
+    id: 'lucky-tree.hero',
+    src: 'assets/images/news/bai-1-img-1.jpg',
+    alt: 'Hái lộc Ba Vì - Biển mây bình minh trên tán rừng đại ngàn Ba Vì',
+    recommendedSize: '2560x1440 WebP (16:9)',
+    mood: 'forest',
+    status: 'ready',
+  },
+  'rewards.hero': {
+    id: 'rewards.hero',
+    src: 'assets/images/destinations/ban-mien.jpg',
+    alt: 'Xu xanh & Đổi thưởng - Không khí sinh hoạt cộng đồng và văn hóa bản địa Ba Vì',
+    recommendedSize: '2560x1440 WebP (16:9)',
+    mood: 'heritage',
+    status: 'ready',
+  },
   'journey.hero': {
     id: 'journey.hero',
     src: 'assets/images/news/bai-4-img-2.jpg',
-    alt: 'Hành trình Ba Vì — Cung đường uốn lượn xuyên rừng Vườn quốc gia Ba Vì',
+    alt: 'Hành trình Ba Vì - Cung đường uốn lượn xuyên rừng Vườn quốc gia Ba Vì',
     recommendedSize: '2560x1440 WebP (16:9)',
     mood: 'forest',
     status: 'ready',
@@ -674,7 +702,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'shop.hero': {
     id: 'shop.hero',
     src: 'assets/images/destinations/hai-che-thuong-tra.jpg',
-    alt: 'Tinh hoa Ba Vì — Người dân thu hái chè trên triền đồi Ba Vì',
+    alt: 'Tinh hoa Ba Vì - Người dân thu hái chè trên triền đồi Ba Vì',
     recommendedSize: '2560x1440 WebP (16:9)',
     mood: 'tea',
     status: 'ready',
@@ -682,7 +710,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'shop.specialty.banh-sua': {
     id: 'shop.specialty.banh-sua',
     src: 'assets/images/shop/banh-sua-ba-vi.webp',
-    alt: 'Bánh sữa Ba Vì — Đặc sản sữa bò tươi truyền thống',
+    alt: 'Bánh sữa Ba Vì - Đặc sản sữa bò tươi truyền thống',
     recommendedSize: '1200x1200 WebP (1:1)',
     mood: 'craft',
     status: 'ready',
@@ -706,7 +734,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'shop.specialty.mat-ong': {
     id: 'shop.specialty.mat-ong',
     src: 'assets/images/shop/mat-ong-ba-vi.webp',
-    alt: 'Mật ong hoa rừng và hoa nhãn Tản Viên – Ba Vì',
+    alt: 'Mật ong hoa rừng và hoa nhãn Tản Viên - Ba Vì',
     recommendedSize: '1200x1200 WebP (1:1)',
     mood: 'forest',
     status: 'ready',
@@ -714,7 +742,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'shop.specialty.ga-doi': {
     id: 'shop.specialty.ga-doi',
     src: 'assets/images/shop/ga-doi-ba-vi-01.jpg',
-    alt: 'Gà đồi Ba Vì — Đặc sản ẩm thực vùng núi Tản',
+    alt: 'Gà đồi Ba Vì - Đặc sản ẩm thực vùng núi Tản',
     recommendedSize: '1200x1200 WebP (1:1)',
     mood: 'craft',
     status: 'ready',
@@ -730,7 +758,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'shop.specialty.khoai-lang-dong-thai': {
     id: 'shop.specialty.khoai-lang-dong-thai',
     src: 'assets/images/shop/khoai-lang-dong-thai.jpg',
-    alt: 'Khoai lang Đồng Thái — Nông sản địa phương Ba Vì',
+    alt: 'Khoai lang Đồng Thái - Nông sản địa phương Ba Vì',
     recommendedSize: '1200x1200 WebP (1:1)',
     mood: 'news',
     status: 'ready',
@@ -793,7 +821,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'shop.specialty.sua-chua-con-de-sua': {
     id: 'shop.specialty.sua-chua-con-de-sua',
     src: 'assets/images/shop/sua-chua-con-de-sua-chi-vang.png',
-    alt: 'Sữa chua hiệu Con Dê Sữa — Công ty CP Sữa Chị Vàng Ba Vì (Nguồn: Bình chọn hàng Việt)',
+    alt: 'Sữa chua hiệu Con Dê Sữa - Công ty CP Sữa Chị Vàng Ba Vì (Nguồn: Bình chọn hàng Việt)',
     recommendedSize: '1200x1200 WebP (1:1)',
     mood: 'lake',
     status: 'ready',
@@ -833,7 +861,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'shop.specialty.che-thanh-thiet-ba-vi': {
     id: 'shop.specialty.che-thanh-thiet-ba-vi',
     src: 'assets/images/shop/che-thanh-thiet-ba-vi.jpg',
-    alt: 'Chè ướp hương Thanh Thiết – Ba Vì (Nguồn: hoptacxa.vn)',
+    alt: 'Chè ướp hương Thanh Thiết - Ba Vì (Nguồn: hoptacxa.vn)',
     recommendedSize: '1200x1200 WebP (1:1)',
     mood: 'tea',
     status: 'ready',
@@ -841,7 +869,7 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   'shop.specialty.che-thanh-thiet-ba-vi-02': {
     id: 'shop.specialty.che-thanh-thiet-ba-vi-02',
     src: 'assets/images/shop/che-thanh-thiet-ba-vi-02.jpg',
-    alt: 'Bao bì và trưng bày chè ướp hương Thanh Thiết – Ba Vì (Nguồn: hoptacxa.vn)',
+    alt: 'Bao bì và trưng bày chè ướp hương Thanh Thiết - Ba Vì (Nguồn: hoptacxa.vn)',
     recommendedSize: '1200x1200 WebP (1:1)',
     mood: 'tea',
     status: 'ready',
@@ -909,6 +937,17 @@ export function resolveAssetUrl(path?: string | null): string | undefined {
   if (!path) return undefined;
   const trimmed = path.trim();
   if (!trimmed) return undefined;
+  if (trimmed.startsWith(`${APPROVED_R2_ORIGIN}/`)) {
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.origin === APPROVED_R2_ORIGIN && parsed.pathname.length > 1) {
+        return trimmed;
+      }
+    } catch {
+      return undefined;
+    }
+    return undefined;
+  }
   if (/^(?:[a-z][a-z\d+.-]*:|\/\/|\\)/i.test(trimmed)) {
     return undefined;
   }

@@ -24,7 +24,7 @@ export function Footer() {
         <div className="bv-footer-statement">
           <BrandMark variant="dark-bg" />
           <p className="bv-footer-tagline">
-            BA VÌ – ĐIỂM ĐẾN DU LỊCH XANH · Kết nối di sản và cộng đồng
+            BA VÌ - Sắc xanh nối miền di sản
           </p>
         </div>
         <div className="bv-footer-pledge">

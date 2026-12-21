@@ -2,6 +2,10 @@
   padding-bottom: var(--space-16);
 }
 
+.bv-passport-page > .inner-hero .inner-hero-media .media {
+  object-position: 47% 72%;
+}
+
 .bv-passport-section {
   padding-block: var(--space-10);
 }

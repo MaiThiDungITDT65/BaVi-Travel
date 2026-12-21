@@ -653,8 +653,8 @@ export const ASSET_REGISTRY: Record<string, AssetSlot> = {
   },
   'passport.hero': {
     id: 'passport.hero',
-    src: 'assets/images/destinations/rung-hoa-da-quy.jpg',
-    alt: 'Dấu chân Ba Vì - Con đường rừng hoa dã quỳ vàng rực hướng về đỉnh núi Tản',
+    src: 'assets/images/passport/dau-chan-ba-vi-hero.webp',
+    alt: 'Lối đi xuyên rừng với người đi bộ',
     recommendedSize: '2560x1440 WebP (16:9)',
     mood: 'forest',
     status: 'ready',

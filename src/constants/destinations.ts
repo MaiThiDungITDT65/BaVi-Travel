@@ -45,7 +45,7 @@ export const DESTINATION_REGISTRY: readonly DestinationIdentity[] = [
   {
     id: 'D05',
     slug: 'thien-son-suoi-nga',
-    name: 'Thiên Sơn – Suối Ngà',
+    name: 'Thiên Sơn - Suối Ngà',
     category: 'nature',
     kind: 'place',
     stampId: 'P04',
@@ -54,7 +54,7 @@ export const DESTINATION_REGISTRY: readonly DestinationIdentity[] = [
   {
     id: 'D06',
     slug: 'khoang-xanh-suoi-tien',
-    name: 'Khoang Xanh – Suối Tiên',
+    name: 'Khoang Xanh - Suối Tiên',
     category: 'nature',
     kind: 'place',
     stampId: 'P02',
@@ -81,7 +81,7 @@ export const DESTINATION_REGISTRY: readonly DestinationIdentity[] = [
   {
     id: 'D09',
     slug: 'khu-di-tich-k9-da-chong',
-    name: 'Khu di tích K9 – Đá Chông',
+    name: 'Khu di tích K9 - Đá Chông',
     category: 'heritage',
     kind: 'place',
     stampId: 'P05',

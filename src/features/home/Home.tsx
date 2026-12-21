@@ -28,7 +28,7 @@ const EXPLORE_CHAPTERS = [
   {
     category: 'nature',
     title: 'Thiên nhiên & Cảnh quan',
-    subtitle: 'Một miền xanh – Muôn điều khám phá',
+    subtitle: 'Một miền xanh - Muôn điều khám phá',
     highlights: 'Vườn quốc gia Ba Vì · Thiên Sơn - Suối Ngà · Khoang Xanh · Hồ Suối Hai · Đồi chè Ba Trại',
     slot: ASSET_REGISTRY['home.nature'],
   },
@@ -97,7 +97,7 @@ export function Home() {
   return (
     <div className="bv-home">
       {/* =====================================================================
-          HERO — Cinematic TVC Stage (generous visual space for official media)
+          HERO - Cinematic TVC Stage (generous visual space for official media)
          ===================================================================== */}
       <section className="bv-hero">
         <div className="bv-hero-media">
@@ -106,6 +106,7 @@ export function Home() {
             path={media.heroPoster ?? heroSlot.src}
             videoPath={media.heroVideo ?? heroSlot.videoSrc}
             posterPath={media.heroPoster ?? heroSlot.posterSrc}
+            preferUnmuted
             variant="forest"
             showPlaceholderBadge={false}
           />
@@ -124,11 +125,9 @@ export function Home() {
                 <span className="bv-hero-wordmark" translate="no">
                   BA VÌ
                 </span>
-                <em className="bv-hero-subtitle-serif">Điểm đến du lịch xanh</em>
+                <em className="bv-hero-subtitle-serif">Sắc xanh nối miền di sản</em>
               </h1>
             </TextReveal>
-
-            <p className="bv-hero-tagline">Kết nối di sản và cộng đồng</p>
 
             <div className="bv-hero-actions">
               <ButtonLink to="/kham-pha" variant="light" size="lg">
@@ -148,13 +147,13 @@ export function Home() {
             <span>Cuộn để khám phá</span>
           </a>
           <span className="bv-hero-credit">
-            {hasRealHeroMedia ? 'BA VÌ · HÀ NỘI' : 'BA VÌ · ĐIỂM ĐẾN DU LỊCH XANH'}
+            {hasRealHeroMedia ? 'BA VÌ · HÀ NỘI' : 'BA VÌ - SẮC XANH NỐI MIỀN DI SẢN'}
           </span>
         </div>
       </section>
 
       {/* =====================================================================
-          VỀ BA VÌ — Two-Beat Editorial Magazine Spread
+          VỀ BA VÌ - Two-Beat Editorial Magazine Spread
          ===================================================================== */}
       <section id="intro" className="section bv-intro-section">
         <TopographicBackdrop className="bv-intro-topo" />
@@ -204,7 +203,7 @@ export function Home() {
             </div>
           </Reveal>
 
-          {/* Beat 2: Inverted Spread — Pull-Quote + Experience Narrative & CTA */}
+          {/* Beat 2: Inverted Spread - Pull-Quote + Experience Narrative & CTA */}
           <Reveal className="bv-intro-beat-two">
             <div className="bv-quote-column">
               <WildSunflowerOrnament size={28} className="bv-quote-ornament" />
@@ -219,7 +218,7 @@ export function Home() {
               <p className="bv-pillar-line" aria-label="Ba trụ cột trải nghiệm">
                 <span>Du lịch sinh thái</span>
                 <span aria-hidden="true">·</span>
-                <span>Du lịch văn hóa – tâm linh</span>
+                <span>Du lịch văn hóa - tâm linh</span>
                 <span aria-hidden="true">·</span>
                 <span>Du lịch cộng đồng</span>
               </p>
@@ -245,13 +244,13 @@ export function Home() {
       </section>
 
       {/* =====================================================================
-          KHÁM PHÁ BA VÌ — Asymmetric 1 + 2 Magazine Grid
+          KHÁM PHÁ BA VÌ - Asymmetric 1 + 2 Magazine Grid
          ===================================================================== */}
       <section className="section section-tint bv-explore-section">
         <Container>
           <SectionHeading
             eyebrow="KHÁM PHÁ BA VÌ"
-            title="Một miền xanh – Muôn điều khám phá."
+            title="Một miền xanh - Muôn điều khám phá."
             description="Từ những cánh rừng đại ngàn, những dòng suối len lỏi dưới chân núi Tản đến những mái đền cổ kính và bản làng bình dị, Ba Vì luôn có những điều thú vị đang chờ bạn khám phá."
             action={
               <ButtonLink to="/kham-pha" variant="secondary">
@@ -293,7 +292,7 @@ export function Home() {
       </section>
 
       {/* =====================================================================
-          HÀNH TRÌNH BA VÌ — Deep Forest Band + Artistic Illustrated Travel Map
+          HÀNH TRÌNH BA VÌ - Deep Forest Band + Artistic Illustrated Travel Map
          ===================================================================== */}
       <section className="section feature-band bv-journey-band bv-dark-surface">
         <Container className="bv-journey-grid">
@@ -364,7 +363,7 @@ export function Home() {
       </section>
 
       {/* =====================================================================
-          DẤU CHÂN BA VÌ — Tactile E-Passport Artifact Split
+          DẤU CHÂN BA VÌ - Tactile E-Passport Artifact Split
          ===================================================================== */}
       <section className="section bv-passport-section">
         <Container className="bv-passport-grid">
@@ -383,7 +382,7 @@ export function Home() {
                     <br />
                     DU LỊCH BA VÌ
                   </p>
-                  <small>Điểm đến du lịch xanh · Kết nối di sản và cộng đồng</small>
+                  <small>Sắc xanh nối miền di sản</small>
                 </div>
                 <div className="bv-passport-stamps-bar">
                   <span className="bv-stamp-pill">
@@ -425,16 +424,16 @@ export function Home() {
       </section>
 
       {/* =====================================================================
-          TINH HOA BA VÌ — Botanical Specialty Split
+          TINH HOA BA VÌ - Botanical Specialty Split
          ===================================================================== */}
       <section className="section section-botanical bv-shop-section">
         <Container className="bv-shop-grid">
           <Reveal className="bv-shop-copy">
             <p className="eyebrow">TINH HOA BA VÌ</p>
-            <h2>Hương vị quê hương – Tinh hoa đất Tản.</h2>
+            <h2>Hương vị quê hương - Tinh hoa đất Tản.</h2>
             <p>
               Từ những trang trại bò sữa dưới chân núi Tản, những đồi chè xanh trải dài ở Ba Trại
-              đến nghề thủ công truyền thống của cộng đồng địa phương — không gian quảng bá sản vật
+              đến nghề thủ công truyền thống của cộng đồng địa phương - không gian quảng bá sản vật
               gắn với du lịch xanh và sinh kế bản địa.
             </p>
 
@@ -474,7 +473,7 @@ export function Home() {
       </Container>
 
       {/* =====================================================================
-          BA VÌ NEWS — Editorial Journal Strip
+          BA VÌ NEWS - Editorial Journal Strip
          ===================================================================== */}
       <section className="section bv-news-section">
         <Container>

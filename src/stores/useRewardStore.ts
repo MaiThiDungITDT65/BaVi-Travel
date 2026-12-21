@@ -368,7 +368,7 @@ export const useRewardStore = create<RewardStoreState>((set, get) => ({
     const eventKey = buildEventClaimKey('bavi-v1', 'profile-init', trimmedId);
     return get().creditReward({
       eventKey,
-      reason: `Khởi tạo Hộ chiếu Ba Vì — Danh hiệu ${levelOne.title}`,
+      reason: `Khởi tạo Hộ chiếu Ba Vì - Danh hiệu ${levelOne.title}`,
       amount: levelOne.bonusXu,
       source: 'profile-init',
       luckyTurnsGranted: levelOne.luckyTurnsGranted,

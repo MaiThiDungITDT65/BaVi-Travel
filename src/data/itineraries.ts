@@ -18,7 +18,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "coverSlotId": "destination.D12",
     "title": "Buổi sớm bên Đền Hạ",
     "tagline": "Lắng nghe câu chuyện miền đất thiêng.",
-    "summary": "Dành một buổi sáng tìm về miền đất gắn liền với truyền thuyết Sơn Tinh – Thủy Tinh, khám phá những giá trị văn hóa tín ngưỡng lâu đời và tận hưởng khoảng thời gian bình yên dưới chân núi Tản Viên.",
+    "summary": "Dành một buổi sáng tìm về miền đất gắn liền với truyền thuyết Sơn Tinh - Thủy Tinh, khám phá những giá trị văn hóa tín ngưỡng lâu đời và tận hưởng khoảng thời gian bình yên dưới chân núi Tản Viên.",
     "duration": {
       "preset": "half-day",
       "days": 1,
@@ -91,7 +91,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "09:00",
             "end": "09:30",
-            "label": "Tìm hiểu truyền thuyết Sơn Tinh – Thủy Tinh và tín ngưỡng thờ Tản Viên Sơn Thánh",
+            "label": "Tìm hiểu truyền thuyết Sơn Tinh - Thủy Tinh và tín ngưỡng thờ Tản Viên Sơn Thánh",
             "needsConfirmation": true
           },
           {
@@ -295,7 +295,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "slug": "bv03-mot-ngay-giua-sac-xanh-ba-vi",
     "coverSlotId": "destination.D01",
     "title": "Một ngày giữa sắc xanh Ba Vì",
-    "tagline": "Rời phố thị – Chạm thiên nhiên – Lưu giữ thanh xuân.",
+    "tagline": "Rời phố thị - Chạm thiên nhiên - Lưu giữ thanh xuân.",
     "summary": "Một ngày rời xa phố thị, cùng bạn bè khám phá những cung đường xuyên rừng, lưu giữ khoảnh khắc tại nhà thờ cổ và tận hưởng buổi chiều giữa những đồi chè xanh mướt. Hành trình dành cho những tâm hồn yêu thiên nhiên và mong muốn tìm kiếm những trải nghiệm mới với chi phí hợp lý.",
     "duration": {
       "preset": "one-day",
@@ -833,7 +833,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "coverSlotId": "destination.D09",
     "title": "Lớp học lịch sử ở Đá Chông",
     "tagline": "Đi để hiểu, trải nghiệm để trưởng thành.",
-    "summary": "Đưa những bài học lịch sử ra khỏi trang sách bằng hành trình tìm về Khu di tích K9 – Đá Chông. Thông qua hoạt động tham quan, lắng nghe thuyết minh và làm việc nhóm, học sinh có cơ hội tìm hiểu sâu hơn về lịch sử dân tộc và cuộc đời Chủ tịch Hồ Chí Minh.",
+    "summary": "Đưa những bài học lịch sử ra khỏi trang sách bằng hành trình tìm về Khu di tích K9 - Đá Chông. Thông qua hoạt động tham quan, lắng nghe thuyết minh và làm việc nhóm, học sinh có cơ hội tìm hiểu sâu hơn về lịch sử dân tộc và cuộc đời Chủ tịch Hồ Chí Minh.",
     "duration": {
       "preset": "one-day",
       "days": 1,
@@ -909,7 +909,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "07:00",
             "end": "09:00",
-            "label": "Di chuyển đến Khu di tích K9 – Đá Chông",
+            "label": "Di chuyển đến Khu di tích K9 - Đá Chông",
             "destinationId": "D09",
             "needsConfirmation": true
           },
@@ -950,7 +950,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "order": 1,
         "destinationId": "D09",
-        "label": "Di chuyển đến Khu di tích K9 – Đá Chông",
+        "label": "Di chuyển đến Khu di tích K9 - Đá Chông",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       }
@@ -963,7 +963,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "requiresConfirmation": [
       "Giờ mở cửa và thời gian di chuyển thực tế",
       "Báo giá dịch vụ theo ngày đi và số lượng khách",
-      "Thủ tục đăng ký và lịch tiếp nhận đoàn tại K9 – Đá Chông"
+      "Thủ tục đăng ký và lịch tiếp nhận đoàn tại K9 - Đá Chông"
     ],
     "involvesStairs": false,
     "isSeasonal": false,
@@ -1227,7 +1227,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "07:30",
             "end": "10:00",
-            "label": "Khởi hành từ Hà Nội đến Thiên Sơn – Suối Ngà",
+            "label": "Khởi hành từ Hà Nội đến Thiên Sơn - Suối Ngà",
             "destinationId": "D05",
             "needsConfirmation": true
           },
@@ -1327,7 +1327,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "order": 1,
         "destinationId": "D05",
-        "label": "Khởi hành từ Hà Nội đến Thiên Sơn – Suối Ngà",
+        "label": "Khởi hành từ Hà Nội đến Thiên Sơn - Suối Ngà",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       },
@@ -1363,7 +1363,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "segments": [
       {
         "fromDestinationId": "D05",
-        "fromLabel": "Khởi hành từ Hà Nội đến Thiên Sơn – Suối Ngà",
+        "fromLabel": "Khởi hành từ Hà Nội đến Thiên Sơn - Suối Ngà",
         "toDestinationId": "D20",
         "toLabel": "Di chuyển về homestay",
         "isEstimate": true
@@ -1405,7 +1405,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "coverSlotId": "destination.D15",
     "title": "Hai ngày khám phá cùng con",
     "tagline": "Để thiên nhiên trở thành lớp học đầu tiên của trẻ.",
-    "summary": "Cùng con khám phá thế giới bên ngoài lớp học qua những hoạt động tại trang trại bò sữa, làm quen với thiên nhiên và tận hưởng một ngày vui chơi tại Khoang Xanh – Suối Tiên. Chuyến đi được thiết kế với nhịp độ vừa phải, tạo điều kiện để cả gia đình cùng học hỏi, thư giãn và gắn kết.",
+    "summary": "Cùng con khám phá thế giới bên ngoài lớp học qua những hoạt động tại trang trại bò sữa, làm quen với thiên nhiên và tận hưởng một ngày vui chơi tại Khoang Xanh - Suối Tiên. Chuyến đi được thiết kế với nhịp độ vừa phải, tạo điều kiện để cả gia đình cùng học hỏi, thư giãn và gắn kết.",
     "duration": {
       "preset": "two-days",
       "days": 2,
@@ -1543,7 +1543,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "08:30",
             "end": "09:00",
-            "label": "Di chuyển đến Khoang Xanh – Suối Tiên",
+            "label": "Di chuyển đến Khoang Xanh - Suối Tiên",
             "destinationId": "D06",
             "needsConfirmation": true
           },
@@ -1585,7 +1585,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "order": 2,
         "destinationId": "D06",
-        "label": "Di chuyển đến Khoang Xanh – Suối Tiên",
+        "label": "Di chuyển đến Khoang Xanh - Suối Tiên",
         "dayNumber": 2,
         "coordinatesStatus": "pending"
       }
@@ -1595,7 +1595,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
         "fromDestinationId": "D15",
         "fromLabel": "Di chuyển từ Hà Nội đến trang trại bò sữa đã đặt lịch",
         "toDestinationId": "D06",
-        "toLabel": "Di chuyển đến Khoang Xanh – Suối Tiên",
+        "toLabel": "Di chuyển đến Khoang Xanh - Suối Tiên",
         "isEstimate": true
       }
     ],
@@ -2176,7 +2176,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "coverSlotId": "destination.D12",
     "title": "Theo dấu núi Tản từ đền đến bản",
     "tagline": "Một hành trình kết nối thiên nhiên, di sản và cộng đồng.",
-    "summary": "Ba ngày khám phá miền đất núi Tản – sông Đà, từ những mái đền linh thiêng gắn với truyền thuyết Sơn Tinh – Thủy Tinh đến những cánh rừng đại ngàn và bản làng của đồng bào Dao. Đây là hành trình dành cho những du khách muốn tìm hiểu sâu hơn về mối gắn kết giữa thiên nhiên, di sản và đời sống cộng đồng tại Ba Vì.",
+    "summary": "Ba ngày khám phá miền đất núi Tản - sông Đà, từ những mái đền linh thiêng gắn với truyền thuyết Sơn Tinh - Thủy Tinh đến những cánh rừng đại ngàn và bản làng của đồng bào Dao. Đây là hành trình dành cho những du khách muốn tìm hiểu sâu hơn về mối gắn kết giữa thiên nhiên, di sản và đời sống cộng đồng tại Ba Vì.",
     "duration": {
       "preset": "three-days",
       "days": 3,
@@ -3758,7 +3758,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "id": "BV21",
     "slug": "bv21-ba-vi-tu-do-du-lich-mot-minh",
     "coverSlotId": "destination.D01",
-    "title": "Ba Vì tự do – Du lịch một mình",
+    "title": "Ba Vì tự do - Du lịch một mình",
     "tagline": "Đi theo nhịp của riêng bạn.",
     "summary": "Sau buổi sáng trong Vườn quốc gia, bạn có cả buổi chiều để nghỉ tại homestay. Sáng hôm sau, ghé Ba Trại theo lịch hẹn trước khi trở về Hà Nội.",
     "duration": {
@@ -3832,7 +3832,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "07:00",
             "end": "09:00",
-            "label": "Hà Nội – Vườn quốc gia Ba Vì",
+            "label": "Hà Nội - Vườn quốc gia Ba Vì",
             "destinationId": "D01",
             "needsConfirmation": true
           },
@@ -3907,7 +3907,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "order": 1,
         "destinationId": "D01",
-        "label": "Hà Nội – Vườn quốc gia Ba Vì",
+        "label": "Hà Nội - Vườn quốc gia Ba Vì",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       },
@@ -3943,7 +3943,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "segments": [
       {
         "fromDestinationId": "D01",
-        "fromLabel": "Hà Nội – Vườn quốc gia Ba Vì",
+        "fromLabel": "Hà Nội - Vườn quốc gia Ba Vì",
         "toDestinationId": "D02",
         "toLabel": "Tham quan rừng thông và nhà thờ cổ",
         "isEstimate": true
@@ -4061,7 +4061,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "07:00",
             "end": "09:00",
-            "label": "Hà Nội – Ba Vì",
+            "label": "Hà Nội - Ba Vì",
             "needsConfirmation": true
           },
           {
@@ -4193,7 +4193,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "id": "BV23",
     "slug": "bv23-hoc-tu-thien-nhien-lon-len-tu-trai-nghiem",
     "coverSlotId": "destination.D09",
-    "title": "Học từ thiên nhiên – lớn lên từ trải nghiệm",
+    "title": "Học từ thiên nhiên - lớn lên từ trải nghiệm",
     "tagline": "Hành trình giáo dục ngoài lớp học.",
     "summary": "Từ câu chuyện lịch sử ở Đá Chông đến những quan sát tại nông trại, mỗi nhóm học sinh có thể chọn một điều mới học để trình bày vào cuối chuyến đi.",
     "duration": {
@@ -4273,7 +4273,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "09:00",
             "end": "11:00",
-            "label": "Tham quan K9 – Đá Chông theo lịch đăng ký",
+            "label": "Tham quan K9 - Đá Chông theo lịch đăng ký",
             "destinationId": "D09",
             "needsConfirmation": true
           },
@@ -4345,7 +4345,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "order": 1,
         "destinationId": "D09",
-        "label": "Tham quan K9 – Đá Chông theo lịch đăng ký",
+        "label": "Tham quan K9 - Đá Chông theo lịch đăng ký",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       },
@@ -4360,7 +4360,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "segments": [
       {
         "fromDestinationId": "D09",
-        "fromLabel": "Tham quan K9 – Đá Chông theo lịch đăng ký",
+        "fromLabel": "Tham quan K9 - Đá Chông theo lịch đăng ký",
         "toDestinationId": "D16",
         "toLabel": "Tham quan nông trại đã đặt lịch",
         "isEstimate": true
@@ -4374,7 +4374,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       "Giờ mở cửa và thời gian di chuyển thực tế",
       "Báo giá dịch vụ theo ngày đi và số lượng khách",
       "Tên cơ sở dịch vụ cụ thể, sức chứa và địa chỉ đón tiếp",
-      "Thủ tục đăng ký và lịch tiếp nhận đoàn tại K9 – Đá Chông"
+      "Thủ tục đăng ký và lịch tiếp nhận đoàn tại K9 - Đá Chông"
     ],
     "involvesStairs": false,
     "isSeasonal": false,
@@ -4458,7 +4458,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "08:00",
             "end": "10:00",
-            "label": "Hà Nội – Ba Vì",
+            "label": "Hà Nội - Ba Vì",
             "needsConfirmation": true
           },
           {
@@ -4631,7 +4631,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "07:00",
             "end": "09:00",
-            "label": "Hà Nội – Ba Vì",
+            "label": "Hà Nội - Ba Vì",
             "needsConfirmation": true
           },
           {
@@ -5021,7 +5021,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "coverSlotId": "destination.D01",
     "title": "Thanh xuân đi trốn",
     "tagline": "Ba ngày khám phá Ba Vì cùng hội bạn thân.",
-    "summary": "Từ rừng thông đến Thiên Sơn – Suối Ngà và đồi chè Ba Trại, nhóm bạn có ba ngày khám phá và hai buổi tối quây quần tại villa.",
+    "summary": "Từ rừng thông đến Thiên Sơn - Suối Ngà và đồi chè Ba Trại, nhóm bạn có ba ngày khám phá và hai buổi tối quây quần tại villa.",
     "duration": {
       "preset": "three-days",
       "days": 3,
@@ -5150,7 +5150,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "09:00",
             "end": "11:30",
-            "label": "Thiên Sơn – Suối Ngà",
+            "label": "Thiên Sơn - Suối Ngà",
             "destinationId": "D05",
             "needsConfirmation": true
           },
@@ -5246,7 +5246,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "order": 5,
         "destinationId": "D05",
-        "label": "Thiên Sơn – Suối Ngà",
+        "label": "Thiên Sơn - Suối Ngà",
         "dayNumber": 2,
         "coordinatesStatus": "pending"
       },
@@ -5298,12 +5298,12 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
         "fromDestinationId": "D20",
         "fromLabel": "Nhận villa",
         "toDestinationId": "D05",
-        "toLabel": "Thiên Sơn – Suối Ngà",
+        "toLabel": "Thiên Sơn - Suối Ngà",
         "isEstimate": true
       },
       {
         "fromDestinationId": "D05",
-        "fromLabel": "Thiên Sơn – Suối Ngà",
+        "fromLabel": "Thiên Sơn - Suối Ngà",
         "toDestinationId": "D20",
         "toLabel": "Trở về villa",
         "isEstimate": true
@@ -5343,7 +5343,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "id": "BV28",
     "slug": "bv28-ba-vi-corporate-retreat-ky-nghi-cung-dong-doi",
     "coverSlotId": "destination.D20",
-    "title": "Ba Vì Corporate Retreat – Kỳ nghỉ cùng đồng đội",
+    "title": "Ba Vì Corporate Retreat - Kỳ nghỉ cùng đồng đội",
     "tagline": "Kết nối đội ngũ, khơi nguồn sáng tạo.",
     "summary": "Đội ngũ có thời gian trao đổi công việc, thử sức với các trò chơi tập thể và dùng bữa tối cùng nhau. Buổi sáng cuối dành cho nghỉ ngơi trước khi trả phòng.",
     "duration": {
@@ -5627,7 +5627,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "09:00",
             "end": "11:00",
-            "label": "K9 – Đá Chông theo lịch đăng ký",
+            "label": "K9 - Đá Chông theo lịch đăng ký",
             "destinationId": "D09",
             "needsConfirmation": true
           },
@@ -5730,7 +5730,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "order": 1,
         "destinationId": "D09",
-        "label": "K9 – Đá Chông theo lịch đăng ký",
+        "label": "K9 - Đá Chông theo lịch đăng ký",
         "dayNumber": 1,
         "coordinatesStatus": "pending"
       },
@@ -5752,7 +5752,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
     "segments": [
       {
         "fromDestinationId": "D09",
-        "fromLabel": "K9 – Đá Chông theo lịch đăng ký",
+        "fromLabel": "K9 - Đá Chông theo lịch đăng ký",
         "toDestinationId": "D01",
         "toLabel": "Trải nghiệm giáo dục môi trường tại Vườn quốc gia theo chương trình đã thống nhất",
         "isEstimate": true
@@ -5773,7 +5773,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       "Giờ mở cửa và thời gian di chuyển thực tế",
       "Báo giá dịch vụ theo ngày đi và số lượng khách",
       "Tên cơ sở dịch vụ cụ thể, sức chứa và địa chỉ đón tiếp",
-      "Thủ tục đăng ký và lịch tiếp nhận đoàn tại K9 – Đá Chông"
+      "Thủ tục đăng ký và lịch tiếp nhận đoàn tại K9 - Đá Chông"
     ],
     "involvesStairs": false,
     "isSeasonal": false,
@@ -5938,7 +5938,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
           {
             "start": "14:00",
             "end": "14:00",
-            "label": "Tìm hiểu lịch sử tại K9 – Đá Chông nếu được xác nhận lịch",
+            "label": "Tìm hiểu lịch sử tại K9 - Đá Chông nếu được xác nhận lịch",
             "destinationId": "D09",
             "needsConfirmation": true
           },
@@ -6066,7 +6066,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       {
         "order": 5,
         "destinationId": "D09",
-        "label": "Tìm hiểu lịch sử tại K9 – Đá Chông nếu được xác nhận lịch",
+        "label": "Tìm hiểu lịch sử tại K9 - Đá Chông nếu được xác nhận lịch",
         "dayNumber": 2,
         "coordinatesStatus": "pending"
       },
@@ -6132,12 +6132,12 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
         "fromDestinationId": "D11",
         "fromLabel": "Đền Trung nếu lịch mở cửa và tuyến đường phù hợp",
         "toDestinationId": "D09",
-        "toLabel": "Tìm hiểu lịch sử tại K9 – Đá Chông nếu được xác nhận lịch",
+        "toLabel": "Tìm hiểu lịch sử tại K9 - Đá Chông nếu được xác nhận lịch",
         "isEstimate": true
       },
       {
         "fromDestinationId": "D09",
-        "fromLabel": "Tìm hiểu lịch sử tại K9 – Đá Chông nếu được xác nhận lịch",
+        "fromLabel": "Tìm hiểu lịch sử tại K9 - Đá Chông nếu được xác nhận lịch",
         "toDestinationId": "D20",
         "toLabel": "Trở về homestay",
         "isEstimate": true
@@ -6179,7 +6179,7 @@ export const ITINERARY_TEMPLATES: readonly ItineraryTemplate[] = [
       "Giờ mở cửa và thời gian di chuyển thực tế",
       "Báo giá dịch vụ theo ngày đi và số lượng khách",
       "Tên cơ sở dịch vụ cụ thể, sức chứa và địa chỉ đón tiếp",
-      "Thủ tục đăng ký và lịch tiếp nhận đoàn tại K9 – Đá Chông",
+      "Thủ tục đăng ký và lịch tiếp nhận đoàn tại K9 - Đá Chông",
       "Lịch đón khách hái chè và thưởng trà tại cơ sở Ba Trại",
       "Đầu mối đón khách cộng đồng và sức chứa tại Bản Miền"
     ],

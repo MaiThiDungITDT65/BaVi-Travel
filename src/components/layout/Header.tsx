@@ -39,10 +39,10 @@ export function BrandMark({
 }) {
   const logoSrc = variant === 'dark-bg' ? BRAND_LOGOS.headerDark : BRAND_LOGOS.headerLight;
   return (
-    <Link className="bv-brand" to="/" aria-label="Ba Vì — Trang chủ" onClick={onClick}>
+    <Link className="bv-brand" to="/" aria-label="Ba Vì - Trang chủ" onClick={onClick}>
       <img
         src={asset(logoSrc)}
-        alt="Ba Vì — Điểm đến du lịch xanh"
+        alt="Ba Vì - Sắc xanh nối miền di sản"
         className="bv-brand-logo"
         loading="eager"
       />
@@ -52,10 +52,10 @@ export function BrandMark({
 
 const QUICK_DESTINATIONS = [
   { label: 'Khám phá Ba Vì (Thiên nhiên · Di sản · Nghỉ dưỡng)', to: '/kham-pha' },
-  { label: 'Ba Vì News — Câu chuyện từ miền núi Tản', to: '/tin-tuc' },
+  { label: 'Ba Vì News - Câu chuyện từ miền núi Tản', to: '/tin-tuc' },
   { label: 'Thiết kế hành trình cá nhân hóa (6 câu hỏi)', to: '/hanh-trinh/thiet-ke' },
   { label: 'Hộ chiếu & Dấu chân Ba Vì', to: '/dau-chan/ho-chieu' },
-  { label: 'Tinh hoa Ba Vì — Sản vật địa phương', to: '/tinh-hoa' },
+  { label: 'Tinh hoa Ba Vì - Sản vật địa phương', to: '/tinh-hoa' },
 ];
 
 export function Header() {

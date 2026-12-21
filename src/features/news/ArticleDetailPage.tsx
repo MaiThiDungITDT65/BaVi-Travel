@@ -31,9 +31,9 @@ export function ArticleDetailPage() {
   useEffect(() => {
     const previousTitle = document.title;
     if (article) {
-      document.title = `${article.title} — Ba Vì News | BaVi-Travel`;
+      document.title = `${article.title} - Ba Vì News | BaVi-Travel`;
     } else {
-      document.title = 'Không tìm thấy bài viết — Ba Vì News | BaVi-Travel';
+      document.title = 'Không tìm thấy bài viết - Ba Vì News | BaVi-Travel';
     }
     return () => {
       document.title = previousTitle;
@@ -207,7 +207,7 @@ export function ArticleDetailPage() {
         return (
           <blockquote key={`q-${index}`} className="bv-article-quote">
             <p>{block.text}</p>
-            {block.attribution && <cite>— {block.attribution}</cite>}
+            {block.attribution && <cite>- {block.attribution}</cite>}
           </blockquote>
         );
 

@@ -353,7 +353,7 @@ export function parseJourneyShareParams(
   };
 }
 
-/** Validates simulated consultation request inputs (local demo only — never transmitted). */
+/** Validates simulated consultation request inputs (local demo only - never transmitted). */
 export function validateConsultationDraftInput(
   input: ConsultationFormInput,
 ): ConsultationValidationResult {

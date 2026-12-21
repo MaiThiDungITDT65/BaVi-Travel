@@ -99,7 +99,7 @@ function buildRoomPlan(
       defaultRoomType: 'villa',
       requestedRoomType: requested,
       capacityVerified: false,
-      note: 'Mẫu lưu trú villa — cần xác nhận giá thuê nguyên căn và sức chứa thực tế.',
+      note: 'Mẫu lưu trú villa - cần xác nhận giá thuê nguyên căn và sức chứa thực tế.',
     };
   }
   if (template.defaultAccommodation === 'camping' || template.defaultAccommodation === 'suggest') {
@@ -260,7 +260,7 @@ export function estimateJourneyCost(
     );
     pendingItems.push({
       category: 'lodging',
-      label: 'Phòng gia đình — Cần xác nhận sức chứa và báo giá',
+      label: 'Phòng gia đình - Cần xác nhận sức chứa và báo giá',
       reason: 'Chưa có sức chứa và báo giá phòng gia đình xác thực; không tính là 0đ.',
     });
   } else if (confirmedFamilyRoom && typeof options.confirmedFamilyRoomTotal === 'number') {
@@ -302,7 +302,7 @@ export function estimateJourneyCost(
   // Group size change notice
   if (groupSize > 0 && groupSize !== template.sampleGroupSize) {
     adjustmentsApplied.push(
-      `Số người thay đổi từ nhóm mẫu ${template.sampleGroupSize} sang ${groupSize} người — cần xác nhận lại số xe, số phòng, phụ thu phòng lẻ và giá vé trẻ em.`,
+      `Số người thay đổi từ nhóm mẫu ${template.sampleGroupSize} sang ${groupSize} người - cần xác nhận lại số xe, số phòng, phụ thu phòng lẻ và giá vé trẻ em.`,
     );
   }
 

@@ -356,7 +356,7 @@ const BAI_5_BLOCKS: ArticleBlock[] = [
   { type: 'heading', id: 'hanh-trinh-ve-mien-dat-thieng', text: 'Hành trình về miền đất thiêng núi Tản' },
   {
     type: 'paragraph',
-    text: 'Từ bao đời nay, núi Ba Vì đã gắn liền với truyền thuyết Sơn Tinh – Thủy Tinh và tín ngưỡng thờ Tản Viên Sơn Thánh. Trong tâm thức dân gian, Đức Thánh Tản là biểu tượng cho sức mạnh, trí tuệ và khát vọng chinh phục thiên nhiên, phòng chống thiên tai của cư dân Việt cổ.',
+    text: 'Từ bao đời nay, núi Ba Vì đã gắn liền với truyền thuyết Sơn Tinh - Thủy Tinh và tín ngưỡng thờ Tản Viên Sơn Thánh. Trong tâm thức dân gian, Đức Thánh Tản là biểu tượng cho sức mạnh, trí tuệ và khát vọng chinh phục thiên nhiên, phòng chống thiên tai của cư dân Việt cổ.',
   },
   {
     type: 'paragraph',
@@ -384,7 +384,7 @@ const BAI_5_BLOCKS: ArticleBlock[] = [
   },
   {
     type: 'paragraph',
-    text: 'Trong những năm qua, cụm di tích đền Thượng – đền Trung – đền Hạ tiếp tục được quan tâm đầu tư, tu bổ và tôn tạo, góp phần gìn giữ không gian tín ngưỡng và tạo điều kiện phát triển du lịch văn hóa, tâm linh tại Ba Vì.',
+    text: 'Trong những năm qua, cụm di tích đền Thượng - đền Trung - đền Hạ tiếp tục được quan tâm đầu tư, tu bổ và tôn tạo, góp phần gìn giữ không gian tín ngưỡng và tạo điều kiện phát triển du lịch văn hóa, tâm linh tại Ba Vì.',
   },
   {
     type: 'figure',
@@ -404,7 +404,7 @@ const BAI_5_BLOCKS: ArticleBlock[] = [
   },
   {
     type: 'paragraph',
-    text: 'Việc duy trì những nghi lễ truyền thống như Lễ dâng hương tưởng niệm Đức Thánh Tản Viên Sơn góp phần đưa di sản đến gần hơn với công chúng, đồng thời làm phong phú thêm những trải nghiệm dành cho du khách khi đến với Ba Vì – miền đất của thiên nhiên, di sản và cộng đồng.',
+    text: 'Việc duy trì những nghi lễ truyền thống như Lễ dâng hương tưởng niệm Đức Thánh Tản Viên Sơn góp phần đưa di sản đến gần hơn với công chúng, đồng thời làm phong phú thêm những trải nghiệm dành cho du khách khi đến với Ba Vì - miền đất của thiên nhiên, di sản và cộng đồng.',
   },
 ];
 
@@ -455,7 +455,7 @@ export const ARTICLES: readonly Article[] = [
   {
     id: 'bai-4',
     slug: 'ba-vi-khong-gian-phat-trien-moi-phia-tay-thu-do',
-    title: 'Ba Vì – Không gian phát triển mới phía Tây Thủ đô',
+    title: 'Ba Vì - Không gian phát triển mới phía Tây Thủ đô',
     date: '09/12/2026',
     category: 'Du lịch & Phát triển',
     coverSlotId: 'news.bai-4.cover',

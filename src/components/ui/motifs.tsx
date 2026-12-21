@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BA VÌ TRAVEL — RESTRAINED VISUAL IDENTITY MOTIFS
+   BA VÌ TRAVEL - RESTRAINED VISUAL IDENTITY MOTIFS
    Subtle topographic contours, Wild Sunflower (hoa dã quỳ), and Tản Viên ridge
    ========================================================================== */
 

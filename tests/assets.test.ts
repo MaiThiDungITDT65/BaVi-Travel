@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  APPROVED_R2_ORIGIN,
   ASSET_REGISTRY,
   asset,
   BRAND_LOGOS,
@@ -65,6 +66,12 @@ describe('assets', () => {
     expect(resolveAssetUrl('javascript:alert(1)')).toBeUndefined();
     expect(resolveAssetUrl('')).toBeUndefined();
     expect(resolveAssetUrl(null)).toBeUndefined();
+
+    expect(resolveAssetUrl(`${APPROVED_R2_ORIGIN}/bavi-hero-tvc.mp4`)).toBe(
+      `${APPROVED_R2_ORIGIN}/bavi-hero-tvc.mp4`,
+    );
+    expect(resolveAssetUrl(`${APPROVED_R2_ORIGIN}/`)).toBeUndefined();
+    expect(resolveAssetUrl(`${APPROVED_R2_ORIGIN}.evil.com/bavi-hero-tvc.mp4`)).toBeUndefined();
   });
 
   it('verifies approved client branding logos and favicon exist locally', () => {
@@ -112,12 +119,16 @@ describe('assets', () => {
       expect(ASSET_REGISTRY[`destination.${dest.id}`]?.src).toBeTruthy();
     }
 
-    // Hero video remains pending; Bài 4 flycam video is now ready locally
-    expect(ASSET_REGISTRY['home.hero'].videoSrc).toBeNull();
+    // Hero TVC and Bài 4 flycam videos are served from the approved Cloudflare R2 bucket
+    const heroVideoUrl = `${APPROVED_R2_ORIGIN}/bavi-hero-tvc.mp4`;
+    const flycamVideoUrl = `${APPROVED_R2_ORIGIN}/bavi-flycam.mp4`;
+    expect(ASSET_REGISTRY['home.hero'].videoSrc).toBe(heroVideoUrl);
+    expect(resolveAssetUrl(ASSET_REGISTRY['home.hero'].videoSrc)).toBe(heroVideoUrl);
     expect(ASSET_REGISTRY['news.bai-4.video'].status).toBe('ready');
     expect(ASSET_REGISTRY['news.bai-4.video'].src).toBe('assets/images/news/bai-4-img-1.jpg');
-    expect(ASSET_REGISTRY['news.bai-4.video'].videoSrc).toBe('assets/videos/bavi-flycam.mp4');
-    expect(PUBLIC_CLIENT_VIDEOS.has(ASSET_REGISTRY['news.bai-4.video'].videoSrc!)).toBe(true);
+    expect(ASSET_REGISTRY['news.bai-4.video'].videoSrc).toBe(flycamVideoUrl);
+    expect(resolveAssetUrl(ASSET_REGISTRY['news.bai-4.video'].videoSrc)).toBe(flycamVideoUrl);
+    expect(PUBLIC_CLIENT_VIDEOS.size).toBe(0);
 
     expect(ASSET_REGISTRY['news.bai-2.cover'].src).toBe('assets/images/news/bai-2-img-1.jpg');
     expect(ASSET_REGISTRY['news.bai-2.img-1'].src).toBe('assets/images/news/bai-2-img-1.jpg');

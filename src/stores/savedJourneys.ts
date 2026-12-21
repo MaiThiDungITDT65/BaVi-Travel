@@ -187,7 +187,7 @@ export const useSavedJourneysStore = create<SavedJourneysState>((set, get) => ({
     const record: StoredSavedJourney = {
       id: generateId('journey'),
       templateId: template.id,
-      name: name?.trim() || `${template.id} — ${template.title}`,
+      name: name?.trim() || `${template.id} - ${template.title}`,
       preferences: { ...preferences },
       costOptions: costOptions ? { ...costOptions } : undefined,
       itinerary: buildSnapshotItinerary(template, preferences, costOptions),

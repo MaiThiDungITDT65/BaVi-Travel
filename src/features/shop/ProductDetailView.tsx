@@ -306,8 +306,8 @@ export function ProductDetailView() {
                   </Button>
                   <span style={{ fontSize: 'var(--text-caption)', color: 'var(--color-ink-muted)', alignSelf: 'center' }}>
                     {isShowcase
-                      ? 'Sản phẩm trưng bày giới thiệu — chưa mở đặt hàng trực tuyến.'
-                      : 'Chưa xác nhận giá và tồn kho — vui lòng liên hệ cơ sở.'}
+                      ? 'Sản phẩm trưng bày giới thiệu - chưa mở đặt hàng trực tuyến.'
+                      : 'Chưa xác nhận giá và tồn kho - vui lòng liên hệ cơ sở.'}
                   </span>
                 </div>
               )}

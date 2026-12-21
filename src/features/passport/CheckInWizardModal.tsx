@@ -346,7 +346,7 @@ export function CheckInWizardModal({
                     {activeDetail.stampId} · {activeDetail.destinationId}
                   </span>
                   <h4>
-                    {activeDetail.destinationName} — {activeDetail.stampName}
+                    {activeDetail.destinationName} - {activeDetail.stampName}
                   </h4>
                   <p>{activeDetail.shortDescription}</p>
                 </div>

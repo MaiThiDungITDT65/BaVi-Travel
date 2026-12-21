@@ -70,7 +70,7 @@ describe('detail media on a fresh hash route', () => {
     expect(getFirstGalleryStage(detail)).toMatch(/mien-dong-minh-hong-bao-bi\.jpg"[^>]*object-fit:contain/);
     expect(detail).toMatch(/mien-dong-minh-hong-phoi\.jpg"[^>]*object-fit:contain/);
     expect(detail).toContain('mien-dong-minh-hong-01.jpg');
-    expect(detail).toContain('Khánh Long / Báo ảnh Việt Nam – TTXVN');
+    expect(detail).toContain('Khánh Long / Báo ảnh Việt Nam - TTXVN');
     expect(detail).toContain('href="https://vietnam.vnanet.vn/vietnamese/tin-tuc/mien-dong-minh-hong-135731.html"');
     expect(detail).toContain('Chờ xác nhận quyền sử dụng công khai');
     expect(list + detail).not.toContain('mien-dong-minh-hong-02.jpg');

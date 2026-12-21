@@ -90,7 +90,7 @@ export function LuckyTreeIllustration({
                 disabled={disabled}
                 style={{ left: pos.left, top: pos.top }}
                 className={`bv-tree-leaf-btn ${isPicked ? 'is-picked' : ''}`}
-                aria-label={`Hái ${blessing.symbolName} — ${blessing.title}`}
+                aria-label={`Hái ${blessing.symbolName} - ${blessing.title}`}
                 onClick={() => onPickBlessing(blessing.id)}
               >
                 <span className="bv-leaf-orb">{renderBlessingIcon(blessing.id)}</span>

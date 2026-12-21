@@ -67,7 +67,7 @@ export const SHOP_SHOWCASE_GROUPS: readonly ShopShowcaseGroup[] = [
   {
     id: 'thu-cong',
     title: 'Tinh hoa thủ công',
-    eyebrow: 'BẢN SẮC DAO – MƯỜNG',
+    eyebrow: 'BẢN SẮC DAO - MƯỜNG',
     description:
       'Sản phẩm thổ cẩm, mây tre đan và quà lưu niệm xanh tôn vinh nghề thủ công địa phương (thông tin tham khảo).',
     mood: 'heritage',
@@ -141,21 +141,21 @@ function buildProductGallery(
   return [
     {
       id: `${slug}-main`,
-      label: `Ảnh sản phẩm chính — ${name}`,
+      label: `Ảnh sản phẩm chính - ${name}`,
       path: `images/shop-demo/${slug}.svg`,
       mood: primaryMood,
       caption: 'Hình ảnh minh họa sản vật Ba Vì.',
     },
     {
       id: `${slug}-detail`,
-      label: `Cận cảnh chất liệu & kết cấu — ${name}`,
+      label: `Cận cảnh chất liệu & kết cấu - ${name}`,
       path: null,
       mood: secondaryMood,
       caption: 'Hình ảnh cận cảnh nguyên liệu đang được cập nhật.',
     },
     {
       id: `${slug}-packaging`,
-      label: `Quy cách ${packagingLabel} — ${name}`,
+      label: `Quy cách ${packagingLabel} - ${name}`,
       path: null,
       mood: 'forest',
       caption: 'Hình ảnh quy cách đóng gói đang được cập nhật.',
@@ -264,7 +264,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     price: 68000,
     stock: 20,
     mood: 'craft',
-    producer: 'COBOVAMILK — Con Bò Vàng Ba Vì (tham khảo)',
+    producer: 'COBOVAMILK - Con Bò Vàng Ba Vì (tham khảo)',
     supplierId: 'sup-sua-bavi',
     originNote: 'Quy cách hộp 12 cốc hiển thị theo bao bì tư liệu; không khẳng định quan hệ đối tác hay giá bán chính thức (Nguồn ảnh: COBOVAMILK).',
     description:
@@ -333,7 +333,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     packaging: 'Hộp giấy tái chế 5 túi lọc vải không dệt.',
     weight: '5 × 40g',
     storageGuide: 'Bảo quản nơi khô thoáng, tránh ẩm.',
-    certification: 'Thông tin du lịch trải nghiệm — không phải dược phẩm.',
+    certification: 'Thông tin du lịch trải nghiệm - không phải dược phẩm.',
     featured: false,
     isSimulation: true,
     galleryItems: buildProductGallery(
@@ -356,7 +356,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     availabilityMode: 'contact',
     mood: 'craft',
     producer: 'Làng nghề miến dong Minh Hồng, Ba Vì',
-    sourceCredit: 'Khánh Long / Báo ảnh Việt Nam – TTXVN (chờ xác nhận quyền sử dụng). Ảnh bó miến: tư liệu khách hàng cung cấp.',
+    sourceCredit: 'Khánh Long / Báo ảnh Việt Nam - TTXVN (chờ xác nhận quyền sử dụng). Ảnh bó miến: tư liệu khách hàng cung cấp.',
     rightsStatus: 'rights-pending',
     originNote:
       'Miến dong truyền thống xuất xứ làng nghề Minh Hồng, Ba Vì. Không gán đơn vị sản xuất cụ thể hay giá bán khi chưa xác nhận.',
@@ -403,7 +403,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     galleryItems: [
       {
         id: 'chuoi-say-deo-thuan-my-1',
-        label: 'Chuối sấy dẻo Thuần Mỹ — Ảnh bao bì 500g',
+        label: 'Chuối sấy dẻo Thuần Mỹ - Ảnh bao bì 500g',
         path: 'assets/images/shop/chuoi-say-deo-thuan-my.jpg',
         mood: 'tea',
         caption: 'Ảnh bao bì HTX nông nghiệp Thuần Mỹ (500 g/hộp) · Nguồn: cn.hn.check.net.vn.',
@@ -422,7 +422,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     mood: 'heritage',
     producer: 'Tổ nghề thủ công Yên Bài (tham khảo)',
     supplierId: 'sup-thucong-yenbai',
-    originNote: 'Lấy cảm hứng từ hoa văn dệt truyền thống cộng đồng Mường – Dao.',
+    originNote: 'Lấy cảm hứng từ hoa văn dệt truyền thống cộng đồng Mường - Dao.',
     description:
       'Khăn dệt thủ công với họa tiết hình học đường nét dãy núi Ba Vì. Sản phẩm thủ công số lượng giới hạn.',
     ingredients: 'Sợi cotton thô, màu nhuộm thảo mộc tự nhiên.',
@@ -482,7 +482,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
   {
     id: 'sp-qua-luu-niem-be-nui',
     slug: 'qua-luu-niem-be-nui-ba-vi-green',
-    name: 'Quà lưu niệm Bé Núi — HTX Ba Vì GREEN',
+    name: 'Quà lưu niệm Bé Núi - HTX Ba Vì GREEN',
     subtitle: 'Trưng bày giới thiệu · Chưa có ảnh riêng và báo giá sản phẩm',
     category: 'souvenir',
     showcaseGroup: 'thu-cong',
@@ -499,7 +499,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     description:
       'Dòng quà lưu niệm Bé Núi của HTX Ba Vì GREEN được giới thiệu qua hình ảnh gian hàng tại sự kiện. Hiện chưa có ảnh cận cảnh, quy cách hay báo giá riêng nên chỉ hiển thị ở trạng thái trưng bày.',
     ingredients:
-      'Nguyên liệu tự nhiên thân thiện môi trường: sợi cói, nan đan lát truyền thống kết hợp chi tiết thêu họa tiết Mường – Dao (tham khảo).',
+      'Nguyên liệu tự nhiên thân thiện môi trường: sợi cói, nan đan lát truyền thống kết hợp chi tiết thêu họa tiết Mường - Dao (tham khảo).',
     packaging:
       'Đóng gói kèm thẻ giới thiệu câu chuyện ba đỉnh núi Ba Vì (đỉnh Vua, Tản Viên, Ngọc Hoa) và hộp giấy tái chế (tham khảo).',
     weight: 'Kích thước nhỏ gọn 10–18cm tùy mẫu linh vật / đồ lưu niệm trưng bày (tham khảo).',
@@ -523,7 +523,7 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
   {
     id: 'sp-che-uop-huong-thanh-thiet',
     slug: 'che-uop-huong-thanh-thiet-ba-vi',
-    name: 'Chè ướp hương Thanh Thiết – Ba Vì',
+    name: 'Chè ướp hương Thanh Thiết - Ba Vì',
     subtitle: 'Cơ sở chè Thanh Thiết, Yên Bài · Thông tin tham khảo',
     category: 'agriculture',
     showcaseGroup: 'nong-san',
@@ -531,15 +531,15 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     stock: 0,
     availabilityMode: 'contact',
     mood: 'tea',
-    producer: 'Cơ sở chè Thanh Thiết — HKD Nguyễn Thị Thiết, Yên Bài (tham khảo)',
+    producer: 'Cơ sở chè Thanh Thiết - HKD Nguyễn Thị Thiết, Yên Bài (tham khảo)',
     sourceCredit: 'hoptacxa.vn (chờ xác nhận quyền sử dụng)',
     rightsStatus: 'rights-pending',
     originNote:
       'Tư liệu bao bì và trưng bày của Cơ sở chè Thanh Thiết (Yên Bài, Ba Vì). Chưa xác nhận quy cách, giá bán hay hiệu lực chứng nhận hiện tại.',
     description:
-      'Sản phẩm chè ướp hương mang dấu ấn vùng chè Yên Bài – Ba Vì. Thông tin quy cách, giá bán và tình trạng hàng hóa hiện ở mức giới thiệu tham khảo; vui lòng liên hệ cơ sở để xác nhận.',
+      'Sản phẩm chè ướp hương mang dấu ấn vùng chè Yên Bài - Ba Vì. Thông tin quy cách, giá bán và tình trạng hàng hóa hiện ở mức giới thiệu tham khảo; vui lòng liên hệ cơ sở để xác nhận.',
     ingredients:
-      'Búp chè xanh 1 tôm 2 lá vùng chè Phú Yên – Yên Bài, ướp thủ công cùng hoa bưởi, hoa nhài hoặc hoa cúc tự nhiên (tham khảo).',
+      'Búp chè xanh 1 tôm 2 lá vùng chè Phú Yên - Yên Bài, ướp thủ công cùng hoa bưởi, hoa nhài hoặc hoa cúc tự nhiên (tham khảo).',
     packaging:
       'Túi hút chân không giữ hương đặt trong hộp giấy quà tặng nhãn hiệu Chè Ba Vì (quy cách tham khảo).',
     weight: 'Hộp 100g, 200g hoặc 500g (quy cách phổ biến tham khảo).',
@@ -552,14 +552,14 @@ const RAW_PRODUCTS_CATALOG: readonly ShopProduct[] = [
     galleryItems: [
       {
         id: 'che-thanh-thiet-1',
-        label: 'Chè ướp hương Thanh Thiết – Ba Vì (bao bì tham khảo)',
+        label: 'Chè ướp hương Thanh Thiết - Ba Vì (bao bì tham khảo)',
         path: 'assets/images/shop/che-thanh-thiet-ba-vi.jpg',
         mood: 'tea',
         caption: 'Ảnh bao bì Cơ sở chè Thanh Thiết, Yên Bài · Nguồn: hoptacxa.vn.',
       },
       {
         id: 'che-thanh-thiet-2',
-        label: 'Chè Thanh Thiết — Hình ảnh trưng bày & tư liệu',
+        label: 'Chè Thanh Thiết - Hình ảnh trưng bày & tư liệu',
         path: 'assets/images/shop/che-thanh-thiet-ba-vi-02.jpg',
         mood: 'tea',
         caption: 'Ảnh chè, bao bì và chứng nhận trưng bày (không suy ra hiệu lực hiện tại) · Nguồn: hoptacxa.vn.',
@@ -582,7 +582,7 @@ const CLIENT_PRODUCT_MEDIA: Partial<
     gallery: [
       {
         path: 'assets/images/shop/banh-sua-ba-vi.webp',
-        label: 'Bánh sữa Ba Vì — Hình ảnh sản phẩm tham khảo',
+        label: 'Bánh sữa Ba Vì - Hình ảnh sản phẩm tham khảo',
         caption: 'Ảnh tư liệu giới thiệu đặc sản bánh sữa Ba Vì.',
         mood: 'craft',
       },
@@ -593,7 +593,7 @@ const CLIENT_PRODUCT_MEDIA: Partial<
     gallery: [
       {
         path: 'assets/images/shop/sua-chua-con-de-sua-chi-vang.png',
-        label: 'Sữa chua hiệu Con Dê Sữa — Công ty CP Sữa Chị Vàng Ba Vì',
+        label: 'Sữa chua hiệu Con Dê Sữa - Công ty CP Sữa Chị Vàng Ba Vì',
         caption: 'Ảnh tư liệu sản phẩm sữa bò kết hợp sữa dê (Nguồn: Công ty CP Sữa Chị Vàng Ba Vì / Bình chọn hàng Việt).',
         mood: 'lake',
       },
@@ -604,7 +604,7 @@ const CLIENT_PRODUCT_MEDIA: Partial<
     gallery: [
       {
         path: 'assets/images/shop/mat-ong-ba-vi.webp',
-        label: 'Mật ong hoa rừng & hoa nhãn Tản Viên – Ba Vì',
+        label: 'Mật ong hoa rừng & hoa nhãn Tản Viên - Ba Vì',
         caption: 'Ảnh tư liệu giới thiệu đặc sản mật ong Ba Vì.',
         mood: 'forest',
       },
@@ -615,7 +615,7 @@ const CLIENT_PRODUCT_MEDIA: Partial<
     gallery: [
       {
         path: 'assets/images/shop/caramen-con-bo-vang.png',
-        label: 'Sữa Caramen Con Bò Vàng Ba Vì — Hộp 12 cốc',
+        label: 'Sữa Caramen Con Bò Vàng Ba Vì - Hộp 12 cốc',
         caption: 'Ảnh bao bì hộp 12 cốc mang tính tham khảo (Nguồn: COBOVAMILK).',
         mood: 'craft',
       },
@@ -633,7 +633,7 @@ const CLIENT_PRODUCT_MEDIA: Partial<
       {
         path: 'assets/images/destinations/doi-che-ba-trai-02.jpg',
         label: 'Vùng nguyên liệu đồi chè Ba Trại',
-        caption: 'Toàn cảnh đồi chè Ba Trại — ảnh dùng chung với thư viện điểm đến D13.',
+        caption: 'Toàn cảnh đồi chè Ba Trại - ảnh dùng chung với thư viện điểm đến D13.',
         mood: 'tea',
       },
     ],
@@ -697,7 +697,7 @@ const CLIENT_PRODUCT_MEDIA: Partial<
     gallery: [
       {
         path: 'assets/images/shop/chuoi-say-deo-thuan-my.jpg',
-        label: 'Chuối sấy dẻo Thuần Mỹ — Ảnh bao bì 500g',
+        label: 'Chuối sấy dẻo Thuần Mỹ - Ảnh bao bì 500g',
         caption: 'Ảnh bao bì HTX nông nghiệp Thuần Mỹ (500 g/hộp) · Nguồn: cn.hn.check.net.vn.',
         mood: 'tea',
       },
@@ -730,13 +730,13 @@ const CLIENT_PRODUCT_MEDIA: Partial<
     gallery: [
       {
         path: 'assets/images/shop/che-thanh-thiet-ba-vi.jpg',
-        label: 'Chè ướp hương Thanh Thiết – Ba Vì (bao bì tham khảo)',
+        label: 'Chè ướp hương Thanh Thiết - Ba Vì (bao bì tham khảo)',
         caption: 'Ảnh bao bì Cơ sở chè Thanh Thiết, Yên Bài · Nguồn: hoptacxa.vn.',
         mood: 'tea',
       },
       {
         path: 'assets/images/shop/che-thanh-thiet-ba-vi-02.jpg',
-        label: 'Chè Thanh Thiết — Hình ảnh trưng bày & tư liệu',
+        label: 'Chè Thanh Thiết - Hình ảnh trưng bày & tư liệu',
         caption: 'Ảnh chè, bao bì và chứng nhận trưng bày (không suy ra hiệu lực hiện tại) · Nguồn: hoptacxa.vn.',
         mood: 'tea',
       },
@@ -791,14 +791,14 @@ export const SHOP_SPECIALTY_SHOWCASE: readonly ShopSpecialtyShowcaseItem[] = [
       },
       {
         id: 'ga-doi-2',
-        label: 'Gà đồi Ba Vì — Góc ảnh 02',
+        label: 'Gà đồi Ba Vì - Góc ảnh 02',
         path: 'assets/images/shop/ga-doi-ba-vi-02.jpg',
         mood: 'craft',
         caption: 'Ảnh tư liệu giới thiệu đặc sản gà đồi Ba Vì.',
       },
       {
         id: 'ga-doi-3',
-        label: 'Gà đồi Ba Vì — Góc ảnh 03',
+        label: 'Gà đồi Ba Vì - Góc ảnh 03',
         path: 'assets/images/shop/ga-doi-ba-vi-03.webp',
         mood: 'craft',
         caption: 'Ảnh tư liệu giới thiệu ẩm thực gà đồi địa phương.',

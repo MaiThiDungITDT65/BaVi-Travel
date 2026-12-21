@@ -87,7 +87,7 @@ export function evaluateGreenTravelTasks(
       id: 'green-2',
       title: 'Nhiệm vụ 2. Khám phá có trách nhiệm',
       description:
-        'Nhận ít nhất một dấu mộc tại điểm du lịch thiên nhiên thuộc chương trình (như Vườn quốc gia Ba Vì, Thiên Sơn – Suối Ngà, Khoang Xanh, Hồ Suối Hai, Đồi chè Ba Trại).',
+        'Nhận ít nhất một dấu mộc tại điểm du lịch thiên nhiên thuộc chương trình (như Vườn quốc gia Ba Vì, Thiên Sơn - Suối Ngà, Khoang Xanh, Hồ Suối Hai, Đồi chè Ba Trại).',
       completed: hasNature,
     },
     {
